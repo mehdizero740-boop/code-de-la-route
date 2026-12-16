@@ -27,33 +27,33 @@ const q = (theme, question, answers, explanation, opts = {}) => ({
 
 export const QUESTIONS = [
   q("signalisation", "Que devez-vous faire face à ce panneau ?", [
-    { text: "Marquer un arrêt obligatoire, même si la voie est libre", correct: true },
+    { text: "Marquer un arrêt, même si la voie est libre", correct: true },
     { text: "Ralentir seulement si un véhicule arrive", correct: false },
     { text: "Céder le passage sans vous arrêter", correct: false },
     { text: "Vous arrêter uniquement de nuit", correct: false },
   ], "Le panneau STOP impose un arrêt total, quelle que soit la visibilité, l'heure ou la circulation.", { image: WM("AB4"), difficulty: "facile" }),
 
   q("signalisation", "Ce panneau triangulaire signifie :", [
-    { text: "Cédez le passage aux véhicules circulant sur la route abordée", correct: true },
+    { text: "Cédez le passage", correct: true },
     { text: "Arrêt obligatoire", correct: false },
     { text: "Fin de toutes les interdictions", correct: false },
   ], "Le panneau « Cédez le passage » oblige à ralentir et à laisser passer les véhicules prioritaires, sans arrêt obligatoire si la voie est libre.", { image: WM("AB3a"), difficulty: "facile" }),
 
   q("signalisation", "Ce panneau vous informe que vous abordez :", [
-    { text: "Un passage à niveau muni de barrières ou demi-barrières", correct: true },
+    { text: "Un passage à niveau avec barrières", correct: true },
     { text: "Un pont mobile", correct: false },
     { text: "Une zone de travaux", correct: false },
     { text: "Une limitation de vitesse spécifique", correct: false },
   ], "Ce panonceau annonce un passage à niveau équipé de barrières ou demi-barrières automatiques.", { image: WM("AB1"), difficulty: "facile" }),
 
   q("signalisation", "Que signifie ce panneau carré bleu ?", [
-    { text: "Une obligation ou une indication à suivre", correct: true },
+    { text: "Une indication utile", correct: true },
     { text: "Une interdiction absolue", correct: false },
     { text: "Un danger temporaire", correct: false },
   ], "Les panneaux carrés à fond bleu sont des panneaux d'indication ou d'obligation, jamais des interdictions (rondes, listel rouge).", { image: WM("B4"), difficulty: "facile" }),
 
   q("signalisation", "Ce panneau triangulaire à listel rouge annonce :", [
-    { text: "Un danger particulier signalé par le pictogramme", correct: true },
+    { text: "Un danger particulier", correct: true },
     { text: "Une obligation de tourner", correct: false },
     { text: "La fin d'une zone dangereuse", correct: false },
   ], "Tous les panneaux triangulaires (fond blanc/crème, listel rouge) signalent un danger à l'approche.", { image: WM("A4"), difficulty: "facile" }),
@@ -65,7 +65,7 @@ export const QUESTIONS = [
   ], "En l'absence de tout autre marquage, la priorité à droite reste la règle générale en France.", { image: WM("A14"), difficulty: "facile" }),
 
   q("signalisation", "Que devez-vous faire en voyant ce panneau ?", [
-    { text: "Adapter votre conduite au danger annoncé et rester vigilant", correct: true },
+    { text: "Adapter votre conduite au danger annoncé", correct: true },
     { text: "Accélérer pour dégager rapidement la zone", correct: false },
     { text: "Vous arrêter immédiatement sur la chaussée", correct: false },
   ], "Un panneau de danger impose seulement prudence et adaptation de l'allure, pas un arrêt.", { image: WM("A2b"), difficulty: "facile" }),
@@ -77,25 +77,25 @@ export const QUESTIONS = [
   ], "Forme ronde + listel rouge = famille des panneaux d'interdiction (type B).", { image: WM("B9i"), difficulty: "facile" }),
 
   q("signalisation", "Ce panneau annonce la fin d'une interdiction précédemment signalée :", [
-    { text: "Vrai, les panneaux barrés en diagonale grise indiquent une fin de prescription", correct: true },
+    { text: "Vrai", correct: true },
     { text: "Faux, il s'agit d'un nouveau danger", correct: false },
     { text: "Vrai, mais seulement pour les poids lourds", correct: false },
   ], "Les panneaux avec bandes grises diagonales signalent la fin d'une interdiction ou obligation en cours, pour tous les usagers concernés.", { image: WM("B54"), difficulty: "facile" }),
 
   q("signalisation", "À l'approche de ce panneau, vous devez :", [
-    { text: "Ralentir et être prêt à céder le passage selon la configuration du carrefour", correct: true },
+    { text: "Ralentir, prêt à céder le passage", correct: true },
     { text: "Accélérer pour passer en premier", correct: false },
     { text: "Faire demi-tour", correct: false },
   ], "Les panneaux annonçant un carrefour imposent la prudence : ralentir et anticiper les règles de priorité.", { image: WM("B2c"), difficulty: "facile" }),
 
   q("signalisation", "Un panneau à fond bleu et forme carrée sert généralement à :", [
-    { text: "Donner une indication utile (parking, autoroute, service) ou une obligation", correct: true },
+    { text: "Donner une indication utile", correct: true },
     { text: "Signaler une interdiction de circuler", correct: false },
     { text: "Annoncer un contrôle radar", correct: false },
   ], "Le bleu est la couleur des panneaux d'indication et de certaines obligations en France, jamais des interdictions.", { image: WM("A13a"), difficulty: "facile" }),
 
   q("signalisation", "Un panneau triangulaire avec listel rouge et pictogramme d'enfants annonce :", [
-    { text: "La proximité d'une école ou d'une zone fréquentée par des enfants", correct: true },
+    { text: "Un lieu fréquenté par des enfants", correct: true },
     { text: "Un parc animalier", correct: false },
     { text: "Une aire de jeux réservée aux adultes", correct: false },
   ], "Ce panneau de danger impose une vigilance accrue et une réduction de vitesse à l'approche d'écoles.", { difficulty: "facile" }),
@@ -113,7 +113,7 @@ export const QUESTIONS = [
   ], "La priorité à droite est la règle par défaut de tout carrefour non signalé en agglomération.", { difficulty: "facile" }),
 
   q("priorites", "Vous circulez sur une route prioritaire signalée par des panneaux losange jaune. À une intersection non protégée, vous devez :", [
-    { text: "Continuer, vous êtes prioritaire sur les véhicules venant des voies latérales", correct: true },
+    { text: "Continuer, vous êtes prioritaire", correct: true },
     { text: "Céder systématiquement le passage", correct: false },
     { text: "Vous arrêter avant de vous engager, par précaution", correct: false },
   ], "Le losange jaune (panneau de priorité) confirme que vous conservez la priorité sur toute la portion de route ainsi signalée."),
@@ -126,7 +126,7 @@ export const QUESTIONS = [
   ], "Tout conducteur doit faciliter le passage des véhicules d'intérêt général prioritaires en mission urgente, en s'écartant prudemment et sans précipitation dangereuse.", { image: "https://images.unsplash.com/photo-1691435702806-17d0aa7b02e9?auto=format&fit=crop&w=800&q=70" }),
 
   q("priorites", "Vous tournez à gauche à une intersection. Vous devez céder le passage :", [
-    { text: "Aux véhicules venant en face qui vont tout droit ou tourner à droite", correct: true },
+    { text: "Aux véhicules venant d'en face", correct: true },
     { text: "À personne, vous êtes prioritaire dans ce cas", correct: false },
     { text: "Uniquement aux piétons qui traversent derrière vous", correct: false },
   ], "Le conducteur qui tourne à gauche doit toujours céder le passage aux véhicules venant en sens inverse.", { difficulty: "facile" }),
@@ -138,13 +138,13 @@ export const QUESTIONS = [
   ], "C'est la configuration standard des giratoires modernes en France : priorité à l'anneau.", { difficulty: "facile" }),
 
   q("priorites", "Un tramway arrive à une intersection sans signalisation lumineuse. Vous devez :", [
-    { text: "Toujours lui céder le passage, sauf signalisation contraire", correct: true },
+    { text: "Lui céder le passage", correct: true },
     { text: "Passer si vous êtes arrivé en premier", correct: false },
     { text: "Le devancer si votre véhicule est plus rapide", correct: false },
   ], "Le tramway, du fait de sa faible manœuvrabilité et de ses distances de freinage, est prioritaire par défaut.", { difficulty: "facile" }),
 
   q("priorites", "Vous croisez un convoi funéraire ou un cortège autorisé. Vous devez :", [
-    { text: "Ne pas vous y insérer et respecter la continuité du cortège", correct: true },
+    { text: "Ne pas vous y insérer", correct: true },
     { text: "Vous insérer si un espace se présente", correct: false },
     { text: "Klaxonner pour signaler votre présence", correct: false },
   ], "Les cortèges organisés et autorisés ne doivent pas être coupés par un véhicule extérieur.", { difficulty: "facile" }),
@@ -169,7 +169,7 @@ export const QUESTIONS = [
   ], "En comptant deux secondes entre le passage du véhicule qui précède et le vôtre au même point fixe, vous vérifiez une distance de sécurité suffisante.", { difficulty: "facile" }),
 
   q("vitesse", "Hors agglomération, sur route à double sens sans séparateur central, la vitesse est en général limitée à :", [
-    { text: "80 km/h (90 km/h sur certains axes signalés par le département)", correct: true },
+    { text: "80 km/h", correct: true },
     { text: "100 km/h", correct: false },
     { text: "70 km/h", correct: false },
     { text: "60 km/h", correct: false },
@@ -189,7 +189,7 @@ export const QUESTIONS = [
   ], "La réduction de vitesse est systématique dès que la visibilité diminue ; les feux de route sont à éviter dans le brouillard car ils éblouissent en se reflétant sur les particules d'eau.", { difficulty: "facile" }),
 
   q("vitesse", "La distance de sécurité doit être augmentée :", [
-    { text: "Sur chaussée mouillée, de nuit, ou en cas de visibilité réduite", correct: true },
+    { text: "Sur chaussée mouillée ou de nuit", correct: true },
     { text: "Uniquement sur autoroute", correct: false },
     { text: "Uniquement par temps de pluie, jamais de nuit", correct: false },
   ], "Toute condition dégradant l'adhérence ou la visibilité impose d'augmenter la distance de sécurité.", { difficulty: "facile" }),
@@ -268,7 +268,7 @@ export const QUESTIONS = [
   ], "Les enfants de moins de 8 ans sont autorisés à circuler à vélo sur les trottoirs, à condition de ne pas gêner les piétons."),
 
   q("usagers", "En présence d'un autobus à l'arrêt qui signale son intention de repartir, vous devez :", [
-    { text: "Faciliter sa réinsertion dans la circulation", correct: true },
+    { text: "Faciliter son départ", correct: true },
     { text: "Accélérer pour le devancer", correct: false },
     { text: "Le doubler avant qu'il ne reparte", correct: false },
   ], "Le code impose de faciliter le redémarrage des autobus et autocars signalant leur intention de quitter un arrêt en agglomération."),
@@ -312,7 +312,7 @@ export const QUESTIONS = [
   ], "S'arrêter sans sécuriser sa position peut provoquer un sur-accident ; feux de détresse et stationnement sécurisé sont la première étape.", { difficulty: "facile" }),
 
   q("secours", "Le triangle de signalisation doit être placé à une distance minimale de :", [
-    { text: "30 mètres du véhicule accidenté ou en panne", correct: true },
+    { text: "30 mètres", correct: true },
     { text: "5 mètres", correct: false },
     { text: "100 mètres", correct: false },
   ], "Une distance de 30 mètres minimum laisse le temps aux autres usagers de réagir et de ralentir."),
@@ -329,7 +329,7 @@ export const QUESTIONS = [
   ], "Cette périodicité s'applique aux véhicules particuliers et utilitaires légers thermiques.", { difficulty: "facile" }),
 
   q("mecanique", "Un témoin lumineux rouge au tableau de bord signifie généralement :", [
-    { text: "Un défaut grave nécessitant un arrêt ou une vérification immédiate", correct: true },
+    { text: "Un défaut grave à traiter immédiatement", correct: true },
     { text: "Une information sans gravité", correct: false },
     { text: "Un simple rappel du niveau de carburant", correct: false },
   ], "Le rouge signale une anomalie grave (pression d'huile, frein, température) à traiter sans délai, contrairement à l'orange qui alerte sans urgence absolue.", { difficulty: "facile" }),
@@ -342,31 +342,31 @@ export const QUESTIONS = [
   ], "Un contrôle rapide avant chaque trajet limite fortement le risque de panne ou d'accident lié à un défaut mécanique."),
 
   q("mecanique", "Des essuie-glaces usés ou fissurés doivent être :", [
-    { text: "Remplacés rapidement, ils réduisent la visibilité par temps de pluie", correct: true },
+    { text: "Remplacés rapidement", correct: true },
     { text: "Conservés jusqu'à ce qu'ils cassent complètement", correct: false },
     { text: "Remplacés uniquement en hiver", correct: false },
   ], "Des balais d'essuie-glace en mauvais état laissent des traces qui réduisent dangereusement la visibilité.", { difficulty: "facile" }),
 
   q("environnement", "L'éco-conduite permet notamment de :", [
-    { text: "Réduire la consommation de carburant et les émissions polluantes", correct: true },
+    { text: "Réduire la consommation de carburant", correct: true },
     { text: "Augmenter la vitesse maximale autorisée", correct: false },
     { text: "Rouler à haut régime pour optimiser le moteur", correct: false },
   ], "Anticipation, régularité et gestion des freinages sont les piliers de l'éco-conduite.", { image: "https://images.unsplash.com/photo-1756664825114-03ea24c8d195?auto=format&fit=crop&w=800&q=70", difficulty: "facile" }),
 
   q("environnement", "Une zone à faibles émissions (ZFE) restreint la circulation :", [
-    { text: "Des véhicules les plus polluants selon leur vignette Crit'Air", correct: true },
+    { text: "Des véhicules les plus polluants", correct: true },
     { text: "De tous les véhicules sans exception", correct: false },
     { text: "Uniquement des poids lourds", correct: false },
   ], "Les ZFE limitent l'accès selon la classification Crit'Air du véhicule pour réduire la pollution en zone urbaine dense.", { difficulty: "facile" }),
 
   q("environnement", "Couper le moteur à l'arrêt prolongé (plus d'une minute) permet de :", [
-    { text: "Réduire la consommation de carburant et les émissions", correct: true },
+    { text: "Réduire la consommation et les émissions", correct: true },
     { text: "Endommager systématiquement le moteur", correct: false },
     { text: "Est interdit par le code de la route", correct: false },
   ], "La coupure du moteur lors d'un arrêt prolongé, hors circulation, limite consommation et pollution inutiles.", { image: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=800&q=70", difficulty: "facile" }),
 
   q("environnement", "Un frein moteur bien utilisé permet de :", [
-    { text: "Économiser l'usure des plaquettes de frein tout en ralentissant progressivement", correct: true },
+    { text: "Économiser les plaquettes de frein", correct: true },
     { text: "Remplacer totalement le freinage d'urgence", correct: false },
     { text: "Remplacer systématiquement le frein à pied en ville", correct: false },
   ], "Le frein moteur complète le freinage classique mais ne doit jamais s'y substituer en situation d'urgence.", { image: "https://images.unsplash.com/photo-1702134731681-97d4f829b4a6?auto=format&fit=crop&w=800&q=70", difficulty: "facile" }),
@@ -379,7 +379,7 @@ export const QUESTIONS = [
   ], "Six catégories, de 0 (électrique) à 5, déterminent l'accès aux zones à circulation restreinte selon le niveau de pollution du véhicule."),
 
   q("securite", "Le port de la ceinture de sécurité est obligatoire :", [
-    { text: "À l'avant et à l'arrière du véhicule, pour tous les passagers", correct: true },
+    { text: "À l'avant comme à l'arrière", correct: true },
     { text: "Uniquement pour le conducteur", correct: false },
     { text: "Uniquement hors agglomération", correct: false },
   ], "Depuis 1990, la ceinture est obligatoire à toutes les places équipées, avant comme arrière.", { image: "https://images.unsplash.com/photo-1783191658248-f4f96547cc25?auto=format&fit=crop&w=800&q=70", difficulty: "facile" }),
@@ -404,7 +404,7 @@ export const QUESTIONS = [
   ], "Le gilet doit être enfilé avant de sortir du véhicule, de jour comme de nuit, dès qu'on est exposé à la circulation."),
 
   q("securite", "Un chargement mal arrimé dans le coffre présente un risque :", [
-    { text: "De projection dangereuse en cas de freinage brusque ou de choc", correct: true },
+    { text: "De projection en cas de choc", correct: true },
     { text: "Uniquement esthétique", correct: false },
     { text: "Simplement un inconfort pour les passagers", correct: false },
   ], "Un objet mal arrimé peut devenir un projectile dangereux pour les occupants en cas de décélération brutale.", { difficulty: "facile" }),
@@ -416,7 +416,7 @@ export const QUESTIONS = [
   ], "La bande d'arrêt d'urgence est réservée aux arrêts d'urgence ; il faut ensuite évacuer le véhicule par la droite si possible.", { difficulty: "facile" }),
 
   q("divers", "Le stationnement est considéré comme gênant lorsqu'il :", [
-    { text: "Empêche ou complique la circulation ou l'usage normal de la voie", correct: true },
+    { text: "Gêne la circulation", correct: true },
     { text: "Dure plus de 24 heures uniquement", correct: false },
     { text: "Dure plus de 7 jours uniquement", correct: false },
   ], "Un stationnement gênant, même bref, peut être verbalisé s'il perturbe la circulation, l'accès ou la visibilité.", { image: "https://images.unsplash.com/photo-1749840705747-21cc842efab8?auto=format&fit=crop&w=800&q=70" }),
@@ -441,7 +441,7 @@ export const QUESTIONS = [
   ], "Depuis 2019, le contrôle de l'assurance se fait essentiellement par fichier informatisé (FVA), mais l'attestation reste utile en cas de contrôle."),
 
   q("divers", "En cas de doute sur la validité de votre permis lors d'un séjour à l'étranger dans l'UE, celui-ci est :", [
-    { text: "Valable et reconnu dans tous les pays de l'Union européenne", correct: true },
+    { text: "Reconnu dans toute l'Union européenne", correct: true },
     { text: "Invalide au-delà des frontières nationales", correct: false },
     { text: "Valable seulement 90 jours à l'étranger", correct: false },
   ], "Le permis français, harmonisé au format européen, est directement valable dans tous les pays de l'UE."),
@@ -460,7 +460,7 @@ export const QUESTIONS = [
     { text: "Seulement une amende, jamais de retrait de points", correct: false },
   ], "Le non-respect d'un STOP est une infraction sanctionnée indépendamment de ses conséquences immédiates.", { image: WM("AB4"), difficulty: "facile" }),
   q("signalisation", "Ce panneau cédez-le-passage vous autorise-t-il à vous arrêter si vous le jugez plus prudent ?", [
-    { text: "Oui, rien ne l'interdit, mais l'arrêt n'est pas obligatoire si la voie est libre", correct: true },
+    { text: "Oui, mais l'arrêt n'est pas obligatoire", correct: true },
     { text: "Non, s'arrêter à ce panneau est une infraction", correct: false },
     { text: "Non, l'arrêt est toujours obligatoire à ce panneau", correct: false },
   ], "S'arrêter par prudence à un cédez-le-passage n'est jamais fautif, contrairement à l'omission de céder réellement le passage.", { image: WM("AB3a"), difficulty: "facile" }),
@@ -470,7 +470,7 @@ export const QUESTIONS = [
     { text: "Une interdiction valable uniquement le week-end", correct: false },
   ], "Les panneaux d'interdiction ont une valeur réglementaire contraignante, pas seulement indicative.", { image: WM("B9i"), difficulty: "facile" }),
   q("signalisation", "Un passage à niveau annoncé par ce type de panonceau nécessite :", [
-    { text: "De ralentir et de ne jamais s'engager si les barrières se ferment", correct: true },
+    { text: "De s'arrêter si les barrières se ferment", correct: true },
     { text: "D'accélérer pour passer avant la fermeture", correct: false },
     { text: "De s'arrêter uniquement si un train est visible", correct: false },
   ], "S'engager sur un passage à niveau en cours de fermeture est extrêmement dangereux et interdit.", { image: WM("AB1"), difficulty: "facile" }),
@@ -504,12 +504,12 @@ export const QUESTIONS = [
     { text: "Celui qui klaxonne en premier", correct: false },
   ], "La priorité à droite s'applique strictement en l'absence de toute signalisation contraire.", { difficulty: "facile" }),
   q("priorites", "Vous êtes sur une route prioritaire et un véhicule surgit d'un chemin privé sans signalisation. Vous devez :", [
-    { text: "Rester attentif, mais vous restez prioritaire : c'est à lui de céder le passage", correct: true },
+    { text: "Rester attentif en gardant la priorité", correct: true },
     { text: "Céder systématiquement le passage", correct: false },
     { text: "Céder le passage seulement si le véhicule est plus gros", correct: false },
   ], "Les sorties de propriétés privées ou chemins non classés doivent toujours céder le passage à la circulation de la route."),
   q("priorites", "Sur une bretelle d'insertion d'autoroute, vous devez :", [
-    { text: "Vous insérer sans forcer le passage, en cédant si nécessaire aux véhicules déjà sur l'autoroute", correct: true },
+    { text: "Vous insérer sans forcer le passage", correct: true },
     { text: "Vous imposer, les véhicules sur l'autoroute doivent vous laisser passer", correct: false },
     { text: "Vous arrêter sur la bretelle jusqu'à ce qu'un espace se libère", correct: false },
   ], "L'insertion sur autoroute impose de s'adapter au trafic existant, qui reste prioritaire.", { difficulty: "facile" }),
@@ -552,7 +552,7 @@ export const QUESTIONS = [
     { text: "20 km/h", correct: false },
   ], "Les zones 30 sont des espaces urbains où la vitesse est réduite pour la sécurité des piétons et cyclistes.", { difficulty: "facile" }),
   q("vitesse", "Dans une zone de rencontre, les piétons :", [
-    { text: "Sont prioritaires et peuvent circuler sur toute la largeur de la voie", correct: true },
+    { text: "Sont prioritaires sur toute la voie", correct: true },
     { text: "Doivent rester impérativement sur le trottoir", correct: false },
     { text: "Doivent rester sur le trottoir sauf urgence", correct: false },
   ], "Les zones de rencontre (limitées à 20 km/h) donnent la priorité totale aux piétons face aux véhicules.", { difficulty: "facile" }),
@@ -583,7 +583,7 @@ export const QUESTIONS = [
     { text: "Klaxonner pour signaler votre passage", correct: false },
   ], "Les zones scolaires imposent une prudence renforcée du fait de la présence d'enfants imprévisibles."),
   q("vitesse", "Sur chaussée enneigée ou verglacée, la distance de freinage peut être multipliée par :", [
-    { text: "Jusqu'à 10 par rapport à une chaussée sèche", correct: true },
+    { text: "10", correct: true },
     { text: "2 au maximum", correct: false },
     { text: "5 au maximum", correct: false },
   ], "L'adhérence sur neige ou verglas est très fortement réduite, imposant une distance de sécurité largement augmentée."),
@@ -618,17 +618,17 @@ export const QUESTIONS = [
 
   // Autres usagers
   q("usagers", "Face à un cavalier sur la route, vous devez :", [
-    { text: "Ralentir fortement et le dépasser à bonne distance et sans bruit excessif", correct: true },
+    { text: "Ralentir et le dépasser à bonne distance", correct: true },
     { text: "Klaxonner pour signaler votre présence", correct: false },
     { text: "Accélérer pour le dépasser rapidement", correct: false },
   ], "Les chevaux peuvent être effrayés par le bruit ; il faut réduire sa vitesse et garder ses distances lors du dépassement.", { difficulty: "facile" }),
   q("usagers", "Face à un groupe scolaire encadré traversant la rue, vous devez :", [
-    { text: "Vous arrêter et attendre que tout le groupe ait traversé", correct: true },
+    { text: "Vous arrêter jusqu'au passage de tout le groupe", correct: true },
     { text: "Klaxonner pour accélérer leur passage", correct: false },
     { text: "Continuer doucement en les évitant", correct: false },
   ], "La prudence et la patience sont de rigueur face à un groupe d'enfants encadré traversant la chaussée.", { difficulty: "facile" }),
   q("usagers", "Un poids lourd qui amorce un virage à droite peut avoir besoin de :", [
-    { text: "Déborder légèrement sur la gauche avant de tourner, du fait de son gabarit", correct: true },
+    { text: "Se déporter légèrement à gauche avant de tourner", correct: true },
     { text: "Ne jamais dévier de sa trajectoire", correct: false },
     { text: "Toujours tourner en restant strictement à droite", correct: false },
   ], "Le gabarit des poids lourds impose parfois un rayon de braquage nécessitant un léger débordement, à anticiper par les autres usagers.", { difficulty: "facile" }),
@@ -646,7 +646,7 @@ export const QUESTIONS = [
 
   // Premiers secours
   q("secours", "Avant de porter secours, la vérification de la sécurité concerne :", [
-    { text: "Vous-même, les victimes et les autres usagers de la route", correct: true },
+    { text: "Vous-même, les victimes et les autres usagers", correct: true },
     { text: "Uniquement les victimes de l'accident", correct: false },
     { text: "Uniquement les autres usagers de la route", correct: false },
   ], "La protection s'exerce à 360°, en incluant sa propre sécurité avant toute intervention.", { difficulty: "facile" }),
@@ -661,12 +661,12 @@ export const QUESTIONS = [
     { text: "De lui donner à boire pour la réanimer", correct: false },
   ], "La PLS ne s'applique qu'aux victimes inconscientes qui respirent ; l'arrêt respiratoire impose un massage cardiaque.", { difficulty: "facile" }),
   q("secours", "En cas d'incendie du véhicule après un accident, la priorité est de :", [
-    { text: "Évacuer les occupants le plus rapidement possible avant toute autre action", correct: true },
+    { text: "Évacuer les occupants", correct: true },
     { text: "Éteindre le feu avant d'évacuer les occupants", correct: false },
     { text: "Récupérer les affaires personnelles avant de sortir", correct: false },
   ], "La vie humaine prime : l'évacuation des occupants est prioritaire face à un départ de feu.", { difficulty: "facile" }),
   q("secours", "Après un accident, retirer le casque d'un motard blessé est :", [
-    { text: "Déconseillé sauf en cas d'urgence vitale absolue (arrêt respiratoire)", correct: true },
+    { text: "Déconseillé, sauf urgence vitale absolue", correct: true },
     { text: "Systématiquement recommandé pour l'identifier", correct: false },
     { text: "Toujours interdit, même en cas d'urgence vitale", correct: false },
   ], "Retirer un casque peut aggraver une possible lésion cervicale ; ce geste est réservé aux situations d'urgence vitale.", { difficulty: "facile" }),
@@ -678,12 +678,12 @@ export const QUESTIONS = [
     { text: "Une réduction de la consommation de carburant", correct: false },
   ], "Un pneu sous-gonflé se déforme anormalement, réduisant l'adhérence et augmentant la consommation et l'usure.", { difficulty: "facile" }),
   q("mecanique", "Le liquide de frein doit être contrôlé et remplacé régulièrement car :", [
-    { text: "Il absorbe l'humidité avec le temps, ce qui réduit son efficacité", correct: true },
+    { text: "Il absorbe l'humidité avec le temps", correct: true },
     { text: "Il ne s'use jamais", correct: false },
     { text: "Il ne doit être changé qu'en cas de fuite visible", correct: false },
   ], "Le liquide de frein hygroscopique perd en performance avec le temps, d'où un remplacement périodique recommandé.", { difficulty: "facile" }),
   q("mecanique", "Un bruit de grincement métallique au freinage indique généralement :", [
-    { text: "Des plaquettes de frein usées à vérifier rapidement", correct: true },
+    { text: "Des plaquettes de frein usées", correct: true },
     { text: "Un simple bruit sans conséquence", correct: false },
     { text: "Un problème lié uniquement aux pneus", correct: false },
   ], "Ce bruit signale souvent une usure avancée des plaquettes, à contrôler sans tarder pour la sécurité du freinage.", { difficulty: "facile" }),
@@ -696,12 +696,12 @@ export const QUESTIONS = [
 
   // Environnement & éco-conduite
   q("environnement", "Rouler à régime moteur élevé et changer de vitesse tardivement :", [
-    { text: "Augmente la consommation de carburant inutilement", correct: true },
+    { text: "Augmente la consommation", correct: true },
     { text: "Économise du carburant", correct: false },
     { text: "Prolonge la durée de vie du moteur", correct: false },
   ], "Un changement de rapport anticipé, à régime modéré, réduit la consommation de carburant.", { difficulty: "facile" }),
   q("environnement", "Le covoiturage contribue à la réduction de l'impact environnemental car il :", [
-    { text: "Diminue le nombre de véhicules en circulation pour un même trajet", correct: true },
+    { text: "Diminue le nombre de véhicules en circulation", correct: true },
     { text: "N'a aucun effet sur les émissions globales", correct: false },
     { text: "Double les émissions par trajet effectué", correct: false },
   ], "Réduire le nombre de véhicules par trajet effectué diminue mécaniquement les émissions globales de CO2.", { difficulty: "facile" }),
@@ -713,7 +713,7 @@ export const QUESTIONS = [
 
   // Sécurité & chargement
   q("securite", "Les appuie-têtes doivent être réglés :", [
-    { text: "À hauteur des yeux ou du sommet du crâne pour limiter le coup du lapin", correct: true },
+    { text: "À hauteur du sommet du crâne", correct: true },
     { text: "Le plus bas possible pour le confort", correct: false },
     { text: "Uniquement pour les longs trajets", correct: false },
   ], "Un appuie-tête mal réglé augmente fortement le risque de traumatisme cervical en cas de choc arrière.", { difficulty: "facile" }),
@@ -724,14 +724,14 @@ export const QUESTIONS = [
     { text: "Toujours à l'arrière pour libérer l'avant", correct: false },
   ], "Une mauvaise répartition ou un mauvais arrimage du poids affecte la stabilité et la tenue de route, notamment dans les virages."),
   q("securite", "Un pare-brise fissuré dans le champ de vision du conducteur :", [
-    { text: "Doit être réparé ou remplacé rapidement, il peut être un motif de contre-visite au contrôle technique", correct: true },
+    { text: "Doit être réparé ou remplacé rapidement", correct: true },
     { text: "N'a pas d'incidence tant qu'on y voit encore", correct: false },
     { text: "N'est problématique que s'il est totalement brisé", correct: false },
   ], "Une fissure dans le champ de vision principal altère la visibilité et constitue un défaut majeur au contrôle technique.", { difficulty: "facile" }),
 
   // Divers
   q("divers", "Le stationnement en zone bleue nécessite :", [
-    { text: "L'affichage d'un disque de stationnement indiquant l'heure d'arrivée", correct: true },
+    { text: "Un disque de stationnement", correct: true },
     { text: "Un paiement horodateur obligatoire", correct: false },
     { text: "Un ticket horodateur payant", correct: false },
   ], "La zone bleue est gratuite mais limitée dans le temps, contrôlée via un disque de stationnement.", { difficulty: "facile" }),
@@ -742,17 +742,17 @@ export const QUESTIONS = [
     { text: "Uniquement l'attestation d'assurance", correct: false },
   ], "Permis de conduire et certificat d'immatriculation restent les documents de base exigibles lors d'un contrôle."),
   q("divers", "Le non-respect d'un feu rouge est sanctionné par :", [
-    { text: "Une amende et un retrait de points, quel que soit le trafic au moment des faits", correct: true },
+    { text: "Une amende et un retrait de points", correct: true },
     { text: "Une simple remarque si aucun véhicule n'est présent", correct: false },
     { text: "Un simple avertissement pour une première infraction", correct: false },
   ], "Le franchissement d'un feu rouge reste une infraction sanctionnée indépendamment de la présence ou non d'autres véhicules.", { difficulty: "facile" }),
   q("divers", "Le contrôle technique vérifie notamment :", [
-    { text: "Le freinage, la direction, l'éclairage et les émissions polluantes", correct: true },
+    { text: "Le freinage, l'éclairage et la pollution", correct: true },
     { text: "Uniquement l'état esthétique de la carrosserie", correct: false },
     { text: "Uniquement le niveau sonore du moteur", correct: false },
   ], "Le contrôle technique porte sur des points de sécurité et environnementaux définis réglementairement.", { difficulty: "facile" }),
   q("divers", "Le certificat d'immatriculation (carte grise) doit être mis à jour en cas de :", [
-    { text: "Changement d'adresse ou de propriétaire du véhicule", correct: true },
+    { text: "Changement de propriétaire", correct: true },
     { text: "Simple changement de pneus", correct: false },
     { text: "Revente uniquement à un professionnel", correct: false },
   ], "Toute modification d'état civil, d'adresse ou de propriété du véhicule impose une mise à jour de la carte grise.", { difficulty: "facile" }),
@@ -763,22 +763,22 @@ export const QUESTIONS = [
   // Signalisation
 
   q("signalisation", "Vous approchez de ce panneau STOP à un carrefour en Y. Vous devez :", [
-    { text: "Vous arrêter au niveau de la ligne d'effet des feux ou de la marque au sol, puis céder le passage", correct: true },
+    { text: "Vous arrêter à la ligne puis céder le passage", correct: true },
     { text: "Ralentir uniquement jusqu'à la vitesse d'un pas", correct: false },
     { text: "Vous arrêter n'importe où avant le carrefour", correct: false },
   ], "L'arrêt doit se faire précisément au niveau du marquage prévu à cet effet, pas n'importe où avant le carrefour.", { image: WM("AB4"), difficulty: "facile" }),
   q("signalisation", "Un panneau cédez-le-passage combiné à un panneau de priorité annonce que la route que vous croisez est :", [
-    { text: "Une route à caractère prioritaire clairement identifiée", correct: true },
+    { text: "Une route prioritaire", correct: true },
     { text: "Une impasse", correct: false },
     { text: "Une route sans importance particulière", correct: false },
   ], "Ces panneaux sont souvent associés pour renforcer l'information sur le statut prioritaire de la route croisée.", { image: WM("AB3a") }),
   q("signalisation", "Ce panneau de danger triangulaire doit être respecté même si :", [
-    { text: "Vous connaissez très bien la route et pensez ne pas avoir besoin d'être averti", correct: true },
+    { text: "Vous connaissez très bien la route", correct: true },
     { text: "Uniquement si vous ne connaissez pas la route", correct: false },
     { text: "Uniquement de nuit", correct: false },
   ], "La signalisation de danger s'applique à tous les usagers, quelle que soit leur connaissance du trajet.", { image: WM("A4"), difficulty: "facile" }),
   q("signalisation", "Ce panneau annonçant un carrefour vous impose de vérifier particulièrement :", [
-    { text: "Les véhicules arrivant des voies latérales avant de vous engager", correct: true },
+    { text: "Les véhicules venant des voies latérales", correct: true },
     { text: "Uniquement votre rétroviseur", correct: false },
     { text: "Uniquement la voie que vous quittez", correct: false },
   ], "L'anticipation d'un carrefour implique une vérification active de toutes les directions d'où peuvent surgir d'autres véhicules.", { image: WM("A14"), difficulty: "facile" }),
@@ -789,17 +789,17 @@ export const QUESTIONS = [
     { text: "Il est purement indicatif, sans caractère obligatoire", correct: false },
   ], "Les panneaux d'obligation ont la même valeur contraignante que les panneaux d'interdiction, malgré leur couleur différente.", { image: WM("B4") }),
   q("signalisation", "Face à un panneau rond à listel rouge sans pictogramme identifiable de loin, la meilleure attitude est de :", [
-    { text: "Ralentir pour l'identifier clairement, une interdiction s'applique probablement", correct: true },
+    { text: "Ralentir pour l'identifier", correct: true },
     { text: "L'ignorer si vous ne le reconnaissez pas immédiatement", correct: false },
     { text: "Accélérer pour vous en éloigner rapidement", correct: false },
   ], "Face à un doute sur un panneau, la prudence impose de ralentir plutôt que d'ignorer une possible interdiction.", { image: WM("B9i") }),
   q("signalisation", "Ce panneau annonçant un passage à niveau signifie qu'il faut :", [
-    { text: "Ne jamais s'arrêter sur les voies, même en cas de ralentissement du trafic en aval", correct: true },
+    { text: "Ne jamais s'arrêter sur les voies", correct: true },
     { text: "S'arrêter n'importe où pour observer les trains", correct: false },
     { text: "S'arrêter uniquement si un train est visible au loin", correct: false },
   ], "Il ne faut jamais s'immobiliser sur un passage à niveau, même en cas de bouchon de l'autre côté.", { image: WM("AB1"), difficulty: "facile" }),
   q("signalisation", "Les panneaux de signalisation en France sont définis par :", [
-    { text: "L'instruction interministérielle sur la signalisation routière", correct: true },
+    { text: "Une instruction interministérielle", correct: true },
     { text: "Chaque commune selon ses propres règles", correct: false },
     { text: "Chaque département indépendamment", correct: false },
   ], "La signalisation routière obéit à un cadre réglementaire national unique, garantissant son uniformité sur tout le territoire.", { difficulty: "facile" }),
@@ -811,22 +811,22 @@ export const QUESTIONS = [
     { text: "Peut s'y engager la nuit si aucune circulation n'est visible", correct: false },
   ], "Le sens interdit ne souffre d'aucune exception liée à l'appréciation personnelle du conducteur.", { difficulty: "facile" }),
   q("priorites", "Vous voulez déboîter pour dépasser un véhicule. La priorité de circulation appartient :", [
-    { text: "Aux véhicules déjà engagés sur la voie que vous souhaitez emprunter", correct: true },
+    { text: "Aux véhicules déjà sur cette voie", correct: true },
     { text: "À vous, car vous avez mis votre clignotant", correct: false },
     { text: "Aux piétons uniquement dans ce cas", correct: false },
   ], "Mettre son clignotant signale une intention mais ne crée aucune priorité ; il faut s'assurer que la voie est libre."),
   q("priorites", "À un carrefour équipé de feux tricolores en panne totale (éteints), vous devez :", [
-    { text: "Appliquer les règles de priorité comme si aucun feu n'existait (priorité à droite)", correct: true },
+    { text: "Appliquer la priorité à droite", correct: true },
     { text: "Vous arrêter et attendre le retour du courant", correct: false },
     { text: "Laisser passer le véhicule le plus rapide", correct: false },
   ], "Un feu éteint équivaut à une absence de signalisation lumineuse : les règles de priorité habituelles reprennent leur cours."),
   q("priorites", "Sur une route à trois voies dont la voie centrale est réservée au dépassement alterné, la priorité pour l'utiliser va :", [
-    { text: "Au véhicule qui s'y engage en premier après s'être assuré qu'elle est libre", correct: true },
+    { text: "Au véhicule qui s'y engage en premier", correct: true },
     { text: "Toujours au sens de circulation le plus fréquenté", correct: false },
     { text: "Toujours aux poids lourds", correct: false },
   ], "La voie centrale de dépassement alterné doit être utilisée avec une extrême prudence et en confirmant sa disponibilité avant de s'y engager."),
   q("priorites", "Un cycliste circulant dans un sas vélo à un feu rouge a :", [
-    { text: "La priorité pour démarrer avant les véhicules motorisés au passage au vert", correct: true },
+    { text: "La priorité pour démarrer au passage au vert", correct: true },
     { text: "Aucune priorité particulière sur les voitures", correct: false },
     { text: "La priorité uniquement aux heures de pointe", correct: false },
   ], "Le sas vélo permet aux cyclistes de se positionner en avant des véhicules motorisés et de démarrer en premier au feu vert.", { image: "https://images.unsplash.com/photo-1755372726597-93df5bba0c5c?auto=format&fit=crop&w=800&q=70", difficulty: "facile" }),
@@ -837,14 +837,14 @@ export const QUESTIONS = [
     { text: "Klaxonner pour que les véhicules devant vous dégagent", correct: false },
   ], "S'engager dans un carrefour qu'on risque de bloquer, même au feu vert, est une infraction et un danger pour la fluidité."),
   q("priorites", "Un véhicule effectuant une marche arrière dans une rue doit céder le passage :", [
-    { text: "À tous les autres usagers, y compris ceux arrivant de l'arrière", correct: true },
+    { text: "À tous les autres usagers", correct: true },
     { text: "Uniquement aux piétons", correct: false },
     { text: "Uniquement aux véhicules prioritaires", correct: false },
   ], "Toute manœuvre de recul impose de céder le passage à l'ensemble des usagers, la manœuvre étant considérée comme non prioritaire.", { difficulty: "facile" }),
 
   // Vitesse & distances
   q("vitesse", "Un panneau de limitation de vitesse avec la mention « rappel » signifie :", [
-    { text: "Que cette limitation était déjà en vigueur et continue de s'appliquer", correct: true },
+    { text: "Que la limitation continue de s'appliquer", correct: true },
     { text: "Qu'une nouvelle limitation vient d'être instaurée", correct: false },
     { text: "Que la limitation est supprimée à cet endroit", correct: false },
   ], "Le panonceau « rappel » confirme qu'aucune nouvelle règle n'est instaurée, la précédente limitation restant simplement rappelée.", { difficulty: "facile" }),
@@ -854,7 +854,7 @@ export const QUESTIONS = [
     { text: "Toléré si aucun autre véhicule n'est présent", correct: false },
   ], "La vitesse doit être adaptée aux conditions de circulation, de visibilité et d'état de la route, indépendamment de la limite affichée."),
   q("vitesse", "La distance d'arrêt totale correspond à :", [
-    { text: "La distance parcourue pendant le temps de réaction additionnée à la distance de freinage", correct: true },
+    { text: "La distance de réaction plus la distance de freinage", correct: true },
     { text: "Uniquement la distance de freinage", correct: false },
     { text: "Uniquement le temps de réaction, converti en distance", correct: false },
   ], "La distance d'arrêt inclut le temps de réaction du conducteur, souvent sous-estimé, en plus de la distance de freinage pure.", { difficulty: "facile" }),
@@ -864,7 +864,7 @@ export const QUESTIONS = [
     { text: "Rouler en feux de route en permanence, même en ville", correct: false },
   ], "La visibilité nocturne étant réduite à la portée des phares, la vitesse doit permettre de s'arrêter dans cette distance.", { difficulty: "facile" }),
   q("vitesse", "Un panonceau de type « camping-cars et poids lourds » sous un panneau de vitesse signifie que :", [
-    { text: "La limitation indiquée s'applique spécifiquement à ces catégories de véhicules", correct: true },
+    { text: "La limitation ne vise que ces véhicules", correct: true },
     { text: "Ces véhicules sont interdits de circulation", correct: false },
     { text: "Il s'agit d'une simple recommandation non obligatoire", correct: false },
   ], "Ce panonceau restreint le champ d'application de la limitation aux catégories de véhicules mentionnées.", { difficulty: "facile" }),
@@ -882,12 +882,12 @@ export const QUESTIONS = [
     { text: "Supprimer totalement la période probatoire", correct: false },
   ], "L'apprentissage anticipé de la conduite raccourcit la période probatoire en contrepartie d'une expérience de conduite accompagnée plus longue."),
   q("conducteur", "Le délit de fuite après un accident consiste à :", [
-    { text: "Quitter les lieux d'un accident pour échapper à sa responsabilité", correct: true },
+    { text: "Quitter les lieux pour fuir sa responsabilité", correct: true },
     { text: "S'arrêter pour porter secours puis repartir", correct: false },
     { text: "Ne s'appliquer que si un blessé est présent", correct: false },
   ], "Le délit de fuite est caractérisé par la volonté de se soustraire à ses responsabilités après un accident, quelle qu'en soit la gravité.", { difficulty: "facile" }),
   q("conducteur", "Un conducteur qui refuse de se soumettre à un contrôle d'alcoolémie :", [
-    { text: "Commet une infraction sanctionnée comme une conduite en état d'ivresse avérée", correct: true },
+    { text: "Commet un délit", correct: true },
     { text: "N'encourt aucune sanction, le refus étant un droit", correct: false },
     { text: "N'encourt qu'une amende légère sans autre conséquence", correct: false },
   ], "Le refus de se soumettre aux vérifications est assimilé pénalement à une infraction d'alcoolémie positive.", { difficulty: "facile" }),
@@ -928,7 +928,7 @@ export const QUESTIONS = [
 
   // Premiers secours
   q("secours", "Une brûlure causée par une pièce de moteur chaude doit être immédiatement :", [
-    { text: "Refroidie à l'eau tempérée pendant plusieurs minutes", correct: true },
+    { text: "Refroidie à l'eau tempérée", correct: true },
     { text: "Recouverte de crème grasse", correct: false },
     { text: "Percée pour évacuer la chaleur", correct: false },
   ], "Le refroidissement immédiat à l'eau limite la profondeur et la gravité d'une brûlure thermique.", { difficulty: "facile" }),
@@ -938,19 +938,19 @@ export const QUESTIONS = [
     { text: "Toujours traiter en premier la victime la plus proche de vous", correct: false },
   ], "Le triage des victimes selon l'urgence vitale est un principe fondamental des premiers secours en situation multiple.", { difficulty: "facile" }),
   q("secours", "L'alerte aux secours doit être donnée :", [
-    { text: "Le plus tôt possible, avant même certains gestes de premiers secours si nécessaire", correct: true },
+    { text: "Le plus tôt possible", correct: true },
     { text: "Seulement après avoir stabilisé complètement la situation", correct: false },
     { text: "Uniquement par SMS pour ne pas déranger la ligne", correct: false },
   ], "Alerter rapidement permet de déclencher au plus vite l'intervention de secours professionnels qualifiés.", { difficulty: "facile" }),
 
   // Mécanique
   q("mecanique", "L'huile moteur doit être vérifiée et vidangée régulièrement car elle :", [
-    { text: "Se dégrade avec le temps et l'usage, perdant ses propriétés lubrifiantes", correct: true },
+    { text: "Se dégrade avec le temps", correct: true },
     { text: "Ne s'use jamais tant que le niveau reste correct", correct: false },
     { text: "Reste identique indéfiniment si le moteur est récent", correct: false },
   ], "Une huile dégradée protège moins efficacement le moteur, même si son niveau semble suffisant.", { difficulty: "facile" }),
   q("mecanique", "Un voyant orange « ABS » allumé au tableau de bord signifie :", [
-    { text: "Un dysfonctionnement du système antiblocage des roues à faire vérifier", correct: true },
+    { text: "Un défaut du système antiblocage des roues", correct: true },
     { text: "Que le véhicule ne peut plus freiner du tout", correct: false },
     { text: "Un simple défaut d'éclairage arrière", correct: false },
   ], "Un défaut ABS n'empêche pas le freinage classique mais désactive l'assistance antiblocage, à faire réparer rapidement.", { difficulty: "facile" }),
@@ -963,12 +963,12 @@ export const QUESTIONS = [
 
   // Environnement
   q("environnement", "L'indice Crit'Air 0 correspond à :", [
-    { text: "Un véhicule 100% électrique ou à hydrogène", correct: true },
+    { text: "Un véhicule 100 % électrique", correct: true },
     { text: "Un véhicule diesel ancien", correct: false },
     { text: "Un véhicule essence récent", correct: false },
   ], "La vignette Crit'Air 0 (verte) est réservée aux véhicules sans émission directe de polluants.", { difficulty: "facile" }),
   q("environnement", "Une conduite souple, sans accélérations ni freinages brusques, permet de réduire :", [
-    { text: "La consommation de carburant et l'usure prématurée des organes mécaniques", correct: true },
+    { text: "La consommation et l'usure mécanique", correct: true },
     { text: "Uniquement le bruit du moteur", correct: false },
     { text: "Uniquement l'usure des pneus", correct: false },
   ], "L'éco-conduite préserve à la fois le budget carburant et la longévité du véhicule.", { difficulty: "facile" }),
@@ -981,29 +981,29 @@ export const QUESTIONS = [
     { text: "Attaché uniquement avec la ceinture adulte, sans siège spécifique", correct: false },
   ], "L'installation dos à la route protège mieux la nuque encore fragile du nourrisson en cas de choc frontal.", { difficulty: "facile" }),
   q("securite", "Le port du casque à vélo, pour un adulte, est :", [
-    { text: "Non obligatoire mais fortement recommandé", correct: true },
+    { text: "Non obligatoire, mais recommandé", correct: true },
     { text: "Obligatoire dans tous les cas", correct: false },
     { text: "Interdit pour les adultes", correct: false },
   ], "Le casque n'est obligatoire en France que pour les enfants de moins de 12 ans à vélo ; il reste vivement conseillé pour tous.", { difficulty: "facile" }),
 
   // Divers
   q("divers", "Un panneau « sens interdit sauf riverains » autorise à circuler :", [
-    { text: "Uniquement les résidents ou ayants droit de la zone concernée", correct: true },
+    { text: "Uniquement les résidents de la zone", correct: true },
     { text: "Tout véhicule à condition de rouler lentement", correct: false },
     { text: "Tout véhicule pendant la journée uniquement", correct: false },
   ], "Cette signalisation restreint l'accès aux seuls riverains ou usagers ayant une raison légitime de s'y trouver.", { difficulty: "facile" }),
   q("divers", "L'arrêt d'un véhicule, contrairement au stationnement, se caractérise par :", [
-    { text: "La présence du conducteur au volant ou à proximité immédiate, prêt à repartir", correct: true },
+    { text: "La présence du conducteur, prêt à repartir", correct: true },
     { text: "Une durée strictement inférieure à 5 minutes", correct: false },
     { text: "Le fait d'être autorisé n'importe où sur la chaussée", correct: false },
   ], "La distinction entre arrêt et stationnement repose sur la présence du conducteur, pas uniquement sur la durée."),
   q("divers", "Un péage d'autoroute impose de :", [
-    { text: "Adapter sa vitesse et respecter les distances de sécurité à l'approche des barrières", correct: true },
+    { text: "Ralentir et garder ses distances", correct: true },
     { text: "Accélérer pour passer rapidement les barrières", correct: false },
     { text: "Ignorer les distances de sécurité, la zone étant sécurisée", correct: false },
   ], "Les zones de péage concentrent ralentissements et changements de voie fréquents, nécessitant une vigilance accrue.", { difficulty: "facile" }),
   q("divers", "En cas de forte pluie réduisant fortement la visibilité, le comportement recommandé est de :", [
-    { text: "Réduire sa vitesse et augmenter les distances de sécurité, voire s'arrêter en lieu sûr si nécessaire", correct: true },
+    { text: "Réduire sa vitesse et augmenter les distances de sécurité", correct: true },
     { text: "Activer ses feux de détresse tout en continuant à rouler normalement", correct: false },
     { text: "Rouler au centre de la chaussée pour mieux voir", correct: false },
   ], "Les feux de détresse en roulant ne sont pas recommandés sauf cas très spécifiques ; mieux vaut ralentir ou s'arrêter en sécurité."),
@@ -1017,7 +1017,7 @@ export const QUESTIONS = [
     { text: "S'arrêter seulement au premier, le second étant redondant", correct: false },
   ], "Chaque panneau STOP rencontré impose un arrêt indépendant, même rapproché d'un autre.", { image: WM("AB4"), difficulty: "facile" }),
   q("signalisation", "Ce panneau de cédez-le-passage est associé à un panneau annonçant la distance jusqu'au carrefour. Cela sert à :", [
-    { text: "Vous permettre d'anticiper votre ralentissement", correct: true },
+    { text: "Anticiper votre ralentissement", correct: true },
     { text: "Indiquer une zone de stationnement", correct: false },
     { text: "Signaler un radar automatique", correct: false },
   ], "Le panonceau de distance permet une meilleure anticipation de la manœuvre à effectuer.", { image: WM("AB3a"), difficulty: "facile" }),
@@ -1027,7 +1027,7 @@ export const QUESTIONS = [
     { text: "De klaxonner pour prévenir les autres usagers", correct: false },
   ], "Face à un risque de perte d'adhérence, la prudence et la douceur de conduite sont essentielles.", { image: WM("A4"), difficulty: "facile" }),
   q("signalisation", "Ce panneau annonçant un carrefour à sens giratoire proche impose de :", [
-    { text: "Anticiper une réduction de vitesse et une cession de priorité à l'anneau", correct: true },
+    { text: "Ralentir pour céder le passage à l'anneau", correct: true },
     { text: "Vous arrêter immédiatement à la vue du panneau", correct: false },
     { text: "Accélérer pour vous y engager avant les autres", correct: false },
   ], "Le panneau annonce, il n'impose pas d'arrêt immédiat, mais une préparation à la manœuvre à venir.", { image: WM("A14"), difficulty: "facile" }),
@@ -1037,12 +1037,12 @@ export const QUESTIONS = [
     { text: "Une zone réservée aux taxis uniquement", correct: false },
   ], "Les panneaux d'indication bleus signalent des services ou aménagements utiles aux usagers, comme les parkings.", { image: WM("B4"), difficulty: "facile" }),
   q("signalisation", "La combinaison d'un panneau rond à listel rouge et d'un panonceau « sauf riverains » signifie que l'interdiction :", [
-    { text: "Ne s'applique pas aux résidents de la zone concernée", correct: true },
+    { text: "Ne s'applique pas aux résidents", correct: true },
     { text: "S'applique à tous sans exception", correct: false },
     { text: "Ne concerne que les poids lourds", correct: false },
   ], "Le panonceau restreint le champ d'application de l'interdiction principale à certaines catégories d'usagers.", { image: WM("B9i"), difficulty: "facile" }),
   q("signalisation", "Sur autoroute, un panneau annonçant un passage à niveau serait :", [
-    { text: "Incohérent, les passages à niveau n'existent pas sur autoroute", correct: true },
+    { text: "Incohérent", correct: true },
     { text: "Fréquent aux abords des gares", correct: false },
     { text: "Un simple ralentisseur signalé différemment", correct: false },
   ], "La conception des autoroutes exclut par nature tout croisement à niveau avec une voie ferrée.", { image: WM("AB1"), difficulty: "facile" }),
@@ -1082,12 +1082,12 @@ export const QUESTIONS = [
     { text: "Uniquement les conducteurs de plus de 65 ans", correct: false },
   ], "Les conducteurs novices ont des vitesses maximales réduites sur autoroute et voie rapide durant leur période probatoire."),
   q("vitesse", "Doubler la distance de sécurité avec le véhicule qui précède est recommandé lorsque :", [
-    { text: "Vous suivez un poids lourd ou un véhicule qui masque votre visibilité", correct: true },
+    { text: "Un véhicule masque votre visibilité", correct: true },
     { text: "Vous êtes seul sur la route", correct: false },
     { text: "Uniquement de nuit, jamais de jour", correct: false },
   ], "Un véhicule imposant réduit la visibilité vers l'avant, justifiant une distance de sécurité accrue pour anticiper les dangers."),
   q("vitesse", "Sur une route sinueuse de montagne, l'adaptation de la vitesse doit tenir compte principalement de :", [
-    { text: "La visibilité limitée dans les virages et le risque de croisement", correct: true },
+    { text: "La visibilité limitée dans les virages", correct: true },
     { text: "Uniquement de la limite affichée", correct: false },
     { text: "Uniquement de la largeur de la chaussée", correct: false },
   ], "En montagne, la configuration de la route (virages, visibilité réduite) prime souvent sur la simple limite légale affichée."),
@@ -1104,7 +1104,7 @@ export const QUESTIONS = [
     { text: "Une exclusion automatique et systématique de tout contrôle", correct: false },
   ], "Certains produits CBD contiennent des traces de THC pouvant fausser un contrôle, malgré leur légalité de vente.", { difficulty: "facile" }),
   q("conducteur", "Le certificat médical d'aptitude à la conduite est notamment requis pour :", [
-    { text: "Le renouvellement du permis poids lourd ou transport en commun", correct: true },
+    { text: "Le renouvellement du permis poids lourd", correct: true },
     { text: "Tout renouvellement de permis B classique", correct: false },
     { text: "Uniquement les conducteurs ayant eu un accident", correct: false },
   ], "Seules certaines catégories professionnelles de permis exigent un suivi médical périodique en France.", { difficulty: "facile" }),
@@ -1114,14 +1114,14 @@ export const QUESTIONS = [
     { text: "Uniquement en se déplaçant en préfecture sur rendez-vous", correct: false },
   ], "Tout titulaire de permis peut consulter son solde de points via les services numériques officiels dédiés.", { difficulty: "facile" }),
   q("conducteur", "Le fait de conduire avec des chaussures inadaptées (talons hauts, tongs) est :", [
-    { text: "Non explicitement interdit, mais peut être sanctionné en cas de défaut de maîtrise du véhicule", correct: true },
+    { text: "Non explicitement interdit", correct: true },
     { text: "Formellement interdit par un article précis du code", correct: false },
     { text: "Toujours toléré sans aucune conséquence possible", correct: false },
   ], "Il n'existe pas d'interdiction nommée, mais toute gêne avérée à la conduite peut être retenue comme un défaut de maîtrise.", { difficulty: "facile" }),
 
   // Autres usagers
   q("usagers", "Une remorque de vélo transportant un enfant doit être :", [
-    { text: "Équipée d'un dispositif réfléchissant et adaptée à un usage sécurisé", correct: true },
+    { text: "Équipée d'un dispositif réfléchissant", correct: true },
     { text: "Interdite en toutes circonstances", correct: false },
     { text: "Autorisée uniquement sur piste cyclable", correct: false },
   ], "Les remorques pour enfants sont autorisées à condition de respecter certains équipements de sécurité et de visibilité.", { difficulty: "facile" }),
@@ -1139,12 +1139,12 @@ export const QUESTIONS = [
 
   // Premiers secours
   q("secours", "Une entorse ou une fracture suspectée chez une victime consciente doit être :", [
-    { text: "Immobilisée sans être manipulée inutilement, en attendant les secours", correct: true },
+    { text: "Immobilisée en attendant les secours", correct: true },
     { text: "Remise en place immédiatement par le témoin", correct: false },
     { text: "Massée fermement pour soulager la douleur", correct: false },
   ], "Toute manipulation intempestive d'un membre potentiellement fracturé peut aggraver la blessure.", { difficulty: "facile" }),
   q("secours", "Face à une victime en état de choc (pâleur, sueurs, agitation), il convient de :", [
-    { text: "La rassurer, la couvrir et surveiller son état en attendant les secours", correct: true },
+    { text: "La rassurer, la couvrir et la surveiller", correct: true },
     { text: "La faire marcher pour la faire réagir", correct: false },
     { text: "Lui donner à boire rapidement pour la réhydrater", correct: false },
   ], "Le réconfort, la chaleur et la surveillance sont les gestes appropriés face à un état de choc, sans effort physique imposé à la victime."),
@@ -1163,7 +1163,7 @@ export const QUESTIONS = [
 
   // Environnement
   q("environnement", "L'utilisation du régulateur de vitesse sur route plane et dégagée contribue à :", [
-    { text: "Stabiliser la consommation de carburant en évitant les variations inutiles de régime", correct: true },
+    { text: "Stabiliser la consommation", correct: true },
     { text: "Augmenter systématiquement la consommation", correct: false },
     { text: "N'avoir aucun effet notable sur la consommation", correct: false },
   ], "Une vitesse stabilisée réduit les à-coups d'accélération qui augmentent la consommation de carburant.", { difficulty: "facile" }),
@@ -1175,7 +1175,7 @@ export const QUESTIONS = [
 
   // Sécurité & chargement
   q("securite", "Une remorque attelée à un véhicule doit être équipée :", [
-    { text: "De feux, de plaques d'immatriculation et parfois de freins selon son poids", correct: true },
+    { text: "De feux et d'une plaque d'immatriculation", correct: true },
     { text: "D'aucun équipement particulier si elle est légère", correct: false },
     { text: "D'aucun marquage, quel que soit son poids total", correct: false },
   ], "Les obligations d'équipement d'une remorque dépendent notamment de son poids total autorisé en charge (PTAC).", { difficulty: "facile" }),
@@ -1188,7 +1188,7 @@ export const QUESTIONS = [
 
   // Divers
   q("divers", "Le stationnement de nuit sans éclairage public suffisant impose de :", [
-    { text: "Laisser les feux de position allumés si le véhicule n'est pas visible autrement", correct: true },
+    { text: "Laisser ses feux de position allumés", correct: true },
     { text: "Aucune précaution particulière n'est nécessaire", correct: false },
     { text: "Ce type de stationnement est interdit dans tous les cas", correct: false },
   ], "Dans certaines conditions de faible visibilité, un véhicule stationné doit rester repérable par les autres usagers.", { difficulty: "facile" }),
@@ -1198,12 +1198,12 @@ export const QUESTIONS = [
     { text: "Utiliser le clignotant gauche pour signaler la sortie", correct: false },
   ], "L'usage du clignotant en sortie de giratoire est une règle de courtoisie et de sécurité essentielle pour informer les autres usagers.", { difficulty: "facile" }),
   q("divers", "La conduite sans permis valide (jamais obtenu, suspendu ou invalidé) est :", [
-    { text: "Un délit passible d'amende, de peine de prison et de confiscation possible du véhicule", correct: true },
+    { text: "Un délit", correct: true },
     { text: "Une simple contravention mineure", correct: false },
     { text: "Sanctionnée uniquement par une amende forfaitaire", correct: false },
   ], "La conduite sans droit à conduire est un délit pénal sévèrement sanctionné en droit français.", { difficulty: "facile" }),
   q("divers", "Un panneau de fin d'agglomération marque également :", [
-    { text: "Le retour aux limitations de vitesse hors agglomération", correct: true },
+    { text: "Le retour aux limitations hors agglomération", correct: true },
     { text: "Une zone de danger accru", correct: false },
     { text: "Aucun changement pour la vitesse autorisée", correct: false },
   ], "Le panneau de fin d'agglomération (barré) rétablit les règles de circulation applicables hors zone urbaine, notamment la vitesse.", { difficulty: "facile" }),
@@ -1212,22 +1212,22 @@ export const QUESTIONS = [
 
   // Signalisation
   q("signalisation", "Un panneau STOP implanté à la sortie d'un parking ou d'une station-service :", [
-    { text: "A la même valeur réglementaire qu'un STOP sur une route publique", correct: true },
+    { text: "A la même valeur que sur une route publique", correct: true },
     { text: "N'a qu'une valeur indicative sur terrain privé", correct: false },
     { text: "N'a de valeur qu'entre 8h et 20h", correct: false },
   ], "Dès lors qu'il est implanté conformément à la réglementation, un panneau STOP s'impose quel que soit le contexte de son emplacement.", { image: WM("AB4") }),
   q("signalisation", "Vous voyez un cédez-le-passage suivi d'un panonceau indiquant la distance visuelle disponible. Cela vous aide à :", [
-    { text: "Évaluer si vous avez le temps de vous engager en sécurité", correct: true },
+    { text: "Évaluer si vous pouvez vous engager", correct: true },
     { text: "Connaître la vitesse maximale autorisée", correct: false },
     { text: "Repérer la présence d'un radar automatique", correct: false },
   ], "Ce panonceau informe sur la distance de visibilité réelle disponible pour s'engager en sécurité au carrefour.", { image: WM("AB3a"), difficulty: "facile" }),
   q("signalisation", "Un panneau de danger « chaussée rétrécie » impose de :", [
-    { text: "Ralentir et laisser la priorité selon le marquage ou la configuration", correct: true },
+    { text: "Ralentir et s'adapter à la signalisation", correct: true },
     { text: "Accélérer pour passer avant les autres véhicules", correct: false },
     { text: "Accélérer pour anticiper le rétrécissement", correct: false },
   ], "Un rétrécissement de chaussée impose prudence et parfois une priorité de passage à déterminer selon la signalisation locale.", { image: WM("A4"), difficulty: "facile" }),
   q("signalisation", "Ce panneau annonçant un carrefour où vous êtes prioritaire reste valable jusqu'à :", [
-    { text: "Le prochain panneau qui modifie ou annule cette priorité", correct: true },
+    { text: "Un nouveau panneau la modifiant", correct: true },
     { text: "300 mètres fixes dans tous les cas", correct: false },
     { text: "100 mètres, quelle que soit la route", correct: false },
   ], "La validité d'une signalisation de priorité s'étend jusqu'au prochain élément de signalisation qui la modifie explicitement.", { image: WM("A14"), difficulty: "facile" }),
@@ -1244,7 +1244,7 @@ export const QUESTIONS = [
 
   // Priorités
   q("priorites", "Sur une chaussée à sens unique élargie ponctuellement pour permettre un croisement, la priorité va généralement :", [
-    { text: "Au véhicule qui a la meilleure visibilité ou selon la signalisation locale", correct: true },
+    { text: "Au véhicule désigné par la signalisation", correct: true },
     { text: "Toujours au véhicule le plus rapide", correct: false },
     { text: "Toujours au véhicule arrivé en dernier", correct: false },
   ], "Ces configurations particulières sont souvent réglées par une signalisation dédiée ; à défaut, prudence et courtoisie priment."),
@@ -1272,12 +1272,12 @@ export const QUESTIONS = [
     { text: "Une marge de 50% systématique", correct: false },
   ], "Les radars appliquent une marge d'erreur technique réglementaire déduite de la vitesse mesurée avant sanction.", { image: "https://images.unsplash.com/photo-1782753280065-f73603cc400c?auto=format&fit=crop&w=800&q=70" }),
   q("vitesse", "Sur une route mouillée après une longue période de sécheresse, le risque de glissance est :", [
-    { text: "Accru dans les premières minutes de pluie, du fait des résidus d'huile remontés à la surface", correct: true },
+    { text: "Accru dans les premières minutes de pluie", correct: true },
     { text: "Inexistant, la pluie ne fait que nettoyer la route", correct: false },
     { text: "Uniquement présent après une chute de neige", correct: false },
   ], "Les premières minutes de pluie après une sécheresse rendent la chaussée particulièrement glissante à cause des dépôts d'hydrocarbures."),
   q("vitesse", "Une distance de sécurité correctement respectée permet notamment de :", [
-    { text: "Voir plus loin devant le véhicule qui précède et anticiper les dangers", correct: true },
+    { text: "Voir plus loin et anticiper les dangers", correct: true },
     { text: "Uniquement d'éviter une amende", correct: false },
     { text: "N'avoir aucun effet sur l'anticipation visuelle", correct: false },
   ], "Une distance suffisante améliore aussi l'anticipation visuelle des dangers situés au-delà du véhicule précédent.", { difficulty: "facile" }),
@@ -1319,14 +1319,14 @@ export const QUESTIONS = [
     { text: "Jamais déplacée, sans exception, avant l'arrivée des secours", correct: false },
   ], "En cas de danger vital immédiat, une extraction d'urgence peut être justifiée avant l'arrivée des secours spécialisés."),
   q("secours", "Après avoir alerté les secours, il est important de :", [
-    { text: "Rester à proximité du téléphone pour guider ou renseigner les secours si besoin", correct: true },
+    { text: "Rester joignable par téléphone", correct: true },
     { text: "Raccrocher immédiatement et quitter les lieux", correct: false },
     { text: "Éteindre son téléphone pour économiser la batterie", correct: false },
   ], "Rester joignable permet aux services de secours d'obtenir des précisions complémentaires si nécessaire.", { difficulty: "facile" }),
 
   // Mécanique
   q("mecanique", "Un pneu neige (hiver) se différencie d'un pneu été notamment par :", [
-    { text: "Une gomme plus souple à basse température et des lamelles plus nombreuses", correct: true },
+    { text: "Une gomme plus souple à basse température", correct: true },
     { text: "Une taille différente obligatoire", correct: false },
     { text: "Une couleur différente réglementaire", correct: false },
   ], "La composition de la gomme et le motif de la sculpture des pneus hiver optimisent l'adhérence par temps froid.", { difficulty: "facile" }),
@@ -1350,19 +1350,19 @@ export const QUESTIONS = [
     { text: "Une simple recommandation facultative, jamais une obligation", correct: false },
   ], "Si le chargement masque les feux ou la plaque, une signalisation complémentaire homologuée est obligatoire.", { difficulty: "facile" }),
   q("securite", "Le port de la ceinture pendant la grossesse est :", [
-    { text: "Obligatoire, en positionnant correctement la sangle sous le ventre", correct: true },
+    { text: "Obligatoire", correct: true },
     { text: "Déconseillé, il vaut mieux ne pas l'attacher", correct: false },
     { text: "Facultatif, sur simple avis médical", correct: false },
   ], "La ceinture reste obligatoire et protectrice pendant la grossesse, à condition d'être positionnée correctement.", { difficulty: "facile" }),
 
   // Divers
   q("divers", "Un rond-point avec anneau franchissable (bande surélevée) autour du terre-plein central est destiné :", [
-    { text: "Aux véhicules longs qui ont besoin d'un espace de giration supplémentaire", correct: true },
+    { text: "Aux véhicules longs", correct: true },
     { text: "Au stationnement temporaire", correct: false },
     { text: "Exclusivement aux vélos", correct: false },
   ], "Cette bande facilite le passage des poids lourds ou véhicules longs sans les contraindre à mordre sur le terre-plein central."),
   q("divers", "La carte grise barrée et annotée de la mention « vendu le » sert à :", [
-    { text: "Attester provisoirement de la cession du véhicule lors d'une vente entre particuliers", correct: true },
+    { text: "Attester de la cession du véhicule", correct: true },
     { text: "Prouver le contrôle technique", correct: false },
     { text: "Remplacer définitivement la nouvelle carte grise", correct: false },
   ], "Cette mention manuscrite constitue une preuve provisoire de la vente en attendant le nouveau certificat d'immatriculation.", { difficulty: "facile" }),
@@ -1376,7 +1376,7 @@ export const QUESTIONS = [
 
   // Signalisation
   q("signalisation", "Un panneau STOP est temporairement recouvert d'un cache lors de travaux. Vous devez :", [
-    { text: "Respecter la signalisation temporaire mise en place, qui remplace le panneau masqué", correct: true },
+    { text: "Respecter la signalisation temporaire", correct: true },
     { text: "Vous arrêter quand même car le panneau existe toujours dessous", correct: false },
     { text: "Vous arrêter par réflexe, au cas où, même sans certitude", correct: false },
   ], "Un panneau masqué ou recouvert n'est plus applicable ; c'est la signalisation temporaire visible qui prévaut.", { image: WM("AB4"), difficulty: "facile" }),
@@ -1408,7 +1408,7 @@ export const QUESTIONS = [
     { text: "Le respecter uniquement s'il est accompagné d'un clignotant", correct: false },
   ], "Les gestes des cyclistes pour indiquer un changement de direction ont la même valeur que les clignotants d'un véhicule motorisé."),
   q("priorites", "Sur une aire de service d'autoroute, la circulation suit :", [
-    { text: "Les règles de priorité à droite en l'absence de signalisation spécifique, comme un parking classique", correct: true },
+    { text: "La priorité à droite, sauf signalisation contraire", correct: true },
     { text: "Les mêmes règles strictes que sur la voie principale de l'autoroute", correct: false },
     { text: "Aucune règle, chacun circule comme il le souhaite", correct: false },
   ], "Les aires de service, assimilées à des espaces privés ouverts à la circulation, suivent généralement la priorité à droite par défaut.", { difficulty: "facile" }),
@@ -1426,19 +1426,19 @@ export const QUESTIONS = [
     { text: "Augmentée pour compenser le poids supplémentaire", correct: false },
   ], "La traction d'une remorque impose des limitations de vitesse spécifiques, notamment sur autoroute et voie rapide."),
   q("vitesse", "Une accélération brutale après un feu vert entraîne :", [
-    { text: "Une surconsommation et une usure prématurée sans gain de temps significatif", correct: true },
+    { text: "Une surconsommation", correct: true },
     { text: "Un gain de temps important sur un trajet urbain", correct: false },
     { text: "Un gain de temps notable sur autoroute", correct: false },
   ], "En ville, les accélérations brusques n'apportent qu'un gain de temps marginal tout en augmentant consommation et usure.", { difficulty: "facile" }),
   q("vitesse", "Face à un animal sauvage traversant soudainement la route, la meilleure réaction est de :", [
-    { text: "Freiner fermement en ligne droite sans donner de coup de volant brusque", correct: true },
+    { text: "Freiner fermement en ligne droite", correct: true },
     { text: "Faire une embardée pour l'éviter à tout prix", correct: false },
     { text: "Klaxonner fort en maintenant la même vitesse", correct: false },
   ], "Une embardée pour éviter un animal peut provoquer une sortie de route ou une collision plus grave qu'un freinage contrôlé."),
 
   // Le conducteur
   q("conducteur", "L'usage d'écouteurs dans les deux oreilles en conduisant est :", [
-    { text: "Interdit, car cela réduit la perception des sons environnants (sirènes, klaxons)", correct: true },
+    { text: "Interdit", correct: true },
     { text: "Autorisé sans restriction", correct: false },
     { text: "Autorisé si le volume est réglé faible", correct: false },
   ], "Le port d'écouteurs dans les deux oreilles est spécifiquement interdit au volant, contrairement au kit mains libres classique.", { difficulty: "facile" }),
@@ -1467,19 +1467,19 @@ export const QUESTIONS = [
     { text: "Pratiquer un massage cardiaque même sans aucune formation", correct: false },
   ], "Protéger et alerter ne nécessitent aucune compétence médicale particulière et restent à la portée de tout témoin.", { difficulty: "facile" }),
   q("secours", "La trousse de premiers secours dans un véhicule, bien que non obligatoire en France, permet de :", [
-    { text: "Disposer de matériel de base en cas de petit incident avant l'arrivée des secours", correct: true },
+    { text: "Disposer de matériel de base en attendant les secours", correct: true },
     { text: "Remplacer entièrement l'intervention des services de secours", correct: false },
     { text: "Est en réalité obligatoire dans tout véhicule en France", correct: false },
   ], "Une trousse de secours reste un complément utile, jamais un substitut aux services de secours professionnels.", { difficulty: "facile" }),
 
   // Mécanique
   q("mecanique", "La date de fabrication d'un pneu, indiquée par un code à 4 chiffres sur le flanc, permet de connaître :", [
-    { text: "Son ancienneté, un pneu trop vieux perdant en performance même peu usé", correct: true },
+    { text: "Son ancienneté", correct: true },
     { text: "Uniquement le pays de fabrication", correct: false },
     { text: "Le nombre de kilomètres déjà parcourus", correct: false },
   ], "Un pneu vieillit chimiquement même sans usure visible ; ce code permet de vérifier son âge réel."),
   q("mecanique", "Le voyant de température moteur allumé en rouge impose de :", [
-    { text: "S'arrêter dès que possible en sécurité pour éviter une casse moteur", correct: true },
+    { text: "S'arrêter dès que possible", correct: true },
     { text: "Continuer à rouler jusqu'à destination", correct: false },
     { text: "Ouvrir le capot en roulant pour refroidir le moteur", correct: false },
   ], "Poursuivre la route avec une surchauffe moteur avérée risque d'endommager gravement et durablement le moteur.", { difficulty: "facile" }),
@@ -1506,7 +1506,7 @@ export const QUESTIONS = [
     { text: "Aucune sanction si le véhicule parcourt moins de 500 km par an", correct: false },
   ], "Circuler avec un contrôle technique expiré constitue une infraction sanctionnée, même en l'absence d'incident."),
   q("divers", "Le franchissement d'une ligne blanche continue pour dépasser est :", [
-    { text: "Interdit, cette ligne signale l'absence de visibilité suffisante pour dépasser en sécurité", correct: true },
+    { text: "Interdit", correct: true },
     { text: "Autorisé si aucun véhicule n'arrive en face", correct: false },
     { text: "Autorisé la nuit uniquement", correct: false },
   ], "La ligne continue matérialise une zone où le dépassement est jugé dangereux, indépendamment du trafic observé au moment du dépassement.", { difficulty: "facile" }),
@@ -1530,12 +1530,12 @@ export const QUESTIONS = [
     { text: "Indique une zone de stationnement autorisé", correct: false },
   ], "Le triangle peint au sol est le pendant du panneau cédez-le-passage, renforçant sa visibilité pour l'automobiliste.", { image: WM("AB3a") }),
   q("signalisation", "Face à un panneau de danger annonçant des travaux, la prudence recommandée inclut :", [
-    { text: "De réduire sa vitesse et d'être attentif à la présence éventuelle d'ouvriers", correct: true },
+    { text: "De réduire sa vitesse", correct: true },
     { text: "De klaxonner pour signaler son passage", correct: false },
     { text: "D'accélérer pour traverser rapidement la zone", correct: false },
   ], "Les zones de travaux exigent une vigilance accrue pour la sécurité du personnel et des autres usagers.", { image: WM("A4"), difficulty: "facile" }),
   q("signalisation", "Un panneau annonçant un carrefour peut être positionné à une distance variable selon :", [
-    { text: "La vitesse habituelle pratiquée sur la portion de route concernée", correct: true },
+    { text: "La vitesse pratiquée sur la route", correct: true },
     { text: "Une distance fixe unique en toute circonstance", correct: false },
     { text: "La taille de la commune traversée", correct: false },
   ], "La distance d'implantation d'un panneau tient compte de la vitesse pratiquée pour garantir un temps d'anticipation suffisant.", { image: WM("A14") }),
@@ -1547,19 +1547,19 @@ export const QUESTIONS = [
     { text: "À personne s'il a mis son clignotant à temps", correct: false },
   ], "Le demi-tour est une manœuvre non prioritaire imposant de céder le passage à tous les usagers concernés.", { difficulty: "facile" }),
   q("priorites", "Vous circulez sur une route et un panneau « voie prioritaire » cesse brusquement sans panneau de fin explicite mais avec un carrefour classique qui suit. Vous devez :", [
-    { text: "Redoubler de prudence, la priorité peut ne plus s'appliquer selon la configuration réelle du carrefour suivant", correct: true },
+    { text: "Redoubler de prudence", correct: true },
     { text: "Continuer à vous croire prioritaire indéfiniment", correct: false },
     { text: "Vous arrêter systématiquement par précaution", correct: false },
   ], "Face à une ambiguïté de signalisation, la prudence impose de vérifier la configuration réelle plutôt que de présumer une priorité."),
   q("priorites", "Sur une place partagée entre piétons, cyclistes et véhicules (voie mixte), la priorité générale va :", [
-    { text: "Aux usagers les plus vulnérables, notamment les piétons", correct: true },
+    { text: "Aux usagers les plus vulnérables", correct: true },
     { text: "Toujours aux véhicules motorisés", correct: false },
     { text: "Toujours au véhicule le plus rapide", correct: false },
   ], "Dans les espaces partagés à faible vitesse, la hiérarchie de prudence favorise systématiquement les usagers les plus vulnérables."),
 
   // Vitesse & distances
   q("vitesse", "Le respect de la vitesse limite en agglomération réduit particulièrement le risque pour :", [
-    { text: "Les piétons et cyclistes, plus vulnérables lors d'un choc à vitesse élevée", correct: true },
+    { text: "Les piétons et les cyclistes", correct: true },
     { text: "Uniquement les autres automobilistes", correct: false },
     { text: "Uniquement les conducteurs eux-mêmes", correct: false },
   ], "À 50 km/h, les conséquences d'un choc avec un piéton sont nettement plus graves qu'à 30 km/h, d'où l'importance du respect des limites en ville."),
@@ -1569,14 +1569,14 @@ export const QUESTIONS = [
     { text: "Simple inconfort pour les passagers, sans autre danger", correct: false },
   ], "Une vitesse excessive en virage peut dépasser la capacité d'adhérence des pneus, provoquant une perte de contrôle.", { difficulty: "facile" }),
   q("vitesse", "La distance de sécurité recommandée sur autoroute à 130 km/h est d'environ :", [
-    { text: "70 mètres minimum (règle des 2 secondes)", correct: true },
+    { text: "70 mètres", correct: true },
     { text: "10 mètres", correct: false },
     { text: "150 mètres, jamais moins", correct: false },
   ], "À 130 km/h, respecter deux secondes d'intervalle correspond à environ 70 mètres de distance avec le véhicule qui précède."),
 
   // Le conducteur
   q("conducteur", "Un conducteur ayant consommé de l'alcool la veille au soir peut encore être positif au contrôle le lendemain matin car :", [
-    { text: "L'élimination de l'alcool dans le sang prend plusieurs heures selon la quantité consommée", correct: true },
+    { text: "L'élimination de l'alcool prend plusieurs heures", correct: true },
     { text: "L'alcool est toujours totalement éliminé après une nuit de sommeil", correct: false },
     { text: "Le contrôle du matin ne mesure jamais l'alcool de la veille", correct: false },
   ], "Le temps d'élimination de l'alcool dépend de la quantité ingérée et peut dépasser une nuit complète de sommeil."),
@@ -1588,7 +1588,7 @@ export const QUESTIONS = [
 
   // Autres usagers
   q("usagers", "Un piéton portant un brassard ou un gilet orange peut être :", [
-    { text: "Une personne déficiente auditive ou visuelle nécessitant une vigilance accrue", correct: true },
+    { text: "Une personne déficiente auditive ou visuelle", correct: true },
     { text: "Un signe sans signification particulière", correct: false },
     { text: "Un agent de la circulation en tenue non officielle", correct: false },
   ], "Certains équipements distinctifs signalent des usagers en situation de handicap nécessitant une attention particulière.", { difficulty: "facile" }),
@@ -1631,7 +1631,7 @@ export const QUESTIONS = [
 
   // Sécurité & chargement
   q("securite", "La visibilité arrière peut être réduite par un chargement volumineux. Dans ce cas, il faut :", [
-    { text: "S'assurer d'une visibilité suffisante via les rétroviseurs latéraux ou une caméra de recul", correct: true },
+    { text: "S'assurer d'une bonne visibilité avec les rétroviseurs latéraux", correct: true },
     { text: "Considérer que cela n'a pas d'incidence sur la conduite", correct: false },
     { text: "Rouler uniquement de jour pour compenser", correct: false },
   ], "Un chargement masquant la vue arrière impose de renforcer la vigilance via d'autres moyens de contrôle visuel."),
@@ -1657,12 +1657,12 @@ export const QUESTIONS = [
 
   // Signalisation
   q("signalisation", "Un panneau STOP placé juste avant une voie ferrée sans barrière impose un arrêt :", [
-    { text: "Obligatoire avant de traverser la voie, en vérifiant qu'aucun train n'approche", correct: true },
+    { text: "Obligatoire", correct: true },
     { text: "Facultatif si aucun train n'est visible", correct: false },
     { text: "Uniquement si un feu clignotant est également allumé", correct: false },
   ], "L'arrêt au STOP reste obligatoire et permet de vérifier l'absence de danger avant de traverser une voie non protégée.", { image: WM("AB4") }),
   q("signalisation", "Le panneau cédez-le-passage, contrairement au STOP, permet de :", [
-    { text: "Franchir le carrefour sans arrêt total si la voie est manifestement libre", correct: true },
+    { text: "Franchir le carrefour sans arrêt si la voie est libre", correct: true },
     { text: "Ne jamais s'arrêter, même si un véhicule arrive", correct: false },
     { text: "S'arrêter uniquement de nuit", correct: false },
   ], "La différence fondamentale entre les deux panneaux réside dans l'obligation ou non d'un arrêt total, indépendamment du trafic observé.", { image: WM("AB3a"), difficulty: "facile" }),
@@ -1674,29 +1674,29 @@ export const QUESTIONS = [
 
   // Priorités
   q("priorites", "Vous arrivez à un carrefour où la signalisation semble contradictoire (panneau prioritaire mais marquage effacé suggérant une priorité à droite). Vous devez :", [
-    { text: "Redoubler de prudence et vous comporter comme si vous n'étiez pas prioritaire", correct: true },
+    { text: "Vous comporter comme si vous n'étiez pas prioritaire", correct: true },
     { text: "Vous fier uniquement au panneau sans ralentir", correct: false },
     { text: "Vous arrêter complètement par principe", correct: false },
   ], "En cas de doute sur la signalisation réelle, la prudence impose de ralentir et de vérifier avant de s'engager."),
   q("priorites", "Sur une route à sens unique élargie temporairement pour des travaux, la priorité de circulation est déterminée par :", [
-    { text: "La signalisation temporaire mise en place par le gestionnaire de voirie", correct: true },
+    { text: "La signalisation temporaire en place", correct: true },
     { text: "L'ordre d'arrivée des véhicules uniquement", correct: false },
     { text: "La taille respective des véhicules concernés", correct: false },
   ], "Toute configuration temporaire de circulation est encadrée par une signalisation dédiée qui prime sur les règles habituelles."),
   q("priorites", "Face à deux véhicules arrivant simultanément à un carrefour où l'un vient de face et tourne à droite, l'autre venant de la droite continuant tout droit :", [
-    { text: "C'est le véhicule venant de la droite qui est prioritaire, sauf signalisation contraire", correct: true },
+    { text: "C'est le véhicule venant de la droite", correct: true },
     { text: "C'est toujours celui qui tourne qui passe en premier", correct: false },
     { text: "C'est celui qui roule le plus vite qui passe en premier", correct: false },
   ], "En l'absence de signalisation, la priorité à droite prévaut sur les autres configurations de mouvement.", { difficulty: "facile" }),
 
   // Vitesse & distances
   q("vitesse", "Un dépassement sur route à double sens nécessite une distance de visibilité suffisante pour :", [
-    { text: "Terminer la manœuvre avant qu'un véhicule en face n'arrive à votre hauteur", correct: true },
+    { text: "Terminer la manœuvre en sécurité", correct: true },
     { text: "Seulement dépasser la moitié du véhicule visé", correct: false },
     { text: "Doubler en quelques secondes, sans autre condition", correct: false },
   ], "Le dépassement doit être anticipé avec une marge de sécurité suffisante pour se rabattre bien avant tout véhicule venant en face."),
   q("vitesse", "La conduite en peloton (groupe rapproché de véhicules à vitesse élevée) présente un risque accru car :", [
-    { text: "Elle réduit la marge de manœuvre en cas de freinage d'urgence du premier véhicule", correct: true },
+    { text: "Elle réduit la marge de freinage", correct: true },
     { text: "Elle améliore l'aérodynamisme du groupe sans risque", correct: false },
     { text: "Elle est interdite en toutes circonstances sur route ouverte", correct: false },
   ], "Rouler en groupe rapproché amplifie le risque de carambolage en cas de freinage brusque du véhicule de tête.", { difficulty: "facile" }),
@@ -1713,14 +1713,14 @@ export const QUESTIONS = [
     { text: "Non, sauf si l'employeur conduisait lui-même le véhicule", correct: false },
   ], "L'employeur qui impose ou tolère l'usage du téléphone au volant dans un cadre professionnel peut voir sa responsabilité engagée."),
   q("conducteur", "Une consommation excessive de caféine avant un long trajet pour lutter contre la fatigue :", [
-    { text: "Peut retarder les signes de fatigue mais ne remplace jamais une vraie pause ou du sommeil", correct: true },
+    { text: "Ne remplace jamais une vraie pause", correct: true },
     { text: "Élimine totalement le risque de somnolence au volant", correct: false },
     { text: "N'a strictement aucun effet sur la vigilance", correct: false },
   ], "Aucune substance stimulante ne remplace le repos réel ; l'effet est temporaire et limité.", { difficulty: "facile" }),
 
   // Autres usagers
   q("usagers", "Un livreur à vélo-cargo circulant en ville doit respecter :", [
-    { text: "Les mêmes règles de circulation que tout cycliste, malgré le gabarit plus large de son véhicule", correct: true },
+    { text: "Les mêmes règles que tout cycliste", correct: true },
     { text: "Aucune règle particulière liée à son activité professionnelle", correct: false },
     { text: "Les règles applicables aux véhicules utilitaires motorisés", correct: false },
   ], "Le statut professionnel n'exempte pas un cycliste, même équipé d'un vélo-cargo, du respect du code de la route.", { difficulty: "facile" }),
@@ -1732,24 +1732,24 @@ export const QUESTIONS = [
 
   // Premiers secours
   q("secours", "La position latérale de sécurité (PLS) vise principalement à :", [
-    { text: "Éviter que la victime ne s'étouffe avec sa langue ou des vomissements", correct: true },
+    { text: "Éviter que la victime ne s'étouffe", correct: true },
     { text: "Réchauffer la victime", correct: false },
     { text: "Faciliter la prise de sa tension artérielle", correct: false },
   ], "La PLS dégage les voies respiratoires en position latérale, prévenant les risques d'obstruction chez une victime inconsciente qui respire.", { difficulty: "facile" }),
   q("secours", "Face à une victime consciente présentant une douleur thoracique intense, il faut :", [
-    { text: "Alerter immédiatement les secours et la laisser en position confortable", correct: true },
+    { text: "Alerter immédiatement les secours", correct: true },
     { text: "La faire marcher pour évaluer la gravité", correct: false },
     { text: "Attendre de voir si la douleur passe avant d'alerter", correct: false },
   ], "Une douleur thoracique peut signaler une urgence cardiaque nécessitant une alerte rapide sans effort physique imposé à la victime."),
 
   // Mécanique
   q("mecanique", "Une fuite d'huile visible sous un véhicule stationné impose de :", [
-    { text: "Faire vérifier le véhicule avant de reprendre la route sur un long trajet", correct: true },
+    { text: "Faire vérifier le véhicule", correct: true },
     { text: "Ignorer ce signe s'il est minime", correct: false },
     { text: "Rajouter simplement de l'huile sans chercher la cause", correct: false },
   ], "Une fuite, même minime, peut révéler un problème mécanique s'aggravant progressivement et affectant la sécurité.", { difficulty: "facile" }),
   q("mecanique", "L'éclairage arrière (feux stop) défaillant expose le conducteur à :", [
-    { text: "Une sanction et un risque accru de collision par l'arrière", correct: true },
+    { text: "Une sanction et un risque de collision", correct: true },
     { text: "Aucun risque particulier de jour", correct: false },
     { text: "Un simple avertissement sans amende", correct: false },
   ], "Les feux stop informent les véhicules suiveurs d'un freinage ; leur absence augmente fortement le risque de collision arrière.", { difficulty: "facile" }),
@@ -1763,19 +1763,19 @@ export const QUESTIONS = [
 
   // Sécurité & chargement
   q("securite", "Un enfant assis à l'avant du véhicule avec un airbag actif nécessite :", [
-    { text: "Une désactivation de l'airbag passager si un siège dos à la route est utilisé", correct: true },
+    { text: "L'airbag désactivé si le siège est dos à la route", correct: true },
     { text: "Aucune précaution particulière", correct: false },
     { text: "Uniquement une ceinture supplémentaire", correct: false },
   ], "Un airbag qui se déclenche sur un siège dos à la route peut gravement blesser un enfant ; sa désactivation est alors indispensable.", { difficulty: "facile" }),
 
   // Divers
   q("divers", "Le défaut d'assurance d'un véhicule impliqué dans un accident expose son conducteur à :", [
-    { text: "Des sanctions pénales et la prise en charge personnelle des dommages causés", correct: true },
+    { text: "Des sanctions pénales", correct: true },
     { text: "Aucune conséquence si l'accident est mineur", correct: false },
     { text: "Une simple mise en demeure sans autre suite", correct: false },
   ], "Rouler sans assurance est un délit et prive le responsable de toute couverture pour les dommages qu'il cause à autrui."),
   q("divers", "Sur une route à caractère prioritaire traversant plusieurs petites intersections, la priorité :", [
-    { text: "Reste acquise à chaque intersection tant que la signalisation le confirme", correct: true },
+    { text: "Reste acquise selon la signalisation", correct: true },
     { text: "Doit être renégociée à chaque carrefour selon le trafic", correct: false },
     { text: "N'est valable qu'à la première intersection rencontrée", correct: false },
   ], "Une route classée prioritaire conserve ce statut sur toute sa longueur signalée, sans qu'il soit besoin de le revérifier à chaque croisement."),
@@ -1794,7 +1794,7 @@ export const QUESTIONS = [
     { text: "Le véhicule prioritaire est un deux-roues", correct: false },
   ], "L'obligation de céder le passage s'applique indépendamment du comportement du véhicule prioritaire.", { image: WM("AB3a"), difficulty: "facile" }),
   q("signalisation", "Un panneau de danger annonçant un fort dénivelé impose de :", [
-    { text: "Adapter sa vitesse et anticiper l'usage du frein moteur en descente", correct: true },
+    { text: "Adapter sa vitesse et utiliser le frein moteur", correct: true },
     { text: "Accélérer pour prendre de l'élan avant la pente", correct: false },
     { text: "Utiliser uniquement le frein à main en descente", correct: false },
   ], "Les fortes déclivités nécessitent une gestion anticipée de la vitesse pour éviter une surchauffe des freins.", { image: WM("A4"), difficulty: "facile" }),
@@ -1830,7 +1830,7 @@ export const QUESTIONS = [
     { text: "Arrêter systématiquement de conduire pendant toute la durée du traitement", correct: false },
   ], "Certains traitements chroniques peuvent affecter la vigilance ; un avis médical permet d'anticiper les précautions nécessaires."),
   q("conducteur", "Un conducteur peut-il perdre des points sans en être informé immédiatement ?", [
-    { text: "Non, un retrait de points est notifié systématiquement par courrier officiel", correct: true },
+    { text: "Non, il est notifié par courrier", correct: true },
     { text: "Oui, l'information peut rester confidentielle indéfiniment", correct: false },
     { text: "Oui, mais seulement pour les infractions mineures", correct: false },
   ], "Tout retrait de points fait l'objet d'une notification officielle au titulaire du permis concerné.", { difficulty: "facile" }),
@@ -1842,7 +1842,7 @@ export const QUESTIONS = [
     { text: "Le milieu de la chaussée pour être vu de loin", correct: false },
   ], "La présence d'une poussette réduit la mobilité du piéton, rendant essentiel le choix d'un point de traversée sécurisé.", { difficulty: "facile" }),
   q("usagers", "Face à un cycliste circulant sur la chaussée alors qu'une piste cyclable existe à proximité, vous devez :", [
-    { text: "Le traiter comme n'importe quel usager de la route et le dépasser avec les distances réglementaires", correct: true },
+    { text: "Le dépasser avec les distances réglementaires", correct: true },
     { text: "Le klaxonner pour l'inciter à rejoindre la piste cyclable", correct: false },
     { text: "Le doubler sans respecter de distance particulière", correct: false },
   ], "L'usage de la piste cyclable n'est pas toujours obligatoire ; le cycliste reste un usager légitime de la chaussée à respecter."),
@@ -1866,7 +1866,7 @@ export const QUESTIONS = [
     { text: "Elle ne s'use jamais avec le temps", correct: false },
   ], "Le respect strict des intervalles de remplacement de la courroie de distribution évite une avarie moteur majeure."),
   q("mecanique", "Un rétroviseur cassé ou manquant sur un véhicule est :", [
-    { text: "Un motif de contre-visite au contrôle technique et une source de danger", correct: true },
+    { text: "Un motif de contre-visite", correct: true },
     { text: "Sans conséquence tant qu'il en reste au moins un", correct: false },
     { text: "Uniquement un problème esthétique", correct: false },
   ], "Chaque rétroviseur réglementaire contribue à la visibilité globale du conducteur et doit être en bon état.", { difficulty: "facile" }),
@@ -1905,12 +1905,12 @@ export const QUESTIONS = [
     { text: "N'est requis qu'aux heures de pointe", correct: false },
   ], "La fréquentation d'une route n'a aucune incidence sur le caractère obligatoire de l'arrêt au STOP.", { image: WM("AB4"), difficulty: "facile" }),
   q("signalisation", "Un panneau cédez-le-passage à la sortie d'un giratoire signale que vous devez céder aux :", [
-    { text: "Piétons et cyclistes engagés sur la traversée que vous coupez en sortant", correct: true },
+    { text: "Piétons et cyclistes qui traversent", correct: true },
     { text: "Véhicules restant sur l'anneau uniquement", correct: false },
     { text: "Véhicules garés à proximité du giratoire", correct: false },
   ], "En sortie de giratoire, la priorité doit souvent être laissée aux piétons et cyclistes traversant la voie de sortie.", { image: WM("AB3a") }),
   q("signalisation", "Un panneau de danger « projection de gravillons » invite à :", [
-    { text: "Réduire sa vitesse pour limiter les risques d'impact et de perte d'adhérence", correct: true },
+    { text: "Réduire sa vitesse", correct: true },
     { text: "Accélérer pour quitter rapidement la zone à risque", correct: false },
     { text: "Rouler au centre de la chaussée uniquement", correct: false },
   ], "Les zones récemment traitées en gravillons présentent un risque de projection et une adhérence réduite, nécessitant prudence.", { image: WM("A4"), difficulty: "facile" }),
@@ -1922,14 +1922,14 @@ export const QUESTIONS = [
     { text: "Manœuvrer rapidement pour limiter le temps d'exposition", correct: false },
   ], "Toute sortie de stationnement, notamment en marche arrière, impose une vérification complète de l'environnement avant de manœuvrer."),
   q("priorites", "Sur une portion de route où alternent successivement plusieurs cédez-le-passage rapprochés, il convient de :", [
-    { text: "Traiter chaque panneau indépendamment, sans présumer de la situation suivante", correct: true },
+    { text: "Respecter chaque panneau séparément", correct: true },
     { text: "Ne respecter que le premier panneau rencontré", correct: false },
     { text: "Ne respecter que le dernier panneau rencontré", correct: false },
   ], "Chaque signalisation rencontrée doit être respectée pour elle-même, indépendamment des panneaux précédents.", { difficulty: "facile" }),
 
   // Vitesse & distances
   q("vitesse", "La vitesse recommandée pour aborder un rond-point, même sans panneau de limitation spécifique, est :", [
-    { text: "Réduite, afin de pouvoir céder le passage ou s'arrêter si nécessaire", correct: true },
+    { text: "Réduite", correct: true },
     { text: "Identique à celle de la route qui y mène", correct: false },
     { text: "Augmentée pour dégager rapidement le giratoire", correct: false },
   ], "La configuration d'un giratoire impose naturellement une réduction de vitesse pour la sécurité de tous les usagers."),
@@ -1941,7 +1941,7 @@ export const QUESTIONS = [
 
   // Le conducteur
   q("conducteur", "Le fait de laisser un jeune conducteur en période probatoire consommer même une faible quantité d'alcool avant de conduire :", [
-    { text: "L'expose à un risque de dépassement du seuil très bas autorisé (0,2 g/L)", correct: true },
+    { text: "L'expose à dépasser le seuil de 0,2 g/L", correct: true },
     { text: "Ne présente aucun risque tant qu'il se sent en forme", correct: false },
     { text: "N'est un problème qu'à partir d'un verre complet", correct: false },
   ], "Le seuil très bas imposé aux conducteurs novices peut être atteint avec une quantité d'alcool minime."),
@@ -1965,7 +1965,7 @@ export const QUESTIONS = [
 
   // Premiers secours
   q("secours", "Un témoin qui ne sait pas pratiquer un massage cardiaque peut néanmoins être guidé par :", [
-    { text: "Le régulateur du SAMU au téléphone, qui peut donner des instructions en direct", correct: true },
+    { text: "Le SAMU au téléphone", correct: true },
     { text: "Personne, il doit s'abstenir totalement", correct: false },
     { text: "Uniquement une application mobile spécialisée", correct: false },
   ], "Les services d'urgence peuvent guider un témoin non formé par téléphone pour effectuer les gestes essentiels.", { difficulty: "facile" }),
@@ -1977,26 +1977,26 @@ export const QUESTIONS = [
 
   // Mécanique
   q("mecanique", "Un jeu excessif détecté dans la direction d'un véhicule doit être :", [
-    { text: "Signalé à un professionnel, il peut affecter la précision de conduite", correct: true },
+    { text: "Signalé à un professionnel", correct: true },
     { text: "Ignoré s'il ne gêne pas au quotidien", correct: false },
     { text: "Corrigé soi-même en serrant le volant plus fort", correct: false },
   ], "Un jeu anormal dans la direction peut compromettre la réactivité du véhicule, notamment en situation d'urgence.", { difficulty: "facile" }),
   q("mecanique", "L'entretien du système de climatisation (recharge de gaz, filtre) contribue à :", [
-    { text: "Maintenir un habitacle sain et une visibilité optimale (désembuage efficace)", correct: true },
+    { text: "Garder une bonne visibilité grâce au désembuage", correct: true },
     { text: "N'a aucun lien avec la sécurité de conduite", correct: false },
     { text: "Uniquement au confort thermique, jamais à la visibilité", correct: false },
   ], "Un système de climatisation défaillant peut nuire au désembuage rapide des vitres, affectant la visibilité.", { difficulty: "facile" }),
 
   // Environnement
   q("environnement", "Le choix d'un itinéraire évitant les zones très embouteillées permet de :", [
-    { text: "Réduire le temps de trajet passé au ralenti, source de surconsommation", correct: true },
+    { text: "Réduire le temps passé au ralenti", correct: true },
     { text: "N'a aucun effet sur la consommation globale", correct: false },
     { text: "Augmenter la consommation en roulant plus longtemps", correct: false },
   ], "Les phases de ralenti et d'arrêt répété en embouteillage sont particulièrement consommatrices de carburant.", { image: "https://images.unsplash.com/photo-1704488473677-ae044ef0d289?auto=format&fit=crop&w=800&q=70", difficulty: "facile" }),
 
   // Sécurité & chargement
   q("securite", "Un chien transporté en liberté dans l'habitacle, sans harnais ni cage, constitue un risque car :", [
-    { text: "Il peut gêner les mouvements du conducteur ou devenir un projectile en cas de choc", correct: true },
+    { text: "Il peut gêner le conducteur", correct: true },
     { text: "Il n'existe aucun risque tant que l'animal est calme", correct: false },
     { text: "Le risque ne concerne que les gros chiens", correct: false },
   ], "Un animal libre dans l'habitacle peut se déplacer de façon imprévisible et représente un danger réel en cas de freinage ou choc."),
@@ -2026,31 +2026,31 @@ export const QUESTIONS = [
     { text: "De la présence exclusive de piétons", correct: false },
   ], "Les zones industrielles concentrent souvent un trafic de poids lourds nécessitant une vigilance accrue aux intersections.", { image: WM("AB3a") }),
   q("signalisation", "Un panneau de danger « feux tricolores » à l'approche d'un carrefour signifie que :", [
-    { text: "Des feux de signalisation lumineuse réglementent prochainement la circulation", correct: true },
+    { text: "Un carrefour à feux se trouve plus loin", correct: true },
     { text: "Les feux sont en panne à cet endroit", correct: false },
     { text: "Les feux ne fonctionnent que la nuit", correct: false },
   ], "Ce panneau prévient simplement de la présence prochaine d'une signalisation lumineuse, permettant l'anticipation.", { image: WM("A4") }),
 
   // Priorités
   q("priorites", "Sur une voie où un marquage au sol « cédez le passage » (triangle blanc) est peint sans panneau associé visible, vous devez :", [
-    { text: "Respecter cette obligation malgré l'absence du panneau, le marquage ayant valeur réglementaire", correct: true },
+    { text: "Respecter cette obligation", correct: true },
     { text: "Ignorer le marquage en l'absence de panneau", correct: false },
     { text: "Vous arrêter complètement par précaution", correct: false },
   ], "Le marquage au sol a la même valeur contraignante qu'un panneau, qu'il soit ou non doublé d'une signalisation verticale."),
   q("priorites", "Un cycliste effectuant un « tourne-à-droite » autorisé au feu rouge (panneau spécifique) doit néanmoins :", [
-    { text: "Céder le passage aux piétons et aux véhicules prioritaires avant de s'engager", correct: true },
+    { text: "Céder le passage aux piétons", correct: true },
     { text: "S'engager sans vérification, l'autorisation suffisant", correct: false },
     { text: "Attendre le feu vert malgré l'autorisation", correct: false },
   ], "L'autorisation de tourner au feu rouge pour les cyclistes reste conditionnée au respect de la priorité des autres usagers engagés."),
 
   // Vitesse & distances
   q("vitesse", "Une conduite à vitesse constante et modérée sur autoroute favorise :", [
-    { text: "Une meilleure anticipation et une réduction de la fatigue au volant", correct: true },
+    { text: "Une meilleure anticipation", correct: true },
     { text: "Une augmentation du risque d'endormissement", correct: false },
     { text: "Une usure accélérée des pneus uniquement", correct: false },
   ], "Une vitesse stable et modérée permet une conduite plus sereine et moins fatigante sur de longs trajets.", { difficulty: "facile" }),
   q("vitesse", "Face à un ralentissement soudain en amont sur autoroute, la meilleure pratique est de :", [
-    { text: "Activer ses feux de détresse brièvement pour avertir les véhicules suiveurs, puis freiner progressivement", correct: true },
+    { text: "Allumer brièvement ses feux de détresse et freiner progressivement", correct: true },
     { text: "Freiner brutalement sans avertir les véhicules suiveurs", correct: false },
     { text: "Changer de voie brusquement sans ralentir", correct: false },
   ], "Avertir les véhicules suiveurs d'un ralentissement soudain contribue à éviter les collisions en chaîne.", { difficulty: "facile" }),
@@ -2074,7 +2074,7 @@ export const QUESTIONS = [
     { text: "Réduite car ce type de vélo roule plus lentement en sécurité", correct: false },
   ], "Un vélo cargo chargé a un comportement routier différent, nécessitant une marge de sécurité accrue lors du dépassement."),
   q("usagers", "Un motard filant entre les files de véhicules à l'arrêt (interfiles), là où c'est autorisé, doit :", [
-    { text: "Rouler à vitesse modérée et rester vigilant aux changements de voie des autres véhicules", correct: true },
+    { text: "Rouler à vitesse modérée et rester vigilant", correct: true },
     { text: "Rouler aussi vite que possible pour limiter le temps d'exposition", correct: false },
     { text: "Klaxonner en continu pour signaler sa présence", correct: false },
   ], "La circulation interfiles, même autorisée dans certains départements à titre expérimental, impose une vitesse mesurée et une grande vigilance."),
@@ -2093,12 +2093,12 @@ export const QUESTIONS = [
 
   // Mécanique
   q("mecanique", "Le contrôle de l'usure des plaquettes de frein doit être réalisé :", [
-    { text: "Régulièrement, selon la périodicité recommandée par le constructeur", correct: true },
+    { text: "Régulièrement", correct: true },
     { text: "Uniquement lorsqu'un bruit anormal apparaît", correct: false },
     { text: "Seulement au moment du contrôle technique", correct: false },
   ], "Un contrôle préventif régulier permet d'anticiper l'usure avant qu'elle ne devienne dangereuse ou audible.", { difficulty: "facile" }),
   q("mecanique", "Une pédale de frein anormalement molle ou spongieuse peut indiquer :", [
-    { text: "La présence d'air dans le circuit de freinage à faire purger", correct: true },
+    { text: "La présence d'air dans le circuit", correct: true },
     { text: "Un simple réglage de confort du véhicule", correct: false },
     { text: "Un problème exclusivement lié aux pneus", correct: false },
     ], "Une pédale spongieuse est un signal d'alerte fréquent lié à un défaut du circuit hydraulique de freinage.", { difficulty: "facile" }),
@@ -2112,24 +2112,24 @@ export const QUESTIONS = [
     { text: "Uniquement pour les véhicules de l'usine", correct: false },
   ], "La nature de la voie desservie n'affecte pas la portée réglementaire d'un panneau STOP correctement implanté.", { image: WM("AB4"), difficulty: "facile" }),
   q("signalisation", "Le panneau cédez-le-passage à une intersection avec une piste cyclable oblige le conducteur à :", [
-    { text: "Céder le passage aux cyclistes engagés sur la piste qu'il traverse", correct: true },
+    { text: "Céder le passage aux cyclistes sur la piste", correct: true },
     { text: "Ne céder qu'aux véhicules motorisés", correct: false },
     { text: "Céder uniquement aux cyclistes portant un casque", correct: false },
   ], "Les cyclistes sur une piste protégée bénéficient de la même priorité que tout autre usager visé par le panneau.", { image: WM("AB3a") }),
   q("signalisation", "Face à un panneau de danger annonçant un « vent latéral », les véhicules les plus concernés sont :", [
-    { text: "Les véhicules hauts (camping-cars, poids lourds, véhicules avec remorque)", correct: true },
+    { text: "Les véhicules hauts", correct: true },
     { text: "Uniquement les motos", correct: false },
     { text: "Uniquement les voitures de sport", correct: false },
   ], "La prise au vent est plus importante pour les véhicules à grande surface latérale, nécessitant une vigilance accrue.", { image: WM("A4") }),
 
   // Priorités
   q("priorites", "Un véhicule circulant sur une route prioritaire qui bifurque légèrement à un carrefour reste prioritaire :", [
-    { text: "Uniquement si la signalisation de priorité continue clairement dans la direction empruntée", correct: true },
+    { text: "Uniquement si la signalisation le confirme", correct: true },
     { text: "Quelle que soit la direction prise, automatiquement", correct: false },
     { text: "Seulement s'il roule en ligne droite", correct: false },
   ], "Le statut prioritaire suit le tracé signalé de la route ; il ne s'applique pas automatiquement à toute direction prise au carrefour."),
   q("priorites", "Deux véhicules circulant en sens inverse veulent tous deux tourner à gauche au même carrefour. La prudence recommande de :", [
-    { text: "Se croiser par l'arrière (petit rayon) sauf configuration locale contraire", correct: true },
+    { text: "Se croiser par l'arrière, sauf configuration contraire", correct: true },
     { text: "Se croiser systématiquement par l'avant", correct: false },
     { text: "Klaxonner pour décider qui passe en premier", correct: false },
   ], "La règle habituelle du croisement par l'arrière limite les angles morts et facilite la visibilité mutuelle, sauf signalisation locale différente."),
@@ -2141,19 +2141,19 @@ export const QUESTIONS = [
     { text: "La quasi-totalité des accidents matériels uniquement", correct: false },
   ], "La vitesse reste l'une des toutes premières causes de mortalité routière en France selon les études officielles de sécurité routière."),
   q("vitesse", "Une distance de sécurité respectée permet également de réduire :", [
-    { text: "Le stress et la fatigue liés à une conduite trop rapprochée", correct: true },
+    { text: "Le stress et la fatigue", correct: true },
     { text: "Uniquement le risque d'amende", correct: false },
     { text: "Uniquement la consommation de carburant", correct: false },
   ], "Rouler trop près du véhicule précédent génère une tension inutile, accentuant la fatigue sur les longs trajets.", { difficulty: "facile" }),
 
   // Le conducteur
   q("conducteur", "Le permis moto A2 est limité en puissance et s'obtient généralement :", [
-    { text: "Dès 18 ans, avec un accès progressif au permis A sans limitation après 2 ans", correct: true },
+    { text: "Dès 18 ans", correct: true },
     { text: "Uniquement après 25 ans", correct: false },
     { text: "Dès 16 ans sans aucune limitation", correct: false },
   ], "Le permis A2, accessible dès 18 ans, permet un accès progressif à la pleine puissance après deux ans d'expérience sans infraction grave."),
   q("conducteur", "La consommation d'énergisants en grande quantité avant un trajet peut entraîner :", [
-    { text: "Une excitation suivie d'un contrecoup de fatigue dangereux au volant", correct: true },
+    { text: "Un contrecoup de fatigue dangereux", correct: true },
     { text: "Une vigilance stable et durable sur tout le trajet", correct: false },
     { text: "Une amélioration permanente des réflexes", correct: false },
   ], "Les effets stimulants de ces boissons sont temporaires et peuvent être suivis d'une baisse brutale de vigilance."),
@@ -2172,12 +2172,12 @@ export const QUESTIONS = [
 
   // Premiers secours
   q("secours", "Face à un accident impliquant une matière dangereuse identifiée par un panneau orange sur le véhicule, vous devez :", [
-    { text: "Vous tenir à distance et informer précisément les secours de cette information", correct: true },
+    { text: "Rester à distance et en informer les secours", correct: true },
     { text: "Vous approcher normalement comme pour tout accident", correct: false },
     { text: "Ouvrir les fenêtres du véhicule concerné pour aérer", correct: false },
   ], "La présence de matières dangereuses impose une distance de sécurité accrue et une information immédiate des secours spécialisés."),
   q("secours", "Un témoin d'accident doit-il déplacer les véhicules accidentés avant l'arrivée des secours ?", [
-    { text: "Seulement si leur position constitue un danger immédiat pour la circulation", correct: true },
+    { text: "Seulement si leur position crée un danger", correct: true },
     { text: "Systématiquement, pour dégager la voie au plus vite", correct: false },
     { text: "Jamais, quelle que soit la situation", correct: false },
   ], "Le déplacement des véhicules ne se justifie qu'en cas de danger avéré, pour ne pas compromettre les constatations ultérieures."),
@@ -2203,19 +2203,19 @@ export const QUESTIONS = [
 
   // Sécurité & chargement
   q("securite", "Une galerie de toit vide (sans chargement) mais installée en permanence sur le véhicule entraîne :", [
-    { text: "Une légère surconsommation liée à la résistance aérodynamique supplémentaire", correct: true },
+    { text: "Une légère surconsommation", correct: true },
     { text: "Aucun effet notable sur la conduite ou la consommation", correct: false },
     { text: "Une réduction de la consommation grâce à l'aérodynamisme", correct: false },
   ], "Toute augmentation de la prise au vent, même sans chargement, affecte légèrement la consommation de carburant."),
 
   // Divers
   q("divers", "Le stationnement payant non réglé (absence de ticket ou paiement) est sanctionné par :", [
-    { text: "Un forfait post-stationnement (FPS) propre à chaque commune", correct: true },
+    { text: "Un forfait post-stationnement (FPS)", correct: true },
     { text: "Un retrait de points automatique", correct: false },
     { text: "Une convocation systématique au tribunal", correct: false },
   ], "Depuis la dépénalisation du stationnement payant, l'absence de paiement est sanctionnée par un forfait post-stationnement local, sans retrait de points."),
   q("divers", "Un conducteur non-résident verbalisé à l'étranger dans l'Union européenne peut voir la sanction :", [
-    { text: "Transmise et exécutée dans son pays d'origine grâce à la coopération européenne", correct: true },
+    { text: "Exécutée dans son pays d'origine", correct: true },
     { text: "Systématiquement annulée dès le retour dans son pays", correct: false },
     { text: "Appliquée uniquement s'il revient dans le même pays", correct: false },
   ], "Des accords européens permettent l'échange d'informations et l'exécution transfrontalière de certaines sanctions routières."),
@@ -2224,19 +2224,19 @@ export const QUESTIONS = [
 
   // Signalisation
   q("signalisation", "Un panneau STOP couplé à un panonceau « toutes directions » impose l'arrêt :", [
-    { text: "Quelle que soit la direction que vous comptez prendre ensuite", correct: true },
+    { text: "Quelle que soit votre direction", correct: true },
     { text: "Uniquement si vous continuez tout droit", correct: false },
     { text: "Uniquement si vous tournez à gauche", correct: false },
   ], "Ce panonceau précise que l'obligation d'arrêt s'applique sans exception, peu importe la manœuvre prévue ensuite.", { image: WM("AB4"), difficulty: "facile" }),
   q("signalisation", "Le panneau cédez-le-passage reste valable même en cas de :", [
-    { text: "Conditions météo dégradées réduisant la visibilité du carrefour", correct: true },
+    { text: "Mauvaise visibilité du carrefour", correct: true },
     { text: "Beau temps uniquement", correct: false },
     { text: "Trafic très faible uniquement", correct: false },
   ], "L'obligation de céder le passage ne dépend d'aucune condition météorologique particulière.", { image: WM("AB3a"), difficulty: "facile" }),
 
   // Priorités
   q("priorites", "Sur une portion de route en travaux avec une seule voie de circulation gérée par un panneau B15 (cédez le passage au sens inverse), vous devez :", [
-    { text: "Céder le passage aux véhicules venant en face lorsque le panneau l'indique", correct: true },
+    { text: "Laisser passer les véhicules venant en face", correct: true },
     { text: "Passer en premier systématiquement", correct: false },
     { text: "Attendre l'accord d'un agent avant de vous engager", correct: false },
   ], "La signalisation de circulation alternée par panneaux B15/C18 détermine clairement qui doit céder le passage."),
@@ -2248,19 +2248,19 @@ export const QUESTIONS = [
 
   // Vitesse & distances
   q("vitesse", "Un panneau de rappel de vitesse après une sortie d'autoroute confirme que :", [
-    { text: "La limitation affichée doit être immédiatement respectée dès l'entrée sur cette voie", correct: true },
+    { text: "La limitation s'applique immédiatement", correct: true },
     { text: "Une tolérance de 500 mètres est accordée avant application", correct: false },
     { text: "La limitation ne concerne que les poids lourds", correct: false },
   ], "Une limitation de vitesse s'applique dès le panneau, sans tolérance de distance pour s'y conformer.", { difficulty: "facile" }),
   q("vitesse", "La conduite à vitesse élevée par mauvaise visibilité (nuit, brouillard, pluie) augmente principalement le risque de :", [
-    { text: "Ne pas pouvoir réagir à temps face à un obstacle détecté tardivement", correct: true },
+    { text: "Réagir trop tard face à un obstacle", correct: true },
     { text: "Aucun risque supplémentaire par rapport au jour", correct: false },
     { text: "Uniquement une usure accélérée des essuie-glaces", correct: false },
   ], "La combinaison vitesse élevée et faible visibilité réduit fortement la marge de réaction disponible face à un danger soudain."),
 
   // Le conducteur
   q("conducteur", "Un conducteur ayant subi une suspension de permis pour excès de vitesse doit, à l'issue de la suspension :", [
-    { text: "Récupérer son permis sans repasser l'examen si la suspension est simple (non liée à une invalidation)", correct: true },
+    { text: "Récupérer son permis sans repasser l'examen", correct: true },
     { text: "Toujours repasser l'intégralité de l'examen du permis", correct: false },
     { text: "Attendre une décision judiciaire supplémentaire dans tous les cas", correct: false },
   ], "Une simple suspension, contrairement à une invalidation pour solde de points nul, ne nécessite pas de repasser l'examen."),
@@ -2296,19 +2296,19 @@ export const QUESTIONS = [
 
   // Mécanique
   q("mecanique", "Le témoin de pression des pneus (TPMS) allumé au tableau de bord signale :", [
-    { text: "Une pression anormale détectée sur au moins un pneu", correct: true },
+    { text: "Un pneu à la pression anormale", correct: true },
     { text: "Un problème de freinage", correct: false },
     { text: "Un problème de niveau d'huile", correct: false },
   ], "Ce témoin spécifique alerte sur un écart de pression détecté par le système de surveillance des pneumatiques.", { difficulty: "facile" }),
   q("mecanique", "L'entretien de la batterie (bornes propres, fixation correcte) prévient principalement :", [
-    { text: "Les pannes de démarrage et les risques de court-circuit", correct: true },
+    { text: "Les pannes de démarrage", correct: true },
     { text: "L'usure des pneus", correct: false },
     { text: "La surconsommation de carburant", correct: false },
   ], "Une batterie mal entretenue est une cause fréquente de panne, avec un risque de court-circuit en cas de mauvaise fixation."),
 
   // Environnement
   q("environnement", "Le suivi de son éco-score ou de ses statistiques de consommation via un boîtier connecté permet de :", [
-    { text: "Identifier ses habitudes de conduite à améliorer pour réduire son impact", correct: true },
+    { text: "Améliorer ses habitudes de conduite", correct: true },
     { text: "N'a aucune utilité pratique", correct: false },
     { text: "Augmenter automatiquement les performances du moteur", correct: false },
   ], "Ces outils offrent un retour concret sur le style de conduite, facilitant les ajustements vers une conduite plus économique."),
@@ -2327,7 +2327,7 @@ export const QUESTIONS = [
     { text: "Réduit de moitié après un an", correct: false },
   ], "Le non-paiement dans les délais entraîne une majoration automatique du montant de l'amende forfaitaire.", { difficulty: "facile" }),
   q("divers", "Un jeune conducteur titulaire du permis depuis 2 ans souhaitant conduire un véhicule de location doit généralement :", [
-    { text: "S'acquitter parfois d'une surprime ou de conditions spécifiques imposées par le loueur", correct: true },
+    { text: "Accepter une surprime ou des conditions spécifiques", correct: true },
     { text: "N'a jamais de condition différente d'un conducteur expérimenté", correct: false },
     { text: "Se voir systématiquement refuser la location", correct: false },
   ], "De nombreux loueurs appliquent des conditions particulières (surprime, franchise) aux conducteurs les moins expérimentés."),
@@ -2335,12 +2335,12 @@ export const QUESTIONS = [
 
   // Signalisation
   q("signalisation", "Un panneau STOP à la sortie d'un chantier temporaire mobile (camion de travaux) a la même valeur qu'un panneau fixe :", [
-    { text: "Oui, la signalisation temporaire de chantier a pleine valeur réglementaire", correct: true },
+    { text: "Oui, elle a pleine valeur réglementaire", correct: true },
     { text: "Non, elle n'a qu'une valeur indicative", correct: false },
     { text: "Seulement si un agent est présent à proximité", correct: false },
   ], "Toute signalisation temporaire correctement mise en place par un gestionnaire habilité a la même force obligatoire qu'une signalisation permanente.", { image: WM("AB4") }),
   q("signalisation", "Un cédez-le-passage positionné à la jonction d'une voie verte (piste multi-usages) et d'une route impose de céder :", [
-    { text: "Aux piétons, cyclistes et autres usagers non motorisés engagés sur la voie verte", correct: true },
+    { text: "Aux piétons et cyclistes engagés", correct: true },
     { text: "Uniquement aux véhicules motorisés éventuels", correct: false },
     { text: "Uniquement aux enfants", correct: false },
   ], "Les voies vertes accueillent une diversité d'usagers non motorisés à qui la priorité doit être cédée selon la signalisation en place.", { image: WM("AB3a") }),
@@ -2371,36 +2371,36 @@ export const QUESTIONS = [
 
   // Le conducteur
   q("conducteur", "Un conducteur qui a fait l'objet d'un retrait de 6 points ou plus en une seule fois reçoit :", [
-    { text: "Une lettre l'informant du solde de points restant et l'invitant à la vigilance", correct: true },
+    { text: "Une lettre l'informant de son solde de points", correct: true },
     { text: "Aucune notification particulière", correct: false },
     { text: "Une convocation immédiate au tribunal", correct: false },
   ], "Un retrait important de points fait systématiquement l'objet d'une notification officielle informant le conducteur de sa situation."),
   q("conducteur", "Les stages de récupération de points volontaires permettent de récupérer :", [
-    { text: "Jusqu'à 4 points, dans la limite du plafond légal du permis", correct: true },
+    { text: "Jusqu'à 4 points", correct: true },
     { text: "La totalité des points perdus, sans limite", correct: false },
     { text: "2 points maximum, une seule fois dans sa vie", correct: false },
   ], "Ces stages permettent une récupération plafonnée à 4 points, une fois par période de 12 mois généralement."),
 
   // Autres usagers
   q("usagers", "Un piéton en situation de handicap moteur utilisant un déambulateur pour traverser doit bénéficier de :", [
-    { text: "Suffisamment de temps pour traverser en toute sécurité, sans précipitation imposée", correct: true },
+    { text: "Suffisamment de temps pour traverser", correct: true },
     { text: "D'aucune attention particulière différente des autres piétons", correct: false },
     { text: "D'un accompagnement obligatoire par un agent", correct: false },
   ], "La vulnérabilité et la lenteur de traversée de certains piétons imposent patience et anticipation de la part des conducteurs."),
   q("usagers", "Un cycliste circulant de nuit sans éclairage réglementaire est :", [
-    { text: "En infraction et particulièrement difficile à détecter pour les autres usagers", correct: true },
+    { text: "En infraction et difficile à voir", correct: true },
     { text: "Toujours suffisamment visible grâce à l'éclairage public", correct: false },
     { text: "Uniquement en tort si un accident survient", correct: false },
   ], "L'éclairage public seul ne garantit pas une visibilité suffisante ; l'éclairage propre au vélo reste une obligation réglementaire.", { difficulty: "facile" }),
 
   // Premiers secours
   q("secours", "Une victime en hypoglycémie sévère (perte de connaissance) chez un témoin non médical nécessite avant tout :", [
-    { text: "Une alerte immédiate aux secours, sans tenter d'administrer quoi que ce soit par la bouche", correct: true },
+    { text: "Une alerte immédiate aux secours", correct: true },
     { text: "De lui donner immédiatement du sucre à avaler", correct: false },
     { text: "De la faire marcher pour la réveiller", correct: false },
   ], "Chez une personne inconsciente, donner quelque chose à avaler comporte un risque d'étouffement ; l'alerte aux secours prime."),
   q("secours", "Après avoir sécurisé les lieux d'un accident, le geste suivant recommandé par la méthode PAS est :", [
-    { text: "Alerter les secours avant tout autre geste envers les victimes", correct: true },
+    { text: "Alerter les secours", correct: true },
     { text: "Photographier la scène pour l'assurance", correct: false },
     { text: "Déplacer les véhicules accidentés", correct: false },
   ], "La méthode PAS (Protéger, Alerter, Secourir) place l'alerte comme étape intermédiaire essentielle avant les gestes de secours eux-mêmes."),
@@ -2412,21 +2412,21 @@ export const QUESTIONS = [
     { text: "Ignorer le voyant s'il disparaît après redémarrage", correct: false },
   ], "Un voyant moteur fixe signale une anomalie à vérifier rapidement, sans nécessiter un arrêt d'urgence contrairement à un voyant clignotant."),
   q("mecanique", "La vérification du niveau de liquide lave-glace avant un trajet contribue à :", [
-    { text: "Maintenir une bonne visibilité en cas de projections sur le pare-brise", correct: true },
+    { text: "Garder une bonne visibilité", correct: true },
     { text: "N'a aucun rapport avec la sécurité de conduite", correct: false },
     { text: "Réduire la consommation de carburant", correct: false },
   ], "Un pare-brise sale sans possibilité de le nettoyer en roulant peut fortement réduire la visibilité, notamment sur autoroute.", { difficulty: "facile" }),
 
   // Environnement
   q("environnement", "Le stationnement moteur coupé lors d'un chargement ou déchargement prolongé permet de :", [
-    { text: "Limiter les émissions inutiles et le bruit en zone urbaine", correct: true },
+    { text: "Limiter les émissions et le bruit", correct: true },
     { text: "N'a aucun intérêt particulier", correct: false },
     { text: "Endommager le moteur à chaque coupure", correct: false },
   ], "Couper le moteur lors des arrêts prolongés hors circulation réduit à la fois pollution et nuisance sonore pour les riverains."),
 
   // Sécurité & chargement
   q("securite", "Le port de la ceinture par le passager avant est particulièrement important car ce siège :", [
-    { text: "Est statistiquement l'un des plus exposés en cas de choc frontal", correct: true },
+    { text: "Est très exposé en cas de choc frontal", correct: true },
     { text: "Est le siège le plus sûr du véhicule", correct: false },
     { text: "N'est concerné que par les chocs latéraux", correct: false },
   ], "La place avant passager est très exposée lors d'un choc frontal, rendant le port de la ceinture essentiel à cet endroit."),
@@ -2442,7 +2442,7 @@ export const QUESTIONS = [
 
   // Signalisation
   q("signalisation", "Un panneau STOP à l'intersection d'une voie privée ouverte à la circulation publique (centre commercial) :", [
-    { text: "Doit être respecté comme sur toute voie publique dès lors qu'il est correctement implanté", correct: true },
+    { text: "Doit être respecté comme sur toute voie publique", correct: true },
     { text: "N'a aucune valeur réglementaire sur terrain privé ouvert au public", correct: false },
     { text: "Ne s'applique qu'aux clients du centre commercial", correct: false },
   ], "Dès qu'une voie privée est ouverte à la circulation publique, la signalisation qui y est apposée doit être respectée.", { image: WM("AB4") }),
@@ -2454,7 +2454,7 @@ export const QUESTIONS = [
 
   // Priorités
   q("priorites", "Sur une place où un flux de circulation principal croise perpendiculairement une allée secondaire sans signalisation, le principe à appliquer reste :", [
-    { text: "La priorité à droite, sauf configuration locale contraire clairement signalée", correct: true },
+    { text: "La priorité à droite", correct: true },
     { text: "La priorité systématique au flux principal", correct: false },
     { text: "La priorité au véhicule le plus lourd", correct: false },
   ], "En l'absence de signalisation contraire explicite, la règle de la priorité à droite continue de s'appliquer par défaut."),
@@ -2471,14 +2471,14 @@ export const QUESTIONS = [
     { text: "Réduite uniquement pour les poids lourds", correct: false },
   ], "Ces configurations à trois voies, où le sens de circulation de la voie centrale change, exigent une prudence particulière."),
   q("vitesse", "Rouler à vitesse excessive dans une zone commerçante dense multiplie le risque pour :", [
-    { text: "Les piétons traversant de manière parfois imprévisible entre les véhicules stationnés", correct: true },
+    { text: "Les piétons qui traversent", correct: true },
     { text: "Uniquement pour la carrosserie du véhicule", correct: false },
     { text: "Uniquement pour la consommation de carburant", correct: false },
   ], "Les zones commerçantes concentrent de nombreux piétons dont les traversées peuvent être moins prévisibles, imposant une vitesse réduite."),
 
   // Le conducteur
   q("conducteur", "Le permis B96 permet de :", [
-    { text: "Tracter une remorque plus lourde que la limite standard du permis B, après une formation courte", correct: true },
+    { text: "Tracter une remorque plus lourde", correct: true },
     { text: "Conduire des véhicules de transport en commun", correct: false },
     { text: "Conduire des poids lourds sans autre condition", correct: false },
   ], "Le B96 est une extension du permis B obtenue après une formation pratique, sans passer un nouvel examen complet.", { difficulty: "facile" }),
@@ -2507,7 +2507,7 @@ export const QUESTIONS = [
     { text: "Inutile si la victime semble stable au premier examen", correct: false },
   ], "L'état d'une victime peut évoluer rapidement ; une surveillance continue permet de détecter toute dégradation."),
   q("secours", "Un témoin peut-il refuser de porter assistance à une personne en danger ?", [
-    { text: "Non, la non-assistance à personne en danger est un délit pénalement sanctionné", correct: true },
+    { text: "Non, c'est un délit", correct: true },
     { text: "Oui, l'assistance reste entièrement facultative", correct: false },
     { text: "Oui, sauf si la personne est un proche", correct: false },
   ], "Le code pénal impose une obligation d'assistance dans la limite de ses moyens, sous peine de sanctions pénales en cas de non-assistance.", { difficulty: "facile" }),
@@ -2526,7 +2526,7 @@ export const QUESTIONS = [
 
   // Environnement
   q("environnement", "Le choix de pneus adaptés à la saison (été/hiver) plutôt que des pneus toutes saisons peut :", [
-    { text: "Optimiser à la fois la sécurité et parfois la consommation selon les conditions rencontrées", correct: true },
+    { text: "Améliorer la sécurité", correct: true },
     { text: "N'a aucun impact sur la performance du véhicule", correct: false },
     { text: "Uniquement affecter l'esthétique du véhicule", correct: false },
   ], "Des pneus spécifiques à la saison offrent généralement de meilleures performances d'adhérence et parfois de consommation que des pneus universels."),
@@ -2540,7 +2540,7 @@ export const QUESTIONS = [
 
   // Divers
   q("divers", "Le stationnement en double file, même brièvement, est considéré comme :", [
-    { text: "Gênant voire très gênant selon la configuration, et sanctionné en conséquence", correct: true },
+    { text: "Gênant ou très gênant", correct: true },
     { text: "Toléré s'il dure moins de deux minutes", correct: false },
     { text: "Autorisé si les feux de détresse sont allumés", correct: false },
   ], "Le stationnement en double file entrave systématiquement la circulation, indépendamment de sa durée.", { difficulty: "facile" }),
@@ -2549,24 +2549,24 @@ export const QUESTIONS = [
 
   // Signalisation
   q("signalisation", "Un panneau STOP masqué partiellement par la végétation reste :", [
-    { text: "Obligatoire, mais sa dissimulation peut être signalée pour entretien", correct: true },
+    { text: "Obligatoire", correct: true },
     { text: "Sans effet tant qu'il n'est pas parfaitement visible", correct: false },
     { text: "Valable uniquement de jour", correct: false },
   ], "Un panneau existant reste juridiquement en vigueur même si son entretien laisse à désirer ; il convient toutefois de signaler ce défaut.", { image: WM("AB4"), difficulty: "facile" }),
   q("signalisation", "Le cédez-le-passage combiné à une ligne pointillée au sol vous permet de :", [
-    { text: "Vous engager sans arrêt complet si la voie est manifestement libre", correct: true },
+    { text: "Vous engager sans arrêt si la voie est libre", correct: true },
     { text: "Ne jamais vous engager sans un arrêt total", correct: false },
     { text: "Vous engager uniquement de nuit", correct: false },
   ], "La ligne pointillée associée au cédez-le-passage confirme la possibilité de franchir sans arrêt total si aucun danger n'est détecté.", { image: WM("AB3a"), difficulty: "facile" }),
 
   // Priorités
   q("priorites", "Un véhicule prioritaire à l'arrêt sur la chaussée pour une intervention doit voir la circulation :", [
-    { text: "S'écarter prudemment tout en respectant les distances de sécurité avec le personnel présent", correct: true },
+    { text: "S'écarter prudemment", correct: true },
     { text: "Continuer sans changement de comportement", correct: false },
     { text: "S'arrêter complètement et attendre la fin de l'intervention", correct: false },
   ], "La sécurité du personnel d'intervention impose un écartement prudent des véhicules qui les croisent.", { difficulty: "facile" }),
   q("priorites", "Dans un giratoire à deux voies, un véhicule sur la voie intérieure souhaitant sortir doit :", [
-    { text: "Céder le passage aux véhicules circulant sur la voie extérieure avant de sortir", correct: true },
+    { text: "Céder le passage à la voie extérieure", correct: true },
     { text: "Sortir directement sans vérification, ayant la priorité", correct: false },
     { text: "Klaxonner avant de changer de voie", correct: false },
   ], "Le changement de voie à l'intérieur d'un giratoire impose de céder le passage à la voie que l'on rejoint, comme tout changement de file."),
@@ -2578,14 +2578,14 @@ export const QUESTIONS = [
     { text: "Simple éclaboussure sans conséquence", correct: false },
   ], "L'aquaplaning survient lorsque le film d'eau ne peut plus être évacué par les rainures des pneus à vitesse trop élevée."),
   q("vitesse", "Sur une portion droite et dégagée, maintenir une distance de sécurité généreuse permet notamment de :", [
-    { text: "Anticiper un freinage du véhicule précédent sans stress ni réaction brusque", correct: true },
+    { text: "Anticiper un freinage sans stress", correct: true },
     { text: "N'apporte aucun avantage particulier sur ligne droite", correct: false },
     { text: "Ralentir artificiellement la circulation générale", correct: false },
   ], "Même sur une portion simple, une distance confortable réduit la tension et améliore l'anticipation.", { difficulty: "facile" }),
 
   // Le conducteur
   q("conducteur", "Un conducteur ayant un handicap reconnu peut bénéficier d'un aménagement de son permis, comme :", [
-    { text: "Des restrictions ou adaptations mentionnées sur le titre selon son aptitude évaluée médicalement", correct: true },
+    { text: "Des restrictions ou adaptations médicales", correct: true },
     { text: "Aucun aménagement n'existe en droit français", correct: false },
     { text: "Une dispense totale de toute règle de circulation", correct: false },
   ], "Le permis peut être délivré avec des restrictions ou obligations d'aménagement du véhicule selon l'avis de la commission médicale."),
@@ -2597,7 +2597,7 @@ export const QUESTIONS = [
 
   // Autres usagers
   q("usagers", "Un piéton qui traverse en marchant rapidement sur un passage protégé, feu vert pour les véhicules, doit voir sa priorité :", [
-    { text: "Respectée, le conducteur devant s'assurer qu'il a terminé sa traversée avant de s'engager", correct: true },
+    { text: "Respectée jusqu'à la fin de sa traversée", correct: true },
     { text: "Ignorée puisque le feu est vert pour les véhicules", correct: false },
     { text: "Respectée uniquement s'il porte un gilet réfléchissant", correct: false },
   ], "Un piéton déjà engagé légitimement conserve sa priorité de traversée, même si le feu passe favorablement aux véhicules ensuite."),
@@ -2609,12 +2609,12 @@ export const QUESTIONS = [
 
   // Premiers secours
   q("secours", "Un témoin isolé face à un accident grave avec une seule victime doit prioriser :", [
-    { text: "Protéger, alerter puis secourir selon ses compétences, dans cet ordre", correct: true },
+    { text: "Protéger, alerter puis secourir", correct: true },
     { text: "Prendre des photos avant toute autre action", correct: false },
     { text: "Chercher immédiatement un autre témoin avant d'agir", correct: false },
   ], "L'ordre PAS reste la référence méthodologique, indépendamment du nombre de témoins présents sur les lieux.", { difficulty: "facile" }),
   q("secours", "Une victime qui reprend conscience après un malaise doit être :", [
-    { text: "Maintenue au calme, allongée, en attendant l'avis des secours avant de la relever", correct: true },
+    { text: "Maintenue allongée, au calme", correct: true },
     { text: "Immédiatement remise debout pour vérifier qu'elle va bien", correct: false },
     { text: "Incitée à boire immédiatement de l'eau sucrée", correct: false },
   ], "Se relever trop rapidement après un malaise peut provoquer une nouvelle perte de connaissance ; la prudence s'impose.", { difficulty: "facile" }),
@@ -2628,26 +2628,26 @@ export const QUESTIONS = [
 
   // Environnement
   q("environnement", "L'utilisation d'un plan de trajet optimisé (GPS avec info trafic) permet de :", [
-    { text: "Éviter les zones congestionnées et donc réduire consommation et stress", correct: true },
+    { text: "Éviter les bouchons", correct: true },
     { text: "N'a aucun effet sur la consommation réelle", correct: false },
     { text: "Augmenter systématiquement la durée du trajet", correct: false },
   ], "Éviter les embouteillages via une application connectée limite les phases de conduite les plus consommatrices.", { difficulty: "facile" }),
 
   // Sécurité & chargement
   q("securite", "Le port de vêtements amples ou d'une écharpe non attachée à moto ou en cabriolet présente un risque de :", [
-    { text: "Happement dans une pièce mobile ou gêne de la visibilité/conduite", correct: true },
+    { text: "Happement dans une pièce mobile", correct: true },
     { text: "Aucun risque particulier", correct: false },
     { text: "Simple inconfort esthétique uniquement", correct: false },
   ], "Certains vêtements amples peuvent se prendre dans des éléments mécaniques ou gêner les mouvements, un risque à ne pas négliger."),
 
   // Divers
   q("divers", "Un contrôle routier de nuit avec signalisation lumineuse (gyrophares, panneaux lumineux) impose de :", [
-    { text: "Ralentir et se conformer aux indications données par les forces de l'ordre", correct: true },
+    { text: "Ralentir et suivre les indications", correct: true },
     { text: "Accélérer pour dégager rapidement la zone", correct: false },
     { text: "Éteindre ses phares en approchant", correct: false },
   ], "Toute zone de contrôle signalée impose un ralentissement et le respect strict des instructions des agents présents."),
   q("divers", "La revente d'un véhicule sans effectuer le changement de titulaire de la carte grise expose l'ancien propriétaire à :", [
-    { text: "Être potentiellement tenu responsable d'infractions commises par le nouveau conducteur", correct: true },
+    { text: "Être inquiété pour les infractions du nouveau conducteur", correct: true },
     { text: "Aucune conséquence une fois la vente réalisée", correct: false },
     { text: "Une simple amende forfaitaire unique", correct: false },
   ], "Tant que le changement de titulaire n'est pas effectif, le vendeur reste juridiquement lié au véhicule pour certaines infractions."),
@@ -2655,19 +2655,19 @@ export const QUESTIONS = [
 
   // Signalisation
   q("signalisation", "Un panneau STOP à l'approche d'une voie ferrée sans barrière, avec présence d'un feu clignotant rouge activé, impose :", [
-    { text: "Un arrêt impératif, la double signalisation renforçant le danger", correct: true },
+    { text: "Un arrêt impératif", correct: true },
     { text: "Le libre choix entre les deux signalisations", correct: false },
     { text: "Un simple ralentissement suffisant", correct: false },
   ], "Feu rouge clignotant et panneau STOP se cumulent pour renforcer l'obligation d'arrêt face à un danger ferroviaire.", { image: WM("AB4") }),
   q("signalisation", "Un cédez-le-passage à une intersection en T (route secondaire rejoignant une route principale) impose de céder :", [
-    { text: "À la totalité de la circulation de la route principale, dans les deux sens", correct: true },
+    { text: "À la route principale, dans les deux sens", correct: true },
     { text: "Uniquement au sens de circulation le plus proche", correct: false },
     { text: "Uniquement aux véhicules prioritaires", correct: false },
   ], "La cession de priorité s'applique à l'ensemble du trafic de la voie principale rejointe, quel que soit son sens.", { image: WM("AB3a") }),
 
   // Priorités
   q("priorites", "Sur une place où la priorité est donnée par un panneau à l'anneau du giratoire, un véhicule entrant doit vérifier :", [
-    { text: "Qu'aucun véhicule n'est engagé sur l'anneau à proximité de son point d'insertion", correct: true },
+    { text: "Qu'aucun véhicule n'arrive sur l'anneau", correct: true },
     { text: "Uniquement les véhicules venant de sa droite immédiate", correct: false },
     { text: "Uniquement les véhicules déjà signalés au clignotant", correct: false },
   ], "L'insertion en giratoire nécessite une vérification large de l'anneau, pas seulement du point d'entrée immédiat."),
@@ -2679,43 +2679,43 @@ export const QUESTIONS = [
 
   // Vitesse & distances
   q("vitesse", "Une réduction de vitesse préventive à l'approche d'une zone accidentogène signalée par un panonceau statistique est :", [
-    { text: "Une bonne pratique même si aucune limitation n'est formellement abaissée", correct: true },
+    { text: "Une bonne pratique", correct: true },
     { text: "Inutile si la limite affichée reste identique", correct: false },
     { text: "Obligatoire uniquement les jours de pluie", correct: false },
   ], "Ces panonceaux informatifs incitent à une prudence accrue sans nécessairement modifier la limitation réglementaire affichée."),
   q("vitesse", "La distance de freinage sur pavés mouillés est généralement :", [
-    { text: "Plus longue que sur asphalte mouillé, ce revêtement étant plus glissant", correct: true },
+    { text: "Plus longue que sur asphalte mouillé", correct: true },
     { text: "Identique à celle sur asphalte sec", correct: false },
     { text: "Plus courte que sur asphalte, quelle que soit la météo", correct: false },
   ], "Les pavés offrent une adhérence réduite par rapport à l'asphalte, particulièrement lorsqu'ils sont mouillés.", { difficulty: "facile" }),
 
   // Le conducteur
   q("conducteur", "Le fait d'avoir consommé de l'alcool la veille et de se sentir parfaitement lucide ne garantit pas :", [
-    { text: "Un taux d'alcoolémie nul, celui-ci dépendant de facteurs physiologiques variables", correct: true },
+    { text: "Un taux d'alcoolémie nul", correct: true },
     { text: "Rien, la sensation subjective correspond toujours au taux réel", correct: false },
     { text: "Une élimination totale garantie après 6 heures de sommeil", correct: false },
   ], "La perception personnelle de sobriété n'est pas un indicateur fiable du taux réel d'alcoolémie mesuré."),
   q("conducteur", "Un conducteur senior peut voir son aptitude à la conduite réévaluée notamment en cas de :", [
-    { text: "Signalement médical ou administratif justifiant un doute sur ses capacités", correct: true },
+    { text: "Doute médical sur ses capacités", correct: true },
     { text: "Simple atteinte d'un âge déterminé, automatiquement", correct: false },
     { text: "Renouvellement systématique tous les 5 ans après 60 ans", correct: false },
   ], "En France, il n'existe pas de limite d'âge automatique pour conduire ; une réévaluation intervient sur signalement spécifique."),
 
   // Autres usagers
   q("usagers", "Face à un utilisateur d'engin de déplacement personnel (gyroroue, skateboard électrique) sur la chaussée, vous devez :", [
-    { text: "Le traiter avec la même prudence qu'un cycliste, notamment côté distance de dépassement", correct: true },
+    { text: "Le traiter avec la prudence due à un cycliste", correct: true },
     { text: "L'ignorer, ces engins n'étant pas reconnus par le code de la route", correct: false },
     { text: "Le considérer comme un piéton en toutes circonstances", correct: false },
   ], "Ces engins de déplacement personnel motorisés sont désormais encadrés par le code de la route et méritent la même prudence qu'un cycliste."),
   q("usagers", "Un piéton qui s'engage brusquement entre deux véhicules stationnés doit inciter le conducteur à :", [
-    { text: "Ralentir systématiquement à l'approche de zones de stationnement dense en agglomération", correct: true },
+    { text: "Ralentir près des zones de stationnement", correct: true },
     { text: "N'a aucune incidence sur la conduite à adopter", correct: false },
     { text: "Klaxonner immédiatement et systématiquement", correct: false },
   ], "Les zones de stationnement dense masquent souvent la visibilité sur d'éventuels piétons surgissant entre les véhicules."),
 
   // Premiers secours
   q("secours", "Une victime présentant des signes de détresse respiratoire (respiration sifflante, panique) doit être :", [
-    { text: "Rassurée et installée en position semi-assise en attendant les secours", correct: true },
+    { text: "Installée en position semi-assise", correct: true },
     { text: "Allongée à plat dos systématiquement", correct: false },
     { text: "Incitée à respirer dans un sac en papier", correct: false },
   ], "La position semi-assise facilite généralement la respiration d'une personne en détresse respiratoire consciente."),
@@ -2729,21 +2729,21 @@ export const QUESTIONS = [
 
   // Environnement
   q("environnement", "Le choix d'un mode de transport alternatif (vélo, transports en commun) pour les trajets courts en ville permet de :", [
-    { text: "Réduire la congestion et la pollution locale liées à l'usage systématique de la voiture", correct: true },
+    { text: "Réduire la congestion et la pollution", correct: true },
     { text: "N'a aucun impact à l'échelle collective", correct: false },
     { text: "Augmenter le trafic automobile ailleurs", correct: false },
   ], "La multiplication des trajets courts en voiture contribue significativement à la congestion et à la pollution urbaine."),
 
   // Sécurité & chargement
   q("securite", "Un enfant de plus de 10 ans mais de petite taille doit continuer d'utiliser :", [
-    { text: "Un rehausseur adapté tant que la ceinture ne lui est pas correctement ajustée", correct: true },
+    { text: "Un rehausseur adapté", correct: true },
     { text: "La ceinture standard sans aucun dispositif, l'âge suffisant", correct: false },
     { text: "Aucun dispositif à partir de 1,35 m peu importe l'âge", correct: false },
   ], "Le critère déterminant reste l'ajustement correct de la ceinture, la taille primant parfois sur l'âge légal minimal."),
 
   // Divers
   q("divers", "Un panneau de limitation de vitesse à validité saisonnière (été/hiver) doit être respecté :", [
-    { text: "Selon la période effectivement indiquée par le panonceau associé", correct: true },
+    { text: "Selon la période indiquée", correct: true },
     { text: "En toute saison, sans distinction", correct: false },
     { text: "Uniquement les jours fériés", correct: false },
   ], "Le panonceau de validité temporelle précise les conditions d'application de la limitation à respecter scrupuleusement."),
@@ -2751,7 +2751,7 @@ export const QUESTIONS = [
 
   // Signalisation
   q("signalisation", "Un panneau STOP à l'intersection avec une voie de bus protégée impose de vérifier également :", [
-    { text: "L'absence de bus engagé, qui bénéficie souvent d'une priorité renforcée", correct: true },
+    { text: "L'absence de bus engagé", correct: true },
     { text: "Uniquement les véhicules particuliers", correct: false },
     { text: "Uniquement les taxis", correct: false },
   ], "Les voies de bus protégées accueillent des véhicules prioritaires dont il faut impérativement tenir compte avant de s'engager.", { image: WM("AB4") }),
@@ -2763,12 +2763,12 @@ export const QUESTIONS = [
 
   // Priorités
   q("priorites", "Sur une portion de route à trois voies où le marquage central indique un usage alterné, la priorité d'usage de la voie centrale revient :", [
-    { text: "Au sens de circulation autorisé par le marquage lumineux ou la signalisation en vigueur à ce moment", correct: true },
+    { text: "Au sens autorisé par la signalisation", correct: true },
     { text: "Toujours au sens montant", correct: false },
     { text: "Toujours au sens le plus emprunté", correct: false },
   ], "Ces aménagements réversibles sont régis par une signalisation dynamique qu'il faut impérativement suivre.", { difficulty: "facile" }),
   q("priorites", "Un véhicule circulant sur une bretelle de sortie d'autoroute déjà engagée doit céder le passage à un véhicule qui souhaiterait y entrer en sens inverse :", [
-    { text: "Cette situation ne devrait jamais se produire, les bretelles étant à sens unique", correct: true },
+    { text: "Cette situation ne devrait jamais se produire", correct: true },
     { text: "Selon la règle de la priorité à droite", correct: false },
     { text: "Selon l'ordre d'arrivée des deux véhicules", correct: false },
   ], "Les bretelles d'autoroute sont conçues en sens unique strict ; une telle situation résulterait d'une erreur de conduite grave à éviter absolument."),
@@ -2801,21 +2801,21 @@ export const QUESTIONS = [
 
   // Premiers secours
   q("secours", "Le suivi des instructions données par le régulateur du SAMU au téléphone doit être :", [
-    { text: "Rigoureux, ces instructions étant adaptées en temps réel à la situation décrite", correct: true },
+    { text: "Rigoureux", correct: true },
     { text: "Facultatif si le témoin pense savoir mieux faire", correct: false },
     { text: "Limité aux seules instructions écrites reçues par SMS", correct: false },
   ], "Les régulateurs médicaux adaptent leurs instructions à la situation précise décrite par le témoin ; leur suivi rigoureux optimise les chances de la victime."),
 
   // Mécanique
   q("mecanique", "L'état des balais d'essuie-glace doit être vérifié particulièrement avant :", [
-    { text: "La saison des pluies ou un long trajet sous conditions météo incertaines", correct: true },
+    { text: "Un long trajet par temps incertain", correct: true },
     { text: "Uniquement avant un contrôle technique", correct: false },
     { text: "Uniquement au moment de l'achat du véhicule", correct: false },
   ], "Anticiper l'entretien des essuie-glaces avant les périodes pluvieuses évite une perte de visibilité au moment critique.", { difficulty: "facile" }),
 
   // Environnement
   q("environnement", "Le nettoyage régulier des capteurs et caméras d'aide à la conduite contribue à :", [
-    { text: "Garantir leur bon fonctionnement, notamment pour les systèmes de sécurité actifs", correct: true },
+    { text: "Garantir leur bon fonctionnement", correct: true },
     { text: "N'a aucune influence sur ces systèmes", correct: false },
     { text: "Réduire la consommation de carburant", correct: false },
   ], "Des capteurs encrassés peuvent fausser ou désactiver certaines aides à la conduite essentielles à la sécurité."),
@@ -2855,12 +2855,12 @@ export const QUESTIONS = [
   /* ===== VAGUE 20 -- catégories de permis (données vérifiées) ===== */
 
   q("conducteur", "Depuis 2024, le permis B (voiture) est accessible dès l'âge de :", [
-    { text: "17 ans, en filière classique comme en conduite accompagnée", correct: true },
+    { text: "17 ans", correct: true },
     { text: "18 ans uniquement, sans exception", correct: false },
     { text: "16 ans, en conduite accompagnée uniquement", correct: false },
   ], "Cette évolution récente a abaissé l'âge d'accès au permis B, aligné entre la filière classique et la conduite accompagnée."),
   q("conducteur", "Le permis AM, anciennement appelé BSR, est accessible dès l'âge de :", [
-    { text: "14 ans, pour conduire un cyclomoteur ou une voiturette", correct: true },
+    { text: "14 ans", correct: true },
     { text: "16 ans uniquement", correct: false },
     { text: "12 ans, sous condition parentale", correct: false },
   ], "Le permis AM permet une première autonomie de déplacement dès 14 ans, sous conditions de formation."),
@@ -2918,12 +2918,12 @@ export const QUESTIONS = [
     { text: "L'assurance habitation du foyer suffit automatiquement", correct: false },
   ], "L'assurance auto classique du foyer ne couvre pas les EDPM ; une garantie responsabilité civile dédiée est obligatoire."),
   q("usagers", "Le transport d'un passager sur une trottinette électrique est :", [
-    { text: "Interdit, ces engins étant conçus pour un usage strictement individuel", correct: true },
+    { text: "Interdit", correct: true },
     { text: "Autorisé si le passager est un enfant", correct: false },
     { text: "Autorisé sur les pistes cyclables uniquement", correct: false },
   ], "Les EDPM sont homologués pour une seule personne ; transporter un passager constitue une infraction sanctionnée.", { difficulty: "facile" }),
   q("usagers", "En agglomération, en l'absence de piste cyclable, une trottinette électrique doit circuler :", [
-    { text: "Sur la chaussée, limitée aux voies dont la vitesse maximale autorisée ne dépasse pas 50 km/h", correct: true },
+    { text: "Sur les voies limitées à 50 km/h au maximum", correct: true },
     { text: "Toujours sur le trottoir pour la sécurité de l'utilisateur", correct: false },
     { text: "Sur n'importe quelle voie, quelle que soit sa limitation", correct: false },
   ], "La circulation sur trottoir reste strictement interdite ; à défaut de piste cyclable, la chaussée à faible vitesse devient la voie par défaut."),
@@ -2943,12 +2943,12 @@ export const QUESTIONS = [
     { text: "35 €", correct: false },
   ], "Cette infraction, fréquente en ville, est sanctionnée comme une contravention de 4e classe."),
   q("usagers", "Le port d'écouteurs en conduisant une trottinette électrique est :", [
-    { text: "Interdit, comme pour tout conducteur, pour préserver la perception de l'environnement sonore", correct: true },
+    { text: "Interdit", correct: true },
     { text: "Autorisé sans restriction particulière", correct: false },
     { text: "Autorisé si un seul écouteur est utilisé", correct: false },
   ], "La réglementation applicable aux EDPM interdit le port d'écouteurs pour les mêmes raisons de sécurité que pour les automobilistes.", { difficulty: "facile" }),
   q("usagers", "Un conducteur de trottinette électrique contrôlé avec une alcoolémie de 0,6 g/L de sang est :", [
-    { text: "En infraction, les mêmes seuils d'alcoolémie que pour les automobilistes s'appliquant aux EDPM", correct: true },
+    { text: "En infraction, comme un automobiliste", correct: true },
     { text: "Non concerné par la réglementation sur l'alcool au volant", correct: false },
     { text: "En infraction seulement au-delà de 1 g/L", correct: false },
   ], "Les conducteurs d'EDPM sont soumis aux mêmes limitations d'alcoolémie que les conducteurs de véhicules à moteur classiques."),
@@ -2958,7 +2958,7 @@ export const QUESTIONS = [
     { text: "15 km/h", correct: false },
   ], "La vitesse est fortement réduite dans les zones à forte présence piétonne pour garantir la sécurité de tous."),
   q("usagers", "Aucun permis de conduire n'est nécessaire pour utiliser une trottinette électrique conforme, mais son usage requiert néanmoins :", [
-    { text: "Une assurance et le respect du code de la route, sans formation obligatoire", correct: true },
+    { text: "Une assurance", correct: true },
     { text: "Le permis AM obligatoire dans tous les cas", correct: false },
     { text: "Une simple déclaration en mairie", correct: false },
   ], "Contrairement à un cyclomoteur, l'EDPM conforme ne nécessite aucun permis, mais reste soumis à des obligations d'assurance et de respect du code."),
@@ -2986,7 +2986,7 @@ export const QUESTIONS = [
     { text: "Le 1er janvier 2015", correct: false },
   ], "L'obligation de disposer d'un éthylotest dans son véhicule a été supprimée en 2020, bien que son usage reste recommandé."),
   q("securite", "Ne pas être en mesure de présenter le gilet et le triangle lors d'un contrôle expose à une amende pouvant atteindre :", [
-    { text: "135 € (amende forfaitaire de 4e classe)", correct: true },
+    { text: "135 €", correct: true },
     { text: "1 500 €", correct: false },
     { text: "35 €", correct: false },
   ], "Le défaut de ces équipements obligatoires constitue une contravention de 4e classe sanctionnée par une amende forfaitaire."),
@@ -3001,14 +3001,14 @@ export const QUESTIONS = [
     { text: "Par le côté le plus rapide, sans consigne particulière", correct: false },
   ], "Sortir côté passager permet d'éviter de s'exposer directement à la circulation et de rejoindre rapidement un espace sécurisé derrière les glissières."),
   q("securite", "La mise en place du triangle de présignalisation n'est pas obligatoire si :", [
-    { text: "Cette action représente un danger manifeste pour la vie du conducteur", correct: true },
+    { text: "Elle met le conducteur en danger", correct: true },
     { text: "Il pleut légèrement", correct: false },
     { text: "La panne survient de nuit", correct: false },
   ], "La réglementation prévoit explicitement une dérogation lorsque poser le triangle exposerait le conducteur à un risque vital.", { difficulty: "facile" }),
   /* ===== VAGUE 23 -- contrôle technique (données précises 2026) ===== */
 
   q("mecanique", "Le premier contrôle technique d'une voiture particulière doit être réalisé :", [
-    { text: "Dans les 6 mois précédant son 4e anniversaire de mise en circulation", correct: true },
+    { text: "Dans les 6 mois précédant son 4e anniversaire", correct: true },
     { text: "Dès la première année suivant l'achat", correct: false },
     { text: "Dans les 6 mois précédant son 2e anniversaire", correct: false },
   ], "Cette règle dite du « 4-2 » encadre précisément le calendrier du premier contrôle technique obligatoire."),
@@ -3023,17 +3023,17 @@ export const QUESTIONS = [
     { text: "Environ 50 points seulement", correct: false },
   ], "Le contrôle technique français est structuré autour de 133 points répartis en plusieurs grandes familles (freinage, pollution, structure, sécurité...)."),
   q("mecanique", "Un contrôle technique classé « défavorable critique » entraîne :", [
-    { text: "L'interdiction de circuler dès le lendemain, jusqu'à réparation et contre-visite favorable", correct: true },
+    { text: "L'interdiction de circuler dès le lendemain", correct: true },
     { text: "Aucune conséquence immédiate sur la possibilité de circuler", correct: false },
     { text: "Un simple avertissement écrit sans autre conséquence", correct: false },
   ], "Cette classification signale un danger direct et immédiat, imposant l'arrêt de la circulation du véhicule sans délai.", { difficulty: "facile" }),
   q("mecanique", "Un contrôle technique classé « défavorable majeur » (sans danger immédiat) permet au véhicule de circuler encore :", [
-    { text: "Jusqu'à 2 mois maximum, le temps d'effectuer les réparations et la contre-visite", correct: true },
+    { text: "Jusqu'à 2 mois maximum", correct: true },
     { text: "Indéfiniment, sans limite de temps", correct: false },
     { text: "Jusqu'à 6 mois maximum", correct: false },
   ], "Le délai de 2 mois pour la contre-visite laisse le temps au propriétaire d'effectuer les réparations sans imposer un arrêt immédiat de circulation."),
   q("mecanique", "Lors de la vente d'un véhicule de plus de 4 ans entre particuliers, le vendeur doit fournir :", [
-    { text: "Un procès-verbal de contrôle technique de moins de 6 mois", correct: true },
+    { text: "Un contrôle technique de moins de 6 mois", correct: true },
     { text: "Aucun document technique n'est requis", correct: false },
     { text: "Un procès-verbal de moins de 2 ans", correct: false },
   ], "Ce document est indispensable pour permettre à l'acheteur d'immatriculer le véhicule à son nom."),
@@ -3071,7 +3071,7 @@ export const QUESTIONS = [
     { text: "100 cm", correct: false },
   ], "En dessous de cette taille, le dossier reste indispensable pour assurer une protection latérale de la tête et du tronc."),
   q("securite", "Le non-respect de l'obligation de dispositif de retenue homologué pour un enfant est sanctionné par une amende de :", [
-    { text: "135 € et un retrait de 3 points sur le permis du conducteur", correct: true },
+    { text: "135 € et un retrait de 3 points", correct: true },
     { text: "15 € sans retrait de points", correct: false },
     { text: "35 € et un retrait de 1 point", correct: false },
   ], "Cette sanction, relativement lourde, souligne l'importance accordée à la sécurité des jeunes passagers en France."),
@@ -3086,7 +3086,7 @@ export const QUESTIONS = [
     { text: "2000", correct: false },
   ], "Cette généralisation a permis de réduire fortement les erreurs d'installation, très fréquentes avec une fixation par ceinture classique."),
   q("securite", "Un siège auto ayant subi un accident, même léger, doit être :", [
-    { text: "Remplacé, ses capacités de protection pouvant être compromises même sans dommage visible", correct: true },
+    { text: "Remplacé", correct: true },
     { text: "Conservé s'il ne présente aucune fissure apparente", correct: false },
     { text: "Réutilisé après un simple nettoyage", correct: false },
   ], "Un choc peut créer des micro-fissures invisibles qui réduisent fortement l'efficacité du siège lors d'un accident ultérieur.", { difficulty: "facile" }),
@@ -3103,12 +3103,12 @@ export const QUESTIONS = [
     { text: "La garantie vol et incendie", correct: false },
   ], "Cette garantie couvre les dommages causés à autrui, mais jamais les propres dommages du conducteur responsable ni ceux de son véhicule."),
   q("divers", "L'assurance au tiers ne prend pas en charge :", [
-    { text: "Les réparations de votre propre véhicule en cas d'accident dont vous êtes responsable", correct: true },
+    { text: "Les réparations de votre propre véhicule", correct: true },
     { text: "Les dommages corporels ou matériels causés à un tiers", correct: false },
     { text: "Les frais médicaux du tiers blessé", correct: false },
   ], "Seule une garantie complémentaire (dommages tous accidents, propre à l'assurance tous risques) permet de couvrir son propre véhicule en cas de responsabilité.", { difficulty: "facile" }),
   q("divers", "Mettre en circulation un véhicule sans assurance constitue :", [
-    { text: "Un délit puni d'une amende pouvant atteindre 3 750 €", correct: true },
+    { text: "Un délit", correct: true },
     { text: "Une simple contravention mineure", correct: false },
     { text: "Une simple irrégularité administrative", correct: false },
   ], "Le défaut d'assurance est sévèrement sanctionné en droit français, avec des peines complémentaires possibles (confiscation, suspension de permis)."),
@@ -3141,12 +3141,12 @@ export const QUESTIONS = [
     { text: "119, réservé à l'enfance en danger", correct: false },
   ], "Ce numéro unique et gratuit permet une communication écrite ou visuelle avec les services d'urgence, sans appel vocal."),
   q("secours", "En France, un appel au 112 depuis un téléphone mobile est automatiquement redirigé vers :", [
-    { text: "Le SAMU (15) ou les pompiers (18) selon la situation décrite", correct: true },
+    { text: "Le SAMU (15) ou les pompiers (18)", correct: true },
     { text: "Un standard unique européen basé à Bruxelles", correct: false },
     { text: "La police municipale la plus proche", correct: false },
   ], "Le 112 sert de point d'entrée unique qui oriente ensuite l'appel vers le service national compétent le plus adapté."),
   q("secours", "Le 112 peut être composé même :", [
-    { text: "Sans carte SIM ou depuis un téléphone verrouillé", correct: true },
+    { text: "Depuis un téléphone verrouillé", correct: true },
     { text: "Uniquement depuis un téléphone fixe", correct: false },
     { text: "Uniquement avec un forfait actif", correct: false },
   ], "Cette particularité technique du 112 en fait un numéro accessible en toutes circonstances, y compris en cas de perte de la carte SIM.", { difficulty: "facile" }),
@@ -3168,17 +3168,17 @@ export const QUESTIONS = [
   /* ===== VAGUE 27 -- conduite en tunnel (données vérifiées) ===== */
 
   q("signalisation", "Le panneau C111, placé à l'entrée d'un tunnel, impose notamment :", [
-    { text: "L'allumage obligatoire des feux de croisement et l'interdiction de faire demi-tour", correct: true },
+    { text: "L'allumage des feux de croisement", correct: true },
     { text: "Une obligation de klaxonner à l'entrée", correct: false },
     { text: "Une obligation de s'arrêter avant d'entrer", correct: false },
   ], "Ce panneau réglementaire, défini par arrêté, encadre strictement le comportement à adopter dès l'entrée dans un tunnel.", { image: WM("C111") }),
   q("divers", "S'arrêter ou stationner dans un tunnel est :", [
-    { text: "Interdit, sauf en cas d'absolue nécessité comme une panne ou un malaise", correct: true },
+    { text: "Interdit, sauf nécessité absolue", correct: true },
     { text: "Autorisé quelques minutes sans restriction", correct: false },
     { text: "Autorisé uniquement sur la voie de droite", correct: false },
   ], "L'espace confiné d'un tunnel rend tout arrêt non justifié particulièrement dangereux pour l'ensemble des usagers.", { difficulty: "facile" }),
   q("divers", "Dans les grands tunnels, la distance de sécurité pour une voiture se mesure grâce à :", [
-    { text: "Des points bleus lumineux au sol, espacés d'environ 150 mètres, dont deux doivent rester visibles", correct: true },
+    { text: "Des points bleus lumineux au sol", correct: true },
     { text: "Un simple marquage au sol identique à celui des routes classiques", correct: false },
     { text: "Des panneaux numérotés tous les 500 mètres", correct: false },
   ], "Ce repère visuel spécifique aux tunnels aide les conducteurs à évaluer concrètement la distance à respecter avec le véhicule précédent."),
@@ -3188,7 +3188,7 @@ export const QUESTIONS = [
     { text: "Deux points bleus visibles", correct: false },
   ], "Le poids et la distance de freinage plus longue des poids lourds justifient une distance de sécurité doublée en tunnel."),
   q("divers", "Le non-respect des distances de sécurité en tunnel est sanctionné par :", [
-    { text: "Une amende de 135 €, un retrait de 3 points et une possible suspension de permis jusqu'à 3 ans", correct: true },
+    { text: "Une amende de 135 € et un retrait de 3 points", correct: true },
     { text: "Un simple avertissement sans conséquence", correct: false },
     { text: "Une amende de 35 € sans retrait de points", correct: false },
   ], "Cette infraction est particulièrement sévèrement sanctionnée du fait du risque accru d'accident en chaîne dans un espace confiné."),
@@ -3203,7 +3203,7 @@ export const QUESTIONS = [
     { text: "Cette voie est réservée aux secours", correct: false },
   ], "Ce signal lumineux indique aux conducteurs les voies effectivement disponibles, notamment en cas d'incident sur une autre voie.", { difficulty: "facile" }),
   q("divers", "En cas de panne dans un tunnel, la procédure recommandée est de :", [
-    { text: "Serrer à droite, allumer les feux de détresse, revêtir le gilet et rejoindre à pied la niche de sécurité la plus proche", correct: true },
+    { text: "Serrer à droite, mettre les feux de détresse et rejoindre une niche de sécurité", correct: true },
     { text: "Rester dans le véhicule en attendant les secours sans sortir", correct: false },
     { text: "Sortir et attendre à côté de son véhicule sans gilet", correct: false },
   ], "Sortir du véhicule en sécurité et s'éloigner vers une niche équipée d'un téléphone d'urgence limite les risques en cas d'incident grave.", { difficulty: "facile" }),
@@ -3227,12 +3227,12 @@ export const QUESTIONS = [
     { text: "Uniquement si le conducteur reconnaît sa responsabilité", correct: false },
   ], "Seule une faute dite « inexcusable », cause exclusive de l'accident, peut priver ces usagers vulnérables de leur droit à indemnisation, un cas rarement retenu en pratique."),
   q("divers", "Concernant le conducteur victime d'un accident, la loi Badinter prévoit un régime :", [
-    { text: "Différent, où sa propre faute peut réduire ou exclure son droit à indemnisation", correct: true },
+    { text: "Moins protecteur que celui des piétons", correct: true },
     { text: "Strictement identique à celui des piétons et cyclistes", correct: false },
     { text: "Plus favorable que celui des piétons", correct: false },
   ], "Le conducteur, considéré comme acteur potentiel du risque, bénéficie d'une protection moins automatique que les usagers non motorisés."),
   q("divers", "La loi Badinter accorde une protection encore renforcée à certaines victimes, notamment :", [
-    { text: "Les moins de 16 ans, les plus de 70 ans, et les personnes ayant un taux d'invalidité d'au moins 80 %", correct: true },
+    { text: "Les moins de 16 ans et les plus de 70 ans", correct: true },
     { text: "Uniquement aux personnes possédant un véhicule assuré tous risques", correct: false },
     { text: "Uniquement aux résidents de la commune où survient l'accident", correct: false },
   ], "Ces catégories bénéficient d'un régime encore plus protecteur, quasiment sans possibilité pour l'assureur d'opposer une faute de leur part."),
@@ -3240,7 +3240,7 @@ export const QUESTIONS = [
   /* ===== VAGUE 29 -- délit de fuite (sanctions précises) ===== */
 
   q("divers", "Le délit de fuite consiste à :", [
-    { text: "Ne pas s'arrêter après avoir causé ou occasionné un accident, pour échapper à sa responsabilité", correct: true },
+    { text: "Ne pas s'arrêter après avoir causé un accident", correct: true },
     { text: "Ne pas s'arrêter à une sommation de la police", correct: false },
     { text: "Ne pas s'arrêter à un péage sans payer", correct: false },
   ], "Cette seconde situation constitue en réalité une infraction distincte, appelée refus d'obtempérer, et non un délit de fuite.", { difficulty: "facile" }),
@@ -3260,12 +3260,12 @@ export const QUESTIONS = [
     { text: "Remplacer les poursuites pour homicide routier", correct: false },
   ], "Le cumul du délit de fuite avec des blessures ou un homicide involontaire alourdit considérablement les peines encourues."),
   q("divers", "Le délit de fuite peut être commis :", [
-    { text: "Par tout conducteur, y compris un cycliste, pas uniquement un automobiliste", correct: true },
+    { text: "Par tout conducteur, même un cycliste", correct: true },
     { text: "Uniquement par le conducteur d'un véhicule à moteur", correct: false },
     { text: "Uniquement par le conducteur d'un poids lourd", correct: false },
   ], "L'article 434-10 du code pénal vise tout conducteur d'un véhicule ou engin terrestre, ce qui inclut notamment les cyclistes.", { difficulty: "facile" }),
   q("divers", "Refuser de signer un constat amiable après un accrochage constitue-t-il un délit de fuite ?", [
-    { text: "Non, à condition de s'être arrêté et d'avoir échangé les informations nécessaires sur les lieux", correct: true },
+    { text: "Non, si les coordonnées ont été échangées", correct: true },
     { text: "Oui, systématiquement", correct: false },
     { text: "Oui, mais seulement en cas de désaccord sur les circonstances", correct: false },
   ], "Le délit de fuite est caractérisé par le fait de ne pas s'arrêter, non par un simple désaccord sur le contenu ou la signature du constat."),
@@ -3277,17 +3277,17 @@ export const QUESTIONS = [
     { text: "50 mètres", correct: false },
   ], "Cette anticipation permet d'éviter d'éblouir le conducteur venant en sens inverse au moment du croisement."),
   q("mecanique", "Les feux de brouillard arrière ne doivent être utilisés que :", [
-    { text: "En cas de brouillard ou de chute de neige, jamais par simple pluie", correct: true },
+    { text: "En cas de brouillard ou de chute de neige", correct: true },
     { text: "Chaque fois que la chaussée est mouillée", correct: false },
     { text: "De nuit, quelles que soient les conditions météo", correct: false },
   ], "Ces feux très puissants éblouiraient dangereusement les véhicules suiveurs s'ils étaient utilisés hors des conditions de très faible visibilité.", { difficulty: "facile" }),
   q("vitesse", "Lorsque la visibilité descend en dessous de 50 mètres (brouillard dense, forte chute de neige), la vitesse est limitée à :", [
-    { text: "50 km/h, sur toutes les routes y compris l'autoroute", correct: true },
+    { text: "50 km/h, sur toutes les routes", correct: true },
     { text: "90 km/h, sans changement particulier", correct: false },
     { text: "30 km/h, uniquement en agglomération", correct: false },
   ], "Cette limitation uniforme s'applique à tout type de route dès que la visibilité est fortement réduite, pour compenser la perte de perception du danger."),
   q("mecanique", "Maintenir ses feux de route allumés au moment de croiser un autre véhicule, provoquant son éblouissement, est :", [
-    { text: "Une infraction sanctionnée, pouvant aller jusqu'à la mise en danger d'autrui dans les cas les plus graves", correct: true },
+    { text: "Une infraction sanctionnée", correct: true },
     { text: "Sans conséquence tant qu'aucun accident ne survient", correct: false },
     { text: "Sanctionné uniquement en cas d'accident avéré", correct: false },
   ], "L'éblouissement volontaire ou par négligence constitue une infraction, avec des sanctions pouvant être aggravées en cas de comportement délibéré et répété."),
@@ -3297,7 +3297,7 @@ export const QUESTIONS = [
     { text: "80 mètres", correct: false },
   ], "Cette portée plus limitée que les feux de route permet d'éclairer suffisamment sans éblouir les autres usagers."),
   q("mecanique", "En agglomération, de nuit, sur une route suffisamment éclairée par l'éclairage public, un conducteur doit circuler avec :", [
-    { text: "Au moins ses feux de position, sans obligation d'utiliser les feux de croisement", correct: true },
+    { text: "Au moins ses feux de position", correct: true },
     { text: "Obligatoirement ses feux de route allumés en permanence", correct: false },
     { text: "Aucun feu allumé si l'éclairage public est suffisant", correct: false },
   ], "Un éclairage public suffisant permet de circuler avec un éclairage réduit, à condition que la visibilité reste bonne pour tous les usagers."),
@@ -3315,7 +3315,7 @@ export const QUESTIONS = [
     { text: "16 ans", correct: false },
   ], "Ce dispositif permet de commencer à se former très tôt, avec une formation initiale suivie d'une longue période de conduite accompagnée."),
   q("conducteur", "Pendant la phase de conduite accompagnée, l'élève doit parcourir un minimum de :", [
-    { text: "3 000 km sur une durée d'au moins un an", correct: true },
+    { text: "3 000 km sur au moins un an", correct: true },
     { text: "500 km sur un mois", correct: false },
     { text: "1 000 km sur six mois", correct: false },
   ], "Ce seuil garantit une expérience suffisamment variée (routes, météo, horaires) avant de se présenter à l'examen pratique."),
@@ -3325,7 +3325,7 @@ export const QUESTIONS = [
     { text: "3 ans sans interruption", correct: false },
   ], "Cette ancienneté minimale garantit une expérience suffisante de l'accompagnateur pour transmettre de bonnes pratiques."),
   q("conducteur", "Pendant la conduite accompagnée, conduire à l'étranger est :", [
-    { text: "Interdit, les trajets devant se dérouler exclusivement en France", correct: true },
+    { text: "Interdit", correct: true },
     { text: "Autorisé sans restriction particulière", correct: false },
     { text: "Autorisé uniquement dans l'Union européenne", correct: false },
   ], "Cette limitation est notamment liée aux conditions de l'extension de garantie d'assurance spécifique à l'AAC.", { difficulty: "facile" }),
@@ -3335,7 +3335,7 @@ export const QUESTIONS = [
     { text: "1 an, au lieu de 3 ans pour la filière classique", correct: false },
   ], "Cette réduction récompense l'expérience de conduite accumulée durant la phase d'accompagnement, jugée bénéfique pour la sécurité routière."),
   q("conducteur", "Durant la conduite accompagnée, le véhicule doit être équipé, entre autres, de :", [
-    { text: "Deux rétroviseurs latéraux et d'un disque « conduite accompagnée » apposé à l'arrière", correct: true },
+    { text: "Deux rétroviseurs latéraux", correct: true },
     { text: "Aucun équipement particulier n'est requis", correct: false },
     { text: "D'un simple autocollant « débutant » sans autre exigence", correct: false },
   ], "Ces équipements sont obligatoires pour signaler la situation d'apprentissage et permettre à l'accompagnateur d'avoir une vue complète."),
@@ -3347,7 +3347,7 @@ export const QUESTIONS = [
   /* ===== VAGUE 32 -- loi homicide routier, juillet 2025 (très récent) ===== */
 
   q("conducteur", "Depuis juillet 2025, un conducteur qui cause la mort d'autrui dans certaines circonstances aggravantes (alcool, stupéfiants, grand excès de vitesse...) peut être poursuivi pour :", [
-    { text: "Homicide routier, un délit désormais autonome et distinct de l'homicide involontaire classique", correct: true },
+    { text: "Homicide routier", correct: true },
     { text: "Une simple contravention de 5e classe", correct: false },
     { text: "Un simple délit de blessures involontaires", correct: false },
   ], "Cette nouvelle qualification pénale, créée par la loi du 9 juillet 2025, reconnaît la spécificité de la violence routière."),
@@ -3362,7 +3362,7 @@ export const QUESTIONS = [
     { text: "7 ans d'emprisonnement et 100 000 € d'amende", correct: false },
   ], "Le cumul de plusieurs comportements à risque (alcool et vitesse excessive, par exemple) alourdit considérablement la peine encourue."),
   q("conducteur", "Depuis la réforme de juillet 2025, un excès de vitesse d'au moins 30 km/h au-dessus de la limite autorisée constitue :", [
-    { text: "L'une des circonstances aggravantes pouvant caractériser un homicide routier en cas d'accident mortel", correct: true },
+    { text: "Une circonstance aggravante en cas d'accident mortel", correct: true },
     { text: "Un critère sans lien avec cette nouvelle infraction", correct: false },
     { text: "Une circonstance atténuante si le conducteur est novice", correct: false },
   ], "Le grand excès de vitesse figure explicitement parmi les circonstances aggravantes listées par la nouvelle loi."),
@@ -3390,7 +3390,7 @@ export const QUESTIONS = [
     { text: "68 €", correct: false },
   ], "Cette contravention de 4e classe vise des situations plus graves compromettant la sécurité ou l'accès de certains usagers vulnérables.", { difficulty: "difficile" }),
   q("divers", "Le stationnement est qualifié de « dangereux » notamment lorsqu'il a lieu :", [
-    { text: "À proximité d'un virage, d'un sommet de côte ou d'une intersection où la visibilité est insuffisante", correct: true },
+    { text: "À proximité d'un virage ou d'une intersection", correct: true },
     { text: "Devant n'importe quel commerce fermé", correct: false },
     { text: "Sur un emplacement payant non réglé", correct: false },
   ], "Cette catégorie distincte vise les emplacements où la visibilité réduite crée un risque de collision direct.", { difficulty: "facile" }),
@@ -3423,22 +3423,22 @@ export const QUESTIONS = [
     { text: "Uniquement par le passager, jamais par le conducteur", correct: false },
   ], "Toute manipulation de l'écran en circulation constitue une infraction, y compris pour modifier un simple itinéraire GPS.", { difficulty: "facile" }),
   q("conducteur", "Un téléphone fixé sur un support mais affichant une application autre que la navigation (réseau social, notifications) dans le champ de vision du conducteur :", [
-    { text: "Constitue une infraction spécifique, distincte de l'usage tenu en main", correct: true },
+    { text: "Constitue une infraction", correct: true },
     { text: "Est parfaitement toléré tant que l'appareil est fixé", correct: false },
     { text: "N'est sanctionné que si le conducteur touche l'écran", correct: false },
   ], "Seul un écran dédié à une aide à la conduite ou à la navigation est autorisé dans le champ de vision ; tout autre affichage est sanctionné."),
   q("conducteur", "Les avertisseurs et détecteurs de radars (boîtiers ou applications) sont :", [
-    { text: "Interdits et sanctionnés par une amende pouvant atteindre 1 500 € avec retrait de 6 points", correct: true },
+    { text: "Interdits et sanctionnés", correct: true },
     { text: "Autorisés s'ils se limitent à afficher les zones de danger", correct: false },
     { text: "Autorisés uniquement hors agglomération", correct: false },
   ], "Ces dispositifs, qu'ils prennent la forme d'un boîtier dédié ou d'une application, sont strictement interdits en France."),
   q("conducteur", "Un véhicule arrêté à un feu rouge est-il juridiquement considéré comme « en circulation » pour l'application de l'interdiction du téléphone tenu en main ?", [
-    { text: "Oui, tant qu'il n'est pas garé sur un emplacement de stationnement autorisé", correct: true },
+    { text: "Oui, tant qu'il n'est pas garé", correct: true },
     { text: "Non, l'arrêt à un feu suspend cette interdiction", correct: false },
     { text: "Non, uniquement si le moteur est coupé", correct: false },
   ], "La jurisprudence considère qu'un véhicule reste en circulation dès lors qu'il n'est pas stationné sur un emplacement dédié, même à l'arrêt temporaire."),
   q("conducteur", "Depuis 2025-2026, certains départements expérimentent, en plus de l'amende classique, une mesure de :", [
-    { text: "Suspension administrative immédiate du permis pour usage du téléphone tenu en main, décidée par arrêté préfectoral local", correct: true },
+    { text: "Suspension immédiate du permis pour téléphone tenu en main", correct: true },
     { text: "Suppression définitive et nationale du droit d'utiliser un GPS", correct: false },
     { text: "Confiscation systématique du téléphone", correct: false },
   ], "Cette expérimentation locale, non généralisée à tout le territoire, vient s'ajouter aux sanctions nationales déjà existantes (amende et retrait de points)."),
@@ -3466,7 +3466,7 @@ export const QUESTIONS = [
     { text: "1 an d'emprisonnement et 15 000 € d'amende", correct: false },
   ], "La présence de circonstances aggravantes comme l'alcool ou les stupéfiants alourdit significativement les peines prévues pour cette infraction."),
   q("divers", "La confiscation du véhicule ayant servi à commettre un rodéo urbain est, en principe :", [
-    { text: "Obligatoire si le conducteur en est propriétaire, sauf décision spécialement motivée du tribunal", correct: true },
+    { text: "Obligatoire si le conducteur en est propriétaire", correct: true },
     { text: "Impossible, seule une amende pouvant être prononcée", correct: false },
     { text: "Facultative et rarement appliquée en pratique", correct: false },
   ], "Le caractère obligatoire de cette peine complémentaire vise à dissuader fortement la pratique des rodéos motorisés."),
@@ -3478,7 +3478,7 @@ export const QUESTIONS = [
   /* ===== VAGUE 36 -- pictogrammes médicaments et conduite (données précises) ===== */
 
   q("conducteur", "Le pictogramme de niveau 1 (fond jaune) sur une boîte de médicament signifie :", [
-    { text: "Un risque faible, dépendant surtout de la tolérance individuelle, sans interdiction de conduire", correct: true },
+    { text: "Un risque faible", correct: true },
     { text: "Une interdiction totale et systématique de prendre le volant", correct: false },
     { text: "Un risque identique au niveau 3", correct: false },
   ], "Ce niveau invite simplement à la prudence et à la lecture de la notice, sans remettre en cause la conduite pour la plupart des personnes."),
@@ -3488,7 +3488,7 @@ export const QUESTIONS = [
     { text: "D'arrêter totalement de conduire pendant toute la durée du traitement", correct: false },
   ], "Ce niveau intermédiaire signale un risque réel pour la conduite, nécessitant l'avis d'un médecin ou pharmacien avant de prendre le volant.", { difficulty: "facile" }),
   q("conducteur", "Le pictogramme de niveau 3 (fond rouge) signifie que la conduite est :", [
-    { text: "Formellement déconseillée, l'effet pouvant se prolonger après l'arrêt du traitement", correct: true },
+    { text: "Formellement déconseillée", correct: true },
     { text: "Possible sans restriction particulière", correct: false },
     { text: "Autorisée uniquement de jour", correct: false },
   ], "Ce niveau maximal de risque concerne des médicaments dont les effets sur la vigilance rendent la conduite dangereuse pour tous les patients."),
@@ -3506,7 +3506,7 @@ export const QUESTIONS = [
   /* ===== VAGUE 37 -- loi Montagne, équipements hiver (données 2025-2026) ===== */
 
   q("mecanique", "La loi Montagne impose des équipements hivernaux obligatoires, chaque année, sur la période :", [
-    { text: "Du 1er novembre au 31 mars, dans les communes concernées", correct: true },
+    { text: "Du 1er novembre au 31 mars", correct: true },
     { text: "Toute l'année, sans limitation de dates", correct: false },
     { text: "Du 1er décembre au 28 février uniquement", correct: false },
   ], "Cette période hivernale, fixée chaque année par décret, correspond aux mois où les conditions de neige et de verglas sont les plus fréquentes en zone de montagne."),
@@ -3521,7 +3521,7 @@ export const QUESTIONS = [
     { text: "A4", correct: false },
   ], "Ce panneau spécifique, complété par un panonceau de dates, indique le début d'une zone où l'équipement hivernal devient obligatoire."),
   q("mecanique", "En zone soumise à la loi Montagne, à défaut de pneus hiver homologués, un conducteur doit disposer de :", [
-    { text: "Chaînes ou chaussettes à neige pour équiper au moins les roues motrices", correct: true },
+    { text: "Chaînes ou chaussettes à neige", correct: true },
     { text: "Aucune alternative n'existe en dehors des pneus hiver", correct: false },
     { text: "D'un simple triangle de signalisation supplémentaire", correct: false },
   ], "Les dispositifs antidérapants amovibles constituent une alternative acceptée, à condition d'équiper au minimum les roues motrices du véhicule."),
@@ -3531,7 +3531,7 @@ export const QUESTIONS = [
     { text: "5 départements uniquement, situés dans les Alpes", correct: false },
   ], "Seuls les départements concernés par des massifs montagneux (Alpes, Pyrénées, Massif central, Jura, Vosges, Corse) sont soumis à cette obligation spécifique.", { difficulty: "facile" }),
   q("mecanique", "Le non-respect de la loi Montagne dans une commune concernée expose le conducteur à :", [
-    { text: "Une amende de 4e classe (135 €) et une possible immobilisation du véhicule", correct: true },
+    { text: "Une amende de 135 €", correct: true },
     { text: "Un simple avertissement écrit sans aucune amende", correct: false },
     { text: "Une amende de 1re classe (11 €) sans autre conséquence", correct: false },
   ], "Au-delà de l'amende, l'absence d'équipement conforme peut aussi compliquer l'indemnisation par l'assurance en cas d'accident lié aux conditions hivernales."),
@@ -3587,7 +3587,7 @@ export const QUESTIONS = [
     { text: "Une amende de 35 € sans retrait de points", correct: false },
   ], "Cette contravention de 4e classe, prévue à l'article R422-3 du code de la route, peut également entraîner une suspension du permis jusqu'à 3 ans.", { image: WM("AB1") }),
   q("divers", "Sur un passage à niveau sans barrière, signalé par une croix de Saint-André, le conducteur doit :", [
-    { text: "S'arrêter et s'assurer qu'aucun train n'approche avant de s'engager", correct: true },
+    { text: "S'assurer qu'aucun train n'approche", correct: true },
     { text: "Ralentir simplement sans obligation de s'arrêter", correct: false },
     { text: "Klaxonner avant de s'engager, sans autre précaution", correct: false },
   ], "L'article R422-3 impose un arrêt et une vérification systématique avant de s'engager sur un passage non protégé par des barrières."),
@@ -3602,12 +3602,12 @@ export const QUESTIONS = [
     { text: "Uniquement de nuit", correct: false },
   ], "Cette interdiction s'applique indépendamment de la présence visible d'un train, pour éviter tout risque d'immobilisation sur les voies."),
   q("divers", "Si votre véhicule reste bloqué sur un passage à niveau au moment où les barrières commencent à descendre, vous devez :", [
-    { text: "Évacuer immédiatement le véhicule et enfoncer la barrière si nécessaire, celle-ci étant conçue pour céder", correct: true },
+    { text: "Évacuer et enfoncer la barrière si nécessaire", correct: true },
     { text: "Rester dans le véhicule en attendant les secours", correct: false },
     { text: "Klaxonner pour alerter le conducteur du train", correct: false },
   ], "La priorité absolue est de dégager la voie et de mettre les occupants en sécurité, la barrière étant volontairement conçue pour ne pas résister à un tel choc."),
   q("divers", "Hors agglomération, les balises annonçant l'approche d'un passage à niveau sont généralement positionnées à :", [
-    { text: "150, 100 et 50 mètres du passage, selon le nombre de bandes rouges", correct: true },
+    { text: "150, 100 et 50 mètres du passage", correct: true },
     { text: "Une seule balise unique, à 500 mètres", correct: false },
     { text: "300, 200 et 100 mètres du passage", correct: false },
   ], "Ce système de trois balises successives permet une anticipation progressive de l'approche du passage à niveau."),
@@ -3620,7 +3620,7 @@ export const QUESTIONS = [
     { text: "3 points, contre 4 points auparavant", correct: false },
   ], "Ce durcissement de 2018 illustre la volonté de mieux protéger les piétons, usagers particulièrement vulnérables en cas de choc."),
   q("usagers", "L'article R415-11 du code de la route impose de céder le passage à un piéton dès qu'il :", [
-    { text: "S'engage régulièrement dans la traversée ou manifeste clairement son intention de le faire", correct: true },
+    { text: "S'engage ou montre clairement son intention de le faire", correct: true },
     { text: "A terminé plus de la moitié de sa traversée", correct: false },
     { text: "Lève la main pour demander le passage", correct: false },
   ], "La simple manifestation claire de l'intention de traverser suffit à déclencher l'obligation de céder le passage, sans attendre un engagement effectif."),
@@ -3635,19 +3635,19 @@ export const QUESTIONS = [
     { text: "Uniquement sur plainte du piéton concerné", correct: false },
   ], "Cette évolution technique permet de sanctionner l'infraction même en l'absence de tout contact direct entre l'agent et le conducteur au moment des faits.", { difficulty: "facile" }),
   q("usagers", "L'obligation de céder le passage à un piéton s'applique également dans :", [
-    { text: "Les aires piétonnes et les zones de rencontre, même en l'absence de passage clouté", correct: true },
+    { text: "Les aires piétonnes et les zones de rencontre", correct: true },
     { text: "Uniquement sur les passages cloutés matérialisés au sol", correct: false },
     { text: "Uniquement dans le centre des grandes villes", correct: false },
   ], "L'article R415-11 étend explicitement cette priorité aux espaces où les piétons circulent librement, au-delà des seuls passages protégés traditionnels."),
   /* ===== VAGUE 41 -- panneau M12, cédez-le-passage cycliste au feu (données précises) ===== */
 
   q("signalisation", "Le panonceau M12, placé sous un feu tricolore, autorise :", [
-    { text: "Les cyclistes à franchir le feu rouge dans la direction indiquée, en cédant le passage", correct: true },
+    { text: "Les cyclistes à passer au rouge dans la direction indiquée", correct: true },
     { text: "Tous les véhicules à franchir le feu rouge sans restriction", correct: false },
     { text: "Uniquement les piétons à traverser en dehors du passage clouté", correct: false },
   ], "Ce dispositif, propre aux cyclistes (et depuis 2024 aux utilisateurs d'EDPM), transforme localement le feu rouge en simple cédez-le-passage.", { image: WM("M12") }),
   q("usagers", "En présence d'un panneau M12, un cycliste franchissant le feu rouge doit malgré tout :", [
-    { text: "Céder le passage aux piétons engagés sur le passage et aux véhicules bénéficiant du feu vert", correct: true },
+    { text: "Céder le passage aux piétons et aux véhicules ayant le feu vert", correct: true },
     { text: "Avoir une priorité absolue sur tous les autres usagers du carrefour", correct: false },
     { text: "Attendre l'autorisation expresse d'un agent", correct: false },
   ], "Le M12 ne confère jamais de priorité automatique : il s'agit d'un cédez-le-passage, imposant une vérification active avant de s'engager."),
@@ -3662,12 +3662,12 @@ export const QUESTIONS = [
     { text: "Un simple avertissement, sans amende", correct: false },
   ], "L'autorisation du M12 est strictement limitée à la ou les directions indiquées par ses flèches ; toute autre direction reste une infraction classique."),
   q("usagers", "Depuis mars 2024, le bénéfice du panneau M12 a été étendu :", [
-    { text: "Aux utilisateurs de trottinettes électriques et autres engins de déplacement personnel motorisés", correct: true },
+    { text: "Aux utilisateurs de trottinettes électriques", correct: true },
     { text: "Aux automobilistes circulant seuls dans leur véhicule", correct: false },
     { text: "Aux conducteurs de deux-roues motorisés de plus de 125 cm³", correct: false },
   ], "Cette extension reconnaît que les EDPM sont désormais assimilés aux cyclistes pour l'essentiel de la réglementation routière."),
   q("usagers", "L'installation d'un panneau M12 à un carrefour donné relève de la décision :", [
-    { text: "De la collectivité territoriale compétente, après étude de la configuration du carrefour", correct: true },
+    { text: "De la collectivité territoriale compétente", correct: true },
     { text: "D'une obligation nationale identique partout en France", correct: false },
     { text: "Du préfet de région uniquement", correct: false },
   ], "Contrairement à de nombreux panneaux standardisés, la pose d'un M12 dépend d'une analyse locale au cas par cas menée par les gestionnaires de voirie."),
@@ -3675,7 +3675,7 @@ export const QUESTIONS = [
   /* ===== VAGUE 42 -- confiscation du véhicule, grand excès de vitesse (données 2025-2026) ===== */
 
   q("vitesse", "Depuis 2016, un grand excès de vitesse (50 km/h ou plus) permet aux forces de l'ordre de procéder, dès le contrôle, à :", [
-    { text: "Une immobilisation immédiate du véhicule et sa mise en fourrière à titre provisoire", correct: true },
+    { text: "L'immobilisation et la mise en fourrière du véhicule", correct: true },
     { text: "Uniquement un simple avertissement oral", correct: false },
     { text: "Une confiscation définitive immédiate, sans jugement", correct: false },
   ], "Cette possibilité d'immobilisation immédiate, autrefois réservée à la récidive, s'applique désormais dès la première infraction constatée."),
@@ -3685,7 +3685,7 @@ export const QUESTIONS = [
     { text: "Le préfet, par simple arrêté administratif", correct: false },
   ], "Seule une décision de justice peut prononcer la confiscation définitive ; les forces de l'ordre ne peuvent qu'immobiliser provisoirement le véhicule."),
   q("vitesse", "En cas de récidive de grand excès de vitesse dans les 5 ans, la confiscation du véhicule devient :", [
-    { text: "Obligatoire si le conducteur en est propriétaire, sauf décision spécialement motivée du tribunal", correct: true },
+    { text: "Obligatoire s'il en est propriétaire", correct: true },
     { text: "Impossible, seule une amende pouvant être prononcée en récidive", correct: false },
     { text: "Facultative, laissée à la libre appréciation de l'agent verbalisateur", correct: false },
   ], "La récidive aggrave significativement les conséquences, rendant la confiscation quasi systématique en cas de propriété du véhicule par le contrevenant."),
@@ -3730,7 +3730,7 @@ export const QUESTIONS = [
   /* ===== VAGUE 44 -- dispositif sonore AVAS des véhicules électriques (données vérifiées) ===== */
 
   q("environnement", "Le dispositif AVAS, obligatoire sur les véhicules électriques et hybrides neufs, sert à :", [
-    { text: "Émettre un son artificiel à basse vitesse pour signaler le véhicule aux piétons et cyclistes", correct: true },
+    { text: "Signaler le véhicule par un son à basse vitesse", correct: true },
     { text: "Réduire davantage le bruit déjà très faible de ces véhicules", correct: false },
     { text: "Avertir le conducteur d'un défaut de batterie", correct: false },
   ], "Ce système compense le silence de ces véhicules, particulièrement dangereux pour les piétons malvoyants qui se repèrent au bruit."),
@@ -3745,7 +3745,7 @@ export const QUESTIONS = [
     { text: "Le 1er janvier 2023", correct: false },
   ], "Ce règlement européen a accompagné la démocratisation des véhicules électriques, dont le silence posait un enjeu de sécurité nouveau."),
   q("environnement", "Les associations de défense des personnes malvoyantes ont particulièrement milité pour l'AVAS car :", [
-    { text: "Elles s'appuient largement sur le bruit des véhicules pour évaluer leur approche et traverser en sécurité", correct: true },
+    { text: "Ces personnes s'orientent grâce au bruit des véhicules", correct: true },
     { text: "Elles n'ont aucun lien avec cette problématique spécifique", correct: false },
     { text: "Elles souhaitaient surtout réduire la pollution sonore globale", correct: false },
   ], "Le repère sonore est essentiel pour les personnes déficientes visuelles, qui ne peuvent pas compter sur la perception visuelle d'un véhicule approchant."),
@@ -3753,17 +3753,17 @@ export const QUESTIONS = [
   /* ===== VAGUE 45 -- dépistage stupéfiants, test salivaire (données précises 2025-2026) ===== */
 
   q("conducteur", "Contrairement à l'alcoolémie, la législation française sur les stupéfiants au volant prévoit :", [
-    { text: "Aucun seuil minimal : la moindre trace détectée constitue une infraction", correct: true },
+    { text: "Aucun seuil minimal", correct: true },
     { text: "Un seuil identique à celui de l'alcool, soit 0,5 g/L", correct: false },
     { text: "Un seuil de tolérance de 0,2 g/L", correct: false },
   ], "L'article L235-1 du code de la route sanctionne l'usage de stupéfiants dès qu'une trace est détectée, sans notion de seuil comme pour l'alcool.", { difficulty: "difficile" }),
   q("conducteur", "Lors d'un contrôle routier, le premier outil utilisé pour dépister les stupéfiants est généralement :", [
-    { text: "Un test salivaire, rapide et réalisable directement sur place", correct: true },
+    { text: "Un test salivaire", correct: true },
     { text: "Une prise de sang systématique", correct: false },
     { text: "Un test urinaire réalisé au commissariat", correct: false },
   ], "Le test salivaire, non invasif et donnant un résultat en quelques minutes, est privilégié lors des contrôles routiers, la prise de sang intervenant en confirmation."),
   q("conducteur", "En cas de test salivaire positif aux stupéfiants, le permis de conduire peut être retenu pour une durée maximale de :", [
-    { text: "120 heures, le temps d'obtenir les résultats d'analyse de confirmation", correct: true },
+    { text: "120 heures", correct: true },
     { text: "24 heures maximum, sans possibilité de prolongation", correct: false },
     { text: "48 heures maximum", correct: false },
   ], "Cette rétention prolongée permet d'attendre les résultats du laboratoire d'analyses toxicologiques avant une décision définitive."),
@@ -3781,7 +3781,7 @@ export const QUESTIONS = [
   /* ===== VAGUE 46 -- manœuvre de Heimlich, étouffement (données vérifiées) ===== */
 
   q("secours", "Face à une personne qui s'étouffe mais qui parvient encore à tousser fortement, il faut :", [
-    { text: "L'encourager à tousser plutôt que d'intervenir immédiatement par des gestes de désobstruction", correct: true },
+    { text: "L'encourager à tousser", correct: true },
     { text: "Pratiquer immédiatement la manœuvre de Heimlich", correct: false },
     { text: "Lui donner immédiatement à boire de l'eau", correct: false },
   ], "Tant que la toux reste efficace, elle demeure le mécanisme naturel le plus efficace pour expulser un corps étranger ; intervenir peut être contre-productif."),
@@ -3819,17 +3819,17 @@ export const QUESTIONS = [
     { text: "11 €, sans retrait de points", correct: false },
   ], "La sanction du feu orange est nettement plus légère que celle du feu rouge, catégorisée comme contravention de 2e classe."),
   q("signalisation", "Les radars automatiques de feux tricolores se déclenchent :", [
-    { text: "Uniquement lors du franchissement d'un feu rouge, jamais pour un feu orange", correct: true },
+    { text: "Uniquement au feu rouge", correct: true },
     { text: "Dès le passage au feu orange", correct: false },
     { text: "Dès l'entrée dans le carrefour, quel que soit le feu", correct: false },
   ], "Seule la constatation par des agents présents sur place permet de sanctionner un franchissement injustifié du feu orange.", { difficulty: "facile" }),
   q("signalisation", "La durée d'affichage du feu orange fixe avant de passer au rouge est généralement de :", [
-    { text: "3 secondes en agglomération, 5 secondes hors agglomération", correct: true },
+    { text: "3 secondes en agglomération", correct: true },
     { text: "30 secondes, quelle que soit la zone", correct: false },
     { text: "1 seconde, quelle que soit la zone", correct: false },
   ], "Cette durée, plus longue hors agglomération où les vitesses sont plus élevées, laisse un temps d'anticipation suffisant au conducteur."),
   q("signalisation", "Un feu orange clignotant (isolé, sans cycle tricolore complet) signifie :", [
-    { text: "Un danger particulier nécessitant prudence, sans obligation d'arrêt automatique", correct: true },
+    { text: "Un danger nécessitant de la prudence", correct: true },
     { text: "Exactement la même chose qu'un feu orange fixe", correct: false },
     { text: "Un carrefour définitivement fermé", correct: false },
   ], "Contrairement au feu fixe, le feu orange clignotant n'impose pas d'arrêt mais appelle à une vigilance renforcée, avec application des règles de priorité habituelles.", { difficulty: "facile" }),
@@ -3842,7 +3842,7 @@ export const QUESTIONS = [
     { text: "Un cercle bleu", correct: false },
   ], "Ce marquage, inspiré des voies HOV nord-américaines, s'est généralisé sur les axes français équipés de voies réservées."),
   q("divers", "Circuler seul dans son véhicule sur une voie réservée au covoiturage active est sanctionné par une amende de :", [
-    { text: "135 €, sans retrait de points dans la plupart des cas", correct: true },
+    { text: "135 €", correct: true },
     { text: "1 500 € et un retrait de 6 points", correct: false },
     { text: "35 €, sans retrait de points", correct: false },
   ], "Cette contravention de 4e classe, comparable à celle d'une voie de bus, n'entraîne généralement pas de retrait de points sur le permis."),
@@ -3869,7 +3869,7 @@ export const QUESTIONS = [
     { text: "L'arrêt obligatoire, comme à un STOP", correct: false },
   ], "Le feu orange clignotant ne confère aucune priorité automatique : il rappelle simplement d'appliquer les règles habituelles, la priorité à droite par défaut."),
   q("priorites", "Si un panneau STOP est positionné sous un feu orange clignotant, le conducteur doit :", [
-    { text: "Marquer l'arrêt, la signalisation verticale prévalant sur le feu clignotant", correct: true },
+    { text: "Marquer l'arrêt", correct: true },
     { text: "Ignorer le panneau, seul le feu clignotant faisant foi", correct: false },
     { text: "Ralentir seulement, sans arrêt complet", correct: false },
   ], "En présence d'un panneau associé au feu clignotant, c'est toujours la signalisation verticale (panneau) qui détermine la règle de priorité à suivre."),
@@ -3892,17 +3892,17 @@ export const QUESTIONS = [
     { text: "Toujours par la droite en agglomération", correct: false },
   ], "Le dépassement par la droite reste l'exception, strictement encadrée, et non la règle générale de circulation française.", { difficulty: "difficile" }),
   q("divers", "Un dépassement par la droite est exceptionnellement autorisé lorsque :", [
-    { text: "Le véhicule à dépasser a signalé son intention de tourner à gauche", correct: true },
+    { text: "Le véhicule à dépasser tourne à gauche", correct: true },
     { text: "Le conducteur est simplement pressé", correct: false },
     { text: "La voie de gauche est temporairement plus lente", correct: false },
   ], "Cette exception légale évite de rester bloqué derrière un véhicule qui va tourner à gauche et libère la voie de droite pour le contourner en sécurité.", { difficulty: "facile" }),
   q("divers", "Depuis 2015, il est toléré de chevaucher (sans la franchir complètement) une ligne blanche continue pour :", [
-    { text: "Dépasser un cycliste, en respectant la distance latérale de sécurité", correct: true },
+    { text: "Dépasser un cycliste", correct: true },
     { text: "Dépasser n'importe quel véhicule motorisé lent", correct: false },
     { text: "Doubler un piéton marchant sur le bas-côté", correct: false },
   ], "Cette tolérance spécifique aux cyclistes permet de respecter la distance latérale minimale sans commettre d'infraction de franchissement de ligne continue."),
   q("divers", "Un dépassement effectué sans respecter la distance latérale minimale envers un cycliste est classé comme :", [
-    { text: "Un dépassement dangereux, sanctionné comme une contravention de 4e classe", correct: true },
+    { text: "Une contravention de 4e classe", correct: true },
     { text: "Une simple recommandation sans valeur contraignante", correct: false },
     { text: "Une contravention de 1re classe, la plus légère", correct: false },
   ], "Le non-respect de cette distance minimale (1 m en agglomération, 1,5 m hors agglomération) constitue une infraction à part entière, indépendamment d'un éventuel accident."),
@@ -3934,12 +3934,12 @@ export const QUESTIONS = [
     { text: "70 km/h", correct: false },
   ], "Le poids et la longueur supplémentaires de ces ensembles routiers justifient une limitation encore plus restrictive que pour un poids lourd simple."),
   q("usagers", "Les poids lourds soumis à des vitesses spécifiques doivent afficher, à l'arrière du véhicule, un macaron indiquant :", [
-    { text: "Les vitesses maximales autorisées selon le type de route (par exemple 90/80/60)", correct: true },
+    { text: "Les vitesses maximales autorisées", correct: true },
     { text: "Le nom de la société de transport uniquement", correct: false },
     { text: "Le poids total du véhicule uniquement", correct: false },
   ], "Ce macaron informe les autres usagers des limitations spécifiques applicables à ce véhicule, différentes de celles des voitures particulières."),
   q("usagers", "Un poids lourd est-il autorisé à dépasser un autre véhicule sur autoroute ?", [
-    { text: "Oui, sous réserve de bonnes conditions de visibilité et sans gêner excessivement la circulation", correct: true },
+    { text: "Oui, si la visibilité et la circulation le permettent", correct: true },
     { text: "Non, le dépassement leur est totalement interdit sur autoroute", correct: false },
     { text: "Oui, mais uniquement de nuit", correct: false },
   ], "Contrairement à une idée reçue répandue, aucune interdiction générale n'empêche un poids lourd de dépasser, à condition de respecter les règles de sécurité applicables.", { difficulty: "facile" }),
@@ -3947,7 +3947,7 @@ export const QUESTIONS = [
   /* ===== VAGUE 52 -- permis de conduire international (données précises 2026) ===== */
 
   q("conducteur", "Le permis de conduire international n'est en principe pas nécessaire pour circuler dans :", [
-    { text: "Les pays de l'Espace économique européen, ainsi qu'au Royaume-Uni et en Suisse", correct: true },
+    { text: "Les pays de l'Espace économique européen", correct: true },
     { text: "Aucun pays, il est toujours obligatoire hors de France", correct: false },
     { text: "Uniquement les pays francophones", correct: false },
   ], "Le permis français suffit directement dans ces pays, sans besoin d'un document complémentaire de traduction officielle."),
@@ -3957,7 +3957,7 @@ export const QUESTIONS = [
     { text: "Un simple visa de circulation temporaire", correct: false },
   ], "Il doit impérativement être présenté accompagné du permis national, dont il facilite seulement la compréhension par les autorités étrangères.", { difficulty: "facile" }),
   q("conducteur", "La durée de validité du permis de conduire international, depuis le décret du 1er janvier 2025, est de :", [
-    { text: "3 ans, ou jusqu'à l'expiration du permis national si elle survient avant", correct: true },
+    { text: "3 ans", correct: true },
     { text: "10 ans, sans lien avec le permis national", correct: false },
     { text: "1 an, renouvelable indéfiniment", correct: false },
   ], "Cette durée reste limitée à la validité du permis national qu'il traduit, ne pouvant jamais dépasser celle-ci."),
@@ -3974,7 +3974,7 @@ export const QUESTIONS = [
   /* ===== VAGUE 53 -- voitures sans permis / quadricycles (données précises 2026) ===== */
 
   q("conducteur", "Un quadricycle léger (voiture sans permis classique) est accessible dès l'âge de :", [
-    { text: "14 ans, sous réserve d'être titulaire du permis AM", correct: true },
+    { text: "14 ans, avec le permis AM", correct: true },
     { text: "18 ans, comme un véhicule classique", correct: false },
     { text: "16 ans, sans condition de permis AM", correct: false },
   ], "Cette accessibilité dès 14 ans, sous condition de formation, constitue l'un des atouts principaux de ce type de véhicule pour une première autonomie."),
@@ -4022,24 +4022,24 @@ export const QUESTIONS = [
     { text: "Une amende de 35 € sans retrait de points", correct: false },
   ], "Le contresens reste une infraction pour tout véhicule motorisé, seuls les cyclistes bénéficiant de l'autorisation de circuler dans les deux sens."),
   q("usagers", "En l'absence de panneau spécifique, à l'intérieur d'une zone 30 signalée à l'entrée, le double sens cyclable est :", [
-    { text: "Applicable de façon implicite dans toutes les rues à sens unique de la zone", correct: true },
+    { text: "Applicable dans toutes les rues à sens unique", correct: true },
     { text: "Toujours interdit sans signalisation rue par rue", correct: false },
     { text: "Applicable uniquement aux heures de faible circulation", correct: false },
   ], "Le classement en zone 30 suffit à instaurer le double sens cyclable par défaut, sans nécessiter une signalisation répétée à chaque rue."),
   q("usagers", "Face à un cycliste arrivant en double sens cyclable, un automobiliste qui tourne dans cette rue doit :", [
-    { text: "Vérifier les deux sens de circulation, et non uniquement celui des véhicules motorisés", correct: true },
+    { text: "Vérifier les deux sens de circulation", correct: true },
     { text: "Ne surveiller que le sens de circulation autorisé aux voitures", correct: false },
     { text: "Klaxonner avant de s'engager, sans autre vérification", correct: false },
   ], "L'existence d'un double sens cyclable impose une vigilance dans les deux directions, y compris celle habituellement réservée aux seuls cyclistes."),
   /* ===== VAGUE 55 -- gyrophares, article R313-27 (données précises) ===== */
 
   q("priorites", "Un gyrophare bleu associé à une sirène à deux temps équipe exclusivement des véhicules :", [
-    { text: "Prioritaires, comme la police, la gendarmerie, le SAMU ou les pompiers", correct: true },
+    { text: "Prioritaires", correct: true },
     { text: "Agricoles ou de chantier circulant lentement", correct: false },
     { text: "De transport scolaire", correct: false },
   ], "Cette combinaison précise, encadrée par l'article R313-27 du code de la route, est strictement réservée aux véhicules d'intervention prioritaires."),
   q("priorites", "Un gyrophare bleu associé à une sirène à trois temps signale un véhicule :", [
-    { text: "D'intérêt général bénéficiant d'une simple facilité de passage, non prioritaire au sens strict", correct: true },
+    { text: "Bénéficiant d'une simple facilité de passage", correct: true },
     { text: "Exactement aussi prioritaire qu'un véhicule à sirène deux temps", correct: false },
     { text: "Réservé exclusivement aux transports de fonds", correct: false },
   ], "Ces véhicules (ambulances privées, certaines missions spécifiques) doivent seulement se voir faciliter le passage, sans bénéficier des mêmes franchissements dérogatoires.", { difficulty: "facile" }),
@@ -4049,12 +4049,12 @@ export const QUESTIONS = [
     { text: "Un véhicule appartenant à une administration publique", correct: false },
   ], "Ce gyrophare a une simple fonction d'avertissement de danger lié à la lenteur ou à l'encombrement du véhicule, sans conférer aucune priorité."),
   q("priorites", "L'utilisation d'un gyrophare bleu par un particulier non habilité constitue :", [
-    { text: "Une usurpation de fonction, passible d'une amende pouvant atteindre 15 000 € et d'un an de prison", correct: true },
+    { text: "Une usurpation de fonction", correct: true },
     { text: "Une simple contravention mineure sans gravité particulière", correct: false },
     { text: "Une infraction sanctionnée uniquement par la confiscation du gyrophare", correct: false },
   ], "Cette sanction sévère reflète la gravité de se faire passer pour un service prioritaire, ce qui pourrait tromper dangereusement les autres usagers."),
   q("priorites", "Le gyrophare de couleur verte, utilisé dans certains pays voisins, est en France :", [
-    { text: "Non reconnu par la réglementation, pour éviter toute confusion sur le domaine routier", correct: true },
+    { text: "Non reconnu par la réglementation", correct: true },
     { text: "Réservé aux véhicules de secours en montagne", correct: false },
     { text: "Réservé aux véhicules électriques prioritaires", correct: false },
   ], "Les autorités françaises ont volontairement limité le nombre de couleurs de gyrophares afin de préserver la clarté du dispositif pour tous les usagers."),
@@ -4062,7 +4062,7 @@ export const QUESTIONS = [
   /* ===== VAGUE 56 -- dépannage/remorquage sur autoroute (données précises 2026) ===== */
 
   q("divers", "En cas de panne sur autoroute, seul un dépanneur peut légalement intervenir :", [
-    { text: "Une entreprise agréée par la préfecture, désignée par tour de garde pour le secteur concerné", correct: true },
+    { text: "Une entreprise agréée par la préfecture", correct: true },
     { text: "N'importe quel dépanneur choisi librement par le conducteur", correct: false },
     { text: "Le garagiste habituel du conducteur, sur simple appel", correct: false },
   ], "Il est impossible de faire appel à son propre garagiste ou assureur directement sur le réseau autoroutier ; seul le dépanneur agréé du secteur peut intervenir.", { difficulty: "facile" }),
@@ -4077,7 +4077,7 @@ export const QUESTIONS = [
     { text: "Gratuits, pris en charge par l'État", correct: false },
   ], "Cet encadrement tarifaire protège les usagers, captifs du dépanneur agréé de leur secteur, contre d'éventuels abus de prix.", { difficulty: "facile" }),
   q("divers", "Si la réparation d'un véhicule en panne sur autoroute ne peut être réalisée en moins de 30 minutes, celui-ci doit être :", [
-    { text: "Évacué vers l'aire la plus proche, l'atelier du dépanneur, ou tout autre lieu demandé par l'usager", correct: true },
+    { text: "Évacué vers un lieu sûr ou un atelier", correct: true },
     { text: "Laissé sur la bande d'arrêt d'urgence jusqu'à sa réparation complète", correct: false },
     { text: "Abandonné sur place jusqu'au lendemain", correct: false },
   ], "Laisser un véhicule immobilisé trop longtemps sur la bande d'arrêt d'urgence représente un danger majeur, justifiant son évacuation rapide."),
@@ -4090,12 +4090,12 @@ export const QUESTIONS = [
   /* ===== VAGUE 57 -- frein moteur en descente, sécurité montagne (données précises) ===== */
 
   q("mecanique", "En longue descente de montagne, maintenir la pédale de frein appuyée en continu risque de provoquer :", [
-    { text: "Un phénomène de « vitrification » des plaquettes, réduisant fortement leur efficacité", correct: true },
+    { text: "Une forte perte d'efficacité des freins", correct: true },
     { text: "Aucun risque particulier tant que le véhicule est récent", correct: false },
     { text: "Une amélioration progressive du freinage par échauffement", correct: false },
   ], "Ce phénomène de surchauffe rend les plaquettes glissantes, comme du carrelage mouillé, nécessitant parfois leur remplacement complet."),
   q("mecanique", "La technique recommandée pour freiner en longue descente consiste à :", [
-    { text: "Freiner par appuis brefs et répétés, en laissant le frein moteur assurer l'essentiel du ralentissement", correct: true },
+    { text: "Freiner par appuis brefs avec le frein moteur", correct: true },
     { text: "Maintenir une pression constante et légère sur la pédale de frein", correct: false },
     { text: "Rouler au point mort pour économiser le carburant", correct: false },
   ], "Ce freinage cadencé permet aux freins de refroidir entre chaque sollicitation, évitant ainsi la surchauffe progressive.", { difficulty: "facile" }),
@@ -4105,7 +4105,7 @@ export const QUESTIONS = [
     { text: "Passer au point mort pour limiter l'usure de la boîte", correct: false },
   ], "Le mode automatique standard privilégie souvent des rapports élevés peu adaptés aux longues descentes, sollicitant excessivement les freins."),
   q("mecanique", "Sur un véhicule électrique, le frein moteur classique est remplacé par :", [
-    { text: "Le freinage régénératif, qui transforme l'énergie cinétique en électricité rechargeant la batterie", correct: true },
+    { text: "Le freinage régénératif", correct: true },
     { text: "Aucun équivalent n'existe sur les véhicules électriques", correct: false },
     { text: "Un simple frein à main renforcé", correct: false },
   ], "Cette technologie offre un ralentissement efficace tout en récupérant de l'énergie, remplaçant avantageusement le frein moteur thermique classique.", { difficulty: "facile" }),
@@ -4118,22 +4118,22 @@ export const QUESTIONS = [
   /* ===== VAGUE 58 -- incendie batterie véhicule électrique (données précises) ===== */
 
   q("secours", "Statistiquement, un véhicule électrique prend feu :", [
-    { text: "Moins souvent qu'un véhicule thermique équivalent, malgré une perception inverse très répandue", correct: true },
+    { text: "Moins souvent qu'un véhicule thermique", correct: true },
     { text: "Beaucoup plus fréquemment qu'un véhicule à essence ou diesel", correct: false },
     { text: "Exactement à la même fréquence, sans différence mesurable", correct: false },
   ], "Plusieurs études européennes convergent : à parc équivalent, les véhicules électriques s'enflamment moins souvent que les véhicules thermiques, malgré une forte médiatisation des cas inverses.", { difficulty: "facile" }),
   q("secours", "En cas de départ de feu suspecté sur un véhicule électrique en roulant (odeur, fumée, voyant batterie), il faut :", [
-    { text: "S'arrêter dès que possible en sécurité, couper le contact et évacuer immédiatement à bonne distance", correct: true },
+    { text: "S'arrêter en sécurité, couper le contact et évacuer", correct: true },
     { text: "Continuer à rouler jusqu'à un garage pour faire vérifier le problème", correct: false },
     { text: "Ouvrir toutes les fenêtres et poursuivre prudemment", correct: false },
   ], "Un emballement thermique de batterie peut évoluer très rapidement ; l'évacuation immédiate prime sur toute tentative de rejoindre un lieu de réparation."),
   q("secours", "Face à un début d'incendie sur une batterie lithium-ion, il est recommandé de se tenir à une distance d'au moins :", [
-    { text: "15 à 30 mètres selon les sources, et de laisser l'intervention aux secours spécialisés", correct: true },
+    { text: "15 à 30 mètres", correct: true },
     { text: "2 mètres suffisent largement", correct: false },
     { text: "Aucune distance particulière n'est nécessaire", correct: false },
   ], "Ces incendies peuvent générer des gaz toxiques et des projections à très haute température, justifiant une distance de sécurité importante."),
   q("secours", "Éteindre un feu de batterie de véhicule électrique avec un simple extincteur portatif est :", [
-    { text: "Généralement inefficace, la quantité d'agent extincteur nécessaire étant bien supérieure", correct: true },
+    { text: "Généralement inefficace", correct: true },
     { text: "Suffisant dans la grande majorité des cas", correct: false },
     { text: "Interdit par la loi pour ce type de feu", correct: false },
   ], "La capacité énergétique élevée d'une batterie nécessite des moyens d'extinction bien plus importants que ceux d'un extincteur classique embarqué."),
@@ -4173,12 +4173,12 @@ export const QUESTIONS = [
     { text: "70 km/h", correct: false },
   ], "Cette limitation, plus restrictive que pour un véhicule seul, tient compte de la stabilité réduite et des distances de freinage allongées de l'attelage."),
   q("securite", "Le phénomène de « mise en lacet » d'une caravane désigne :", [
-    { text: "Une oscillation latérale incontrôlée de la remorque, pouvant survenir à vitesse excessive", correct: true },
+    { text: "Une oscillation latérale de la remorque", correct: true },
     { text: "Un simple bruit de vent dans l'attelage sans danger", correct: false },
     { text: "Un défaut d'attelage détectable uniquement à l'arrêt", correct: false },
   ], "Ce phénomène dangereux peut être déclenché par une vitesse trop élevée, un vent latéral fort, ou le souffle d'un poids lourd dépassant.", { difficulty: "facile" }),
   q("securite", "En cas de mise en lacet (louvoiement) d'une caravane en cours de trajet, il faut :", [
-    { text: "Ralentir progressivement et freiner par à-coups, sans braquer brusquement", correct: true },
+    { text: "Ralentir progressivement, sans braquer brusquement", correct: true },
     { text: "Accélérer pour stabiliser l'ensemble par la vitesse", correct: false },
     { text: "Braquer fortement pour contrer chaque oscillation", correct: false },
   ], "Accélérer amplifierait le phénomène ; seul un ralentissement progressif et maîtrisé permet de reprendre le contrôle de l'attelage."),
@@ -4200,7 +4200,7 @@ export const QUESTIONS = [
     { text: "Salutation amicale envers une connaissance", correct: false },
   ], "L'article R416-1 du code de la route réserve strictement l'usage du klaxon en ville aux situations de danger immédiat, pour limiter la pollution sonore."),
   q("divers", "Hors agglomération, l'usage du klaxon est autorisé pour :", [
-    { text: "Donner les avertissements nécessaires aux autres usagers, comme signaler sa présence dans un virage sans visibilité", correct: true },
+    { text: "Avertir les autres usagers d'un danger", correct: true },
     { text: "Toute raison, sans restriction particulière", correct: false },
     { text: "Célébrer un événement personnel en klaxonnant longuement", correct: false },
   ], "Contrairement à l'agglomération, le cadre est plus large hors agglomération, mais reste limité aux avertissements réellement utiles aux autres usagers.", { difficulty: "facile" }),
@@ -4210,7 +4210,7 @@ export const QUESTIONS = [
     { text: "Strictement interdit en toutes circonstances, même en cas de danger", correct: false },
   ], "L'article R416-2 recommande de privilégier les avertissements lumineux la nuit, pour limiter les nuisances sonores envers les riverains."),
   q("divers", "Klaxonner pour saluer une connaissance ou inciter un véhicule à accélérer est :", [
-    { text: "Interdit, quelle que soit l'heure ou la zone de circulation", correct: true },
+    { text: "Interdit", correct: true },
     { text: "Toléré tant que le coup de klaxon reste bref", correct: false },
     { text: "Autorisé uniquement en zone rurale", correct: false },
   ], "Ces usages, bien que fréquents dans la pratique, ne correspondent à aucune des situations autorisées par le code de la route.", { difficulty: "facile" }),
@@ -4233,7 +4233,7 @@ export const QUESTIONS = [
     { text: "Être visible uniquement de l'arrière du véhicule", correct: false },
   ], "Ce principe général encadre l'ensemble des règles de chargement, quelle que soit sa nature (galerie, coffre, remorque)."),
   q("securite", "Un chargement dépassant à l'arrière du véhicule de plus d'un mètre doit être signalé par :", [
-    { text: "Un dispositif homologué réfléchissant, complété de feux la nuit", correct: true },
+    { text: "Un dispositif homologué réfléchissant", correct: true },
     { text: "Un simple morceau de tissu de couleur quelconque", correct: false },
     { text: "Rien de particulier si le chargement est léger", correct: false },
   ], "Cette signalisation renforcée devient obligatoire au-delà d'un mètre de dépassement, pour prévenir tout risque de collision par l'arrière."),
@@ -4248,7 +4248,7 @@ export const QUESTIONS = [
     { text: "Dépasser jusqu'à 1 mètre à l'avant sans signalisation", correct: false },
   ], "Contrairement à l'arrière où un dépassement encadré est toléré, aucun dépassement n'est autorisé à l'avant, pour préserver la visibilité et la sécurité."),
   q("securite", "Une surcharge du véhicule au-delà de la limite indiquée sur le certificat d'immatriculation (PTAC) est sanctionnée par une contravention de :", [
-    { text: "4e classe, pouvant se cumuler par tranche de poids excédentaire", correct: true },
+    { text: "4e classe", correct: true },
     { text: "1re classe, la plus légère du code de la route", correct: false },
     { text: "2e classe uniquement", correct: false },
   ], "Cette sanction peut s'alourdir proportionnellement à l'importance du dépassement de charge constaté lors d'un contrôle avec pesage."),
@@ -4293,7 +4293,7 @@ export const QUESTIONS = [
     { text: "Le maire de la commune où l'infraction a été commise", correct: false },
   ], "Cette mesure préventive vise à retirer rapidement le permis d'un conducteur jugé dangereux, sans attendre l'issue d'une procédure judiciaire.", { difficulty: "facile" }),
   q("conducteur", "La durée maximale d'une suspension administrative du permis de conduire est, en règle générale, de :", [
-    { text: "6 mois, pouvant exceptionnellement atteindre 1 an", correct: true },
+    { text: "6 mois", correct: true },
     { text: "5 ans", correct: false },
     { text: "1 mois maximum, sans exception", correct: false },
   ], "Au-delà de cette durée, seule une suspension judiciaire, prononcée par un tribunal, peut prolonger l'interdiction de conduire."),
@@ -4303,12 +4303,12 @@ export const QUESTIONS = [
     { text: "6 mois, comme la suspension administrative", correct: false },
   ], "Cette durée bien plus longue que la suspension administrative reflète le caractère de sanction pénale de la décision judiciaire."),
   q("conducteur", "Lorsqu'une suspension judiciaire succède à une suspension administrative pour les mêmes faits, les deux durées :", [
-    { text: "Ne se cumulent pas : la période déjà effectuée s'impute sur la sanction judiciaire", correct: true },
+    { text: "Ne se cumulent pas", correct: true },
     { text: "S'additionnent intégralement, sans aucune déduction", correct: false },
     { text: "S'annulent mutuellement, ne laissant aucune sanction effective", correct: false },
   ], "Ce mécanisme évite une double peine : le temps de suspension administrative déjà subi est déduit de la suspension judiciaire finalement prononcée."),
   q("conducteur", "Depuis juillet 2025, en cas de rétention du permis pour alcool ou stupéfiants, la suspension administrative par le préfet est :", [
-    { text: "Une obligation, et non plus une simple faculté laissée à son appréciation", correct: true },
+    { text: "Une obligation", correct: true },
     { text: "Devenue facultative, contrairement à avant 2025", correct: false },
     { text: "Supprimée au profit de la seule voie judiciaire", correct: false },
   ], "Cette évolution récente renforce l'automaticité de la réponse administrative face aux infractions les plus graves liées à l'alcool ou aux stupéfiants."),
@@ -4330,12 +4330,12 @@ export const QUESTIONS = [
     { text: "10 km/h", correct: false },
   ], "Cette réduction de vitesse pour les convois larges vise à compenser la difficulté accrue de manœuvre et le risque pour les autres usagers."),
   q("usagers", "Un tracteur laissant des salissures (boue, terre) sur la chaussée doit :", [
-    { text: "Signaler et nettoyer la zone concernée pour éviter tout risque d'accident", correct: true },
+    { text: "Signaler et nettoyer la zone", correct: true },
     { text: "N'a aucune obligation particulière liée à ces salissures", correct: false },
     { text: "Attendre la pluie pour un nettoyage naturel", correct: false },
   ], "Les traces de boue peuvent rendre la chaussée glissante ; leur gestion relève de la responsabilité du conducteur du véhicule agricole.", { difficulty: "facile" }),
   q("usagers", "Le panneau A18, apposé à l'arrière d'un véhicule agricole, signale :", [
-    { text: "La présence d'un engin agricole lent sur la chaussée", correct: true },
+    { text: "La présence d'un engin agricole lent", correct: true },
     { text: "Une interdiction de dépassement", correct: false },
     { text: "Un chargement dangereux transporté", correct: false },
   ], "Ce panneau triangulaire spécifique alerte les autres usagers de la présence d'un véhicule lent, les incitant à la prudence avant tout dépassement.", { image: WM("A18") }),
@@ -4348,7 +4348,7 @@ export const QUESTIONS = [
     { text: "2 au maximum, quelle que soit la surface", correct: false },
   ], "Cette augmentation considérable justifie une réduction drastique de la vitesse et un allongement important des distances de sécurité en conditions hivernales."),
   q("mecanique", "Sur route glissante, en cas de véhicule équipé d'ABS, il est recommandé de :", [
-    { text: "Freiner fermement et maintenir la pression, le système gérant lui-même l'antiblocage", correct: true },
+    { text: "Freiner fermement et maintenir la pression", correct: true },
     { text: "Pomper la pédale de frein par à-coups successifs", correct: false },
     { text: "Relâcher totalement le frein dès la première vibration ressentie", correct: false },
   ], "L'ABS moderne module lui-même la pression sur chaque roue ; pomper la pédale, technique d'avant l'ABS, devient inutile voire contre-productive.", { difficulty: "facile" }),
@@ -4358,12 +4358,12 @@ export const QUESTIONS = [
     { text: "Accélérer légèrement en entrée de virage pour stabiliser la trajectoire", correct: false },
   ], "Freiner en plein virage sur une surface glissante augmente fortement le risque de perte d'adhérence et de sortie de trajectoire.", { difficulty: "facile" }),
   q("mecanique", "Sur neige ou verglas, en cas de patinage des roues au démarrage, il est conseillé de :", [
-    { text: "Démarrer en seconde vitesse plutôt qu'en première, pour limiter le couple transmis aux roues", correct: true },
+    { text: "Démarrer en seconde plutôt qu'en première", correct: true },
     { text: "Accélérer davantage pour forcer le passage", correct: false },
     { text: "Passer immédiatement en marche arrière puis de nouveau en avant", correct: false },
   ], "Un couple moins important au démarrage réduit le risque de patinage sur une surface à faible adhérence.", { difficulty: "facile" }),
   q("vitesse", "En cas de perte d'adhérence (dérapage) sur route glissante, le réflexe recommandé est de :", [
-    { text: "Relâcher l'accélérateur, garder le volant droit et regarder dans la direction souhaitée", correct: true },
+    { text: "Relâcher l'accélérateur et regarder où l'on veut aller", correct: true },
     { text: "Freiner immédiatement et fortement, quelle que soit la situation", correct: false },
     { text: "Braquer fortement dans le sens opposé au dérapage", correct: false },
   ], "Un freinage brutal en situation de perte d'adhérence peut aggraver le dérapage plutôt que le corriger.", { difficulty: "facile" }),
@@ -4376,7 +4376,7 @@ export const QUESTIONS = [
     { text: "Conduire sans jamais devoir freiner, même en cas d'obstacle", correct: false },
   ], "Le régulateur prend en charge le maintien de la vitesse, contrairement au limiteur qui laisse le conducteur gérer l'accélérateur sous un plafond fixé.", { difficulty: "facile" }),
   q("mecanique", "Le limiteur de vitesse, contrairement au régulateur, permet au conducteur de :", [
-    { text: "Garder le contrôle total de l'accélérateur jusqu'à la vitesse maximale programmée", correct: true },
+    { text: "Garder le contrôle de l'accélérateur", correct: true },
     { text: "Ne plus toucher l'accélérateur du tout", correct: false },
     { text: "Dépasser librement la vitesse programmée sans restriction", correct: false },
   ], "Le limiteur agit comme un simple plafond ; le conducteur conserve la maîtrise habituelle de l'accélération en dessous de ce seuil.", { difficulty: "facile" }),
@@ -4386,7 +4386,7 @@ export const QUESTIONS = [
     { text: "2010, en même temps que l'ABS", correct: false },
   ], "Cette obligation récente vise à limiter automatiquement les excès de vitesse involontaires, pour renforcer la sécurité routière à l'échelle européenne."),
   q("mecanique", "L'usage du régulateur de vitesse est déconseillé, voire dangereux, sur :", [
-    { text: "Une route vallonnée ou en ville, avec de fréquents arrêts et changements d'allure", correct: true },
+    { text: "Une route vallonnée ou en ville", correct: true },
     { text: "Une autoroute dégagée par beau temps", correct: false },
     { text: "Une ligne droite hors agglomération sans trafic", correct: false },
   ], "Sur une route sinueuse ou en ville, le régulateur peut maintenir une vitesse inadaptée à un virage ou empêcher une réaction rapide, contrairement à l'autoroute où il est bien plus adapté.", { difficulty: "facile" }),
@@ -4435,11 +4435,11 @@ export const QUESTIONS = [
     { text: "Automatiquement pénalisé, comme s'il avait lui-même causé l'accident", correct: false },
     { text: "Amélioré, quelle que soit l'issue du sinistre", correct: false },
   ], "L'assurance dédiée aux plateformes de location entre particuliers protège généralement le coefficient bonus-malus du propriétaire du véhicule."),
-  q("divers", "Selon l'article 1242 du code civil, le propriétaire d'un véhicule loué à un particulier reste :", [
-    { text: "Civilement responsable des dommages causés par son véhicule, même s'il n'est pas au volant", correct: true },
-    { text: "Totalement dégagé de toute responsabilité une fois le véhicule loué", correct: false },
-    { text: "Responsable uniquement en cas de défaut d'entretien prouvé", correct: false },
-  ], "Cette responsabilité du fait des choses persiste indépendamment de qui conduit effectivement le véhicule au moment des faits."),
+  q("divers", "Lors de la location d'un véhicule à un particulier, la « garde » du véhicule, et la responsabilité qui va avec, revient en principe :", [
+    { text: "Au locataire, pendant la durée de la location", correct: true },
+    { text: "Au propriétaire, dans tous les cas", correct: false },
+    { text: "À l'assureur du propriétaire", correct: false },
+  ], "Au sens de l'article 1242 du Code civil, le responsable est celui qui a l'usage, la direction et le contrôle de la chose. Le propriétaire est présumé gardien, mais la location transfère en principe cette garde au locataire."),
   q("divers", "Une assurance temporaire souscrite pour une location entre particuliers sans intermédiaire ne couvre généralement que :", [
     { text: "La responsabilité civile obligatoire, sans les dommages au véhicule loué lui-même", correct: true },
     { text: "L'intégralité des dommages, y compris ceux subis par le véhicule loué", correct: false },
@@ -4463,12 +4463,12 @@ export const QUESTIONS = [
     { text: "Uniquement aux véhicules hybrides", correct: false },
   ], "L'article R417-10 vise le stationnement devant ces dispositifs sans distinction de motorisation ; un véhicule thermique garé là est tout autant en infraction.", { difficulty: "difficile" }),
   q("divers", "Une fois la recharge de son véhicule électrique terminée, laisser celui-ci occuper la place :", [
-    { text: "N'est en principe plus autorisé, la place étant destinée à un usage strictement lié à la recharge active", correct: true },
+    { text: "N'est en principe plus autorisé", correct: true },
     { text: "Reste toujours autorisé sans limite de temps", correct: false },
     { text: "Est autorisé uniquement la nuit", correct: false },
   ], "Ces emplacements ont vocation à tourner rapidement entre utilisateurs ; certaines communes imposent même une durée maximale pour éviter les véhicules ventouses."),
   q("divers", "Le stationnement sur une place de recharge pendant que le véhicule est effectivement en charge est, en principe :", [
-    { text: "Gratuit, même en zone de stationnement payant, sauf réglementation locale contraire", correct: true },
+    { text: "Gratuit", correct: true },
     { text: "Toujours payant comme n'importe quelle autre place", correct: false },
     { text: "Payant uniquement en centre-ville", correct: false },
   ], "Une décision de la Commission du contentieux du stationnement payant a confirmé ce principe de gratuité pendant la recharge active, sous réserve des règles locales."),
@@ -4481,7 +4481,7 @@ export const QUESTIONS = [
   /* ===== VAGUE 71 -- freinage automatique d'urgence AEB, règlement GSR2 (très récent, juillet 2026) ===== */
 
   q("mecanique", "Le système AEB (freinage automatique d'urgence) intervient lorsque :", [
-    { text: "Un risque imminent de collision est détecté et que le conducteur ne réagit pas à l'alerte", correct: true },
+    { text: "Une collision est imminente et le conducteur ne réagit pas", correct: true },
     { text: "Le conducteur freine normalement à un feu rouge", correct: false },
     { text: "Le véhicule dépasse simplement la vitesse autorisée", correct: false },
   ], "Ce système d'aide à la conduite déclenche un freinage autonome uniquement en situation de danger non traitée par le conducteur, pas lors d'un freinage classique.", { difficulty: "facile" }),
@@ -4496,7 +4496,7 @@ export const QUESTIONS = [
     { text: "Uniquement des poids lourds à l'arrêt", correct: false },
   ], "Cette extension récente renforce la protection des usagers les plus vulnérables, jusque-là moins bien pris en compte par les premières générations d'AEB."),
   q("mecanique", "L'AEB (Autonomous Emergency Braking) ne doit pas être confondu avec l'AFU (Assistance au Freinage d'Urgence), qui lui :", [
-    { text: "Amplifie l'effet du freinage lorsque le conducteur passe précipitamment de l'accélérateur au frein", correct: true },
+    { text: "Amplifie le freinage en situation d'urgence", correct: true },
     { text: "Fait exactement la même chose, ces deux termes étant strictement synonymes", correct: false },
     { text: "Ne concerne que le freinage à l'arrêt complet du véhicule", correct: false },
   ], "L'AFU renforce un freinage déjà initié par le conducteur, tandis que l'AEB peut déclencher un freinage de façon totalement autonome, même sans action du conducteur."),
@@ -4523,12 +4523,12 @@ export const QUESTIONS = [
     { text: "Un système de filets élastiques tendus en travers de la voie", correct: false },
   ], "La résistance croissante du matériau meuble absorbe progressivement l'énergie cinétique du véhicule, évitant un arrêt trop brutal.", { difficulty: "facile" }),
   q("divers", "S'arrêter ou stationner sur une voie de détresse alors qu'on n'a aucun problème de freinage est :", [
-    { text: "Formellement interdit, cette voie étant réservée aux situations d'urgence extrême", correct: true },
+    { text: "Formellement interdit", correct: true },
     { text: "Toléré pour une pause rapide, à condition de repartir vite", correct: false },
     { text: "Autorisé uniquement pour les motos", correct: false },
   ], "L'usage abusif d'une voie de détresse peut la rendre indisponible ou dangereuse pour un véhicule qui en aurait réellement besoin par la suite."),
   q("divers", "Les voies de détresse sont généralement implantées avant :", [
-    { text: "Des points singuliers (virages, tunnels, échangeurs) nécessitant un freinage à l'issue d'une longue descente", correct: true },
+    { text: "Des points singuliers en bas d'une longue descente", correct: true },
     { text: "Chaque entrée d'agglomération, sans lien avec le relief", correct: false },
     { text: "Chaque passage à niveau, sans exception", correct: false },
   ], "Leur emplacement stratégique cible précisément les zones où un défaut de freinage après une longue descente serait le plus dangereux.", { difficulty: "facile" }),
@@ -4536,7 +4536,7 @@ export const QUESTIONS = [
   /* ===== VAGUE 73 -- rond-point vs carrefour à sens giratoire, article R415-10 (nuance précise) ===== */
 
   q("priorites", "Au sens strict du code de la route, un véritable « rond-point » (sans aucune signalisation) applique la règle de :", [
-    { text: "La priorité à droite : les véhicules déjà sur l'anneau doivent céder le passage à ceux qui entrent", correct: true },
+    { text: "La priorité à droite", correct: true },
     { text: "La priorité à l'anneau, comme un carrefour à sens giratoire classique", correct: false },
     { text: "L'absence totale de toute règle de priorité", correct: false },
   ], "C'est l'inverse du fonctionnement habituel : dans un rond-point non signalé, ce sont les véhicules entrants qui sont prioritaires sur ceux déjà engagés."),
@@ -4546,12 +4546,12 @@ export const QUESTIONS = [
     { text: "La présence exclusive de feux tricolores à chaque entrée", correct: false },
   ], "Cette signalisation systématique confirme que les véhicules déjà engagés sur l'anneau sont prioritaires, contrairement au rond-point classique.", { difficulty: "difficile" }),
   q("priorites", "En pratique, sur le réseau routier français, la très grande majorité des intersections circulaires sont :", [
-    { text: "Des carrefours à sens giratoire signalés, et non de véritables ronds-points", correct: true },
+    { text: "Des carrefours à sens giratoire", correct: true },
     { text: "De véritables ronds-points sans aucune signalisation", correct: false },
     { text: "Des intersections sans règle de priorité définie", correct: false },
   ], "Le terme « rond-point » est utilisé dans le langage courant pour désigner ces intersections, même s'il s'agit techniquement de carrefours à sens giratoire."),
   q("priorites", "Le rond-point de la place de l'Étoile à Paris, autour de l'Arc de Triomphe, est un exemple célèbre de :", [
-    { text: "Véritable rond-point, où la priorité est donnée aux véhicules entrants", correct: true },
+    { text: "Véritable rond-point", correct: true },
     { text: "Carrefour à sens giratoire classique", correct: false },
     { text: "Zone sans aucune règle de priorité applicable", correct: false },
   ], "Ce cas emblématique, non signalé par des panneaux cédez-le-passage, reste l'un des rares vrais ronds-points fonctionnant selon la priorité à droite en France."),
@@ -4573,12 +4573,12 @@ export const QUESTIONS = [
     { text: "Plafonnées à 90 km/h en toutes circonstances", correct: false },
   ], "Contrairement aux poids lourds soumis à des limitations spécifiques, un utilitaire léger suit exactement les mêmes règles de vitesse qu'une voiture particulière."),
   q("mecanique", "Le système ISA (Intelligent Speed Assistance), obligatoire sur les véhicules neufs depuis juillet 2024, a pour fonction de :", [
-    { text: "Avertir le conducteur en cas de dépassement de la vitesse autorisée, sans l'empêcher totalement d'accélérer", correct: true },
+    { text: "Avertir le conducteur en cas d'excès de vitesse", correct: true },
     { text: "Bloquer physiquement et définitivement le véhicule au-delà de la vitesse autorisée", correct: false },
     { text: "Couper automatiquement le moteur en cas d'excès de vitesse", correct: false },
   ], "L'ISA alerte et peut réduire légèrement la puissance moteur, mais reste désactivable par le conducteur, contrairement à un blocage strict."),
   q("conducteur", "Pour tracter une remorque avec un utilitaire léger, formant un ensemble dont le PTAC total dépasse 3,5 tonnes sans excéder 4,25 tonnes, il faut :", [
-    { text: "La mention additionnelle B96, obtenue après une formation de 7 heures", correct: true },
+    { text: "La mention additionnelle B96", correct: true },
     { text: "Aucune formation supplémentaire n'est nécessaire", correct: false },
     { text: "Un permis poids lourd complet", correct: false },
   ], "Cette formation complémentaire, sans nouvel examen théorique ou pratique complet, permet d'étendre les possibilités du permis B pour ce type d'ensemble."),
@@ -4596,12 +4596,12 @@ export const QUESTIONS = [
     { text: "Ouvrir la portière et poser un pied à la fois avant de sortir complètement", correct: false },
   ], "S'éloigner à petits pas limite le risque de tension de pas, un phénomène où une différence de potentiel entre les pieds peut électrocuter une personne près d'un point de contact électrique."),
   q("secours", "Face à une victime en contact avec une ligne électrique, la première action d'un témoin doit être de :", [
-    { text: "Ne jamais toucher la victime avant confirmation de la mise hors tension par une personne compétente", correct: true },
+    { text: "Ne jamais la toucher avant la mise hors tension", correct: true },
     { text: "La dégager immédiatement à mains nues pour la sauver au plus vite", correct: false },
     { text: "L'asperger d'eau pour limiter les brûlures avant tout autre geste", correct: false },
   ], "Toucher une victime encore en contact avec une source électrique expose le sauveteur au même risque mortel d'électrocution."),
   q("secours", "La distance de sécurité minimale à respecter autour d'un câble électrique haute tension tombé au sol est généralement d'au moins :", [
-    { text: "3 mètres, en tenant compte des mouvements possibles du câble", correct: true },
+    { text: "3 mètres", correct: true },
     { text: "30 centimètres", correct: false },
     { text: "1 mètre suffit dans tous les cas", correct: false },
   ], "Cette distance de sécurité prend en compte le risque d'amorçage électrique, qui peut survenir même sans contact physique direct avec le câble."),
@@ -4609,22 +4609,22 @@ export const QUESTIONS = [
   /* ===== VAGUE 76 -- transport d'animaux, articles R412-1/R412-6 (données précises) ===== */
 
   q("securite", "Selon l'article R412-6 du code de la route, un animal transporté dans le véhicule ne doit en aucun cas :", [
-    { text: "Gêner les mouvements du conducteur ou réduire son champ de vision", correct: true },
+    { text: "Gêner le conducteur", correct: true },
     { text: "Peser plus de 10 kilogrammes", correct: false },
     { text: "Être visible depuis l'extérieur du véhicule", correct: false },
   ], "Cette obligation générale de liberté de mouvement du conducteur s'applique à tout objet ou être vivant présent dans l'habitacle, animaux inclus."),
   q("securite", "Conduire avec un chien installé librement sur les genoux du conducteur est :", [
-    { text: "Considéré comme une mise en danger, sanctionnée par une amende et un retrait de points", correct: true },
+    { text: "Une mise en danger sanctionnée", correct: true },
     { text: "Toléré tant que le chien reste calme", correct: false },
     { text: "Autorisé uniquement pour les trajets de moins de 5 minutes", correct: false },
   ], "Cette pratique, encore fréquente, entrave directement la conduite et est traitée comme une infraction sérieuse, au même titre qu'un défaut de maîtrise du véhicule."),
   q("securite", "Un chien non attaché peut, lors d'un freinage d'urgence même à faible vitesse, se comporter comme :", [
-    { text: "Un projectile exerçant une force démultipliée sur les occupants du véhicule", correct: true },
+    { text: "Un projectile dangereux", correct: true },
     { text: "Un simple poids mort sans risque particulier", correct: false },
     { text: "Un élément stabilisateur pour le véhicule", correct: false },
   ], "L'énergie cinétique d'un animal non attaché se libère brutalement lors d'un choc, pouvant blesser gravement les passagers du véhicule."),
   q("securite", "Pour transporter un animal en toute sécurité, les dispositifs autorisés incluent notamment :", [
-    { text: "La caisse de transport fixée, le harnais relié à la ceinture, ou la grille de séparation du coffre", correct: true },
+    { text: "La caisse de transport fixée ou le harnais relié à la ceinture", correct: true },
     { text: "Aucun dispositif n'est reconnu, l'animal devant simplement rester calme", correct: false },
     { text: "Uniquement une laisse tenue par un passager", correct: false },
   ], "Plusieurs solutions homologuées permettent de sécuriser un animal selon sa taille et le type de trajet effectué."),
@@ -4664,7 +4664,7 @@ export const QUESTIONS = [
   /* ===== VAGUE 78 -- extincteur en voiture (données précises 2026) ===== */
 
   q("securite", "En France, la présence d'un extincteur dans un véhicule particulier est, à ce jour :", [
-    { text: "Non obligatoire, aucune loi ne l'imposant pour les véhicules de particuliers", correct: true },
+    { text: "Non obligatoire", correct: true },
     { text: "Obligatoire depuis 2020, comme le gilet et le triangle", correct: false },
     { text: "Obligatoire uniquement pour les véhicules diesel", correct: false },
   ], "Contrairement au gilet de haute visibilité et au triangle, l'extincteur reste facultatif pour les véhicules particuliers en France, malgré des débats récurrents à ce sujet."),
@@ -4696,7 +4696,7 @@ export const QUESTIONS = [
     { text: "Exactement 0 degré, parallèle à la chaussée", correct: false },
   ], "Cette inclinaison intermédiaire facilite généralement la manœuvre par rapport au stationnement en bataille, tout en optimisant l'espace disponible."),
   q("divers", "Le stationnement en créneau consiste à garer le véhicule :", [
-    { text: "Parallèlement à la chaussée, généralement entre deux autres véhicules", correct: true },
+    { text: "Parallèlement à la chaussée", correct: true },
     { text: "En diagonale par rapport au trottoir", correct: false },
     { text: "Perpendiculairement au trottoir uniquement", correct: false },
   ], "Ce type de stationnement, souvent perçu comme le plus délicat par les nouveaux conducteurs, s'effectue dans le sens de la longueur le long du trottoir.", { difficulty: "facile" }),
@@ -4714,12 +4714,12 @@ export const QUESTIONS = [
   /* ===== VAGUE 80 -- frein à main électrique vs mécanique (données précises) ===== */
 
   q("mecanique", "Le frein à main électrique, contrairement au frein à main manuel, s'actionne :", [
-    { text: "Par une simple pression sur un bouton plutôt que par un levier à tirer", correct: true },
+    { text: "Par une simple pression sur un bouton", correct: true },
     { text: "Exactement de la même façon, seul le nom change", correct: false },
     { text: "Par une pédale supplémentaire au plancher", correct: false },
   ], "Cette commande électrique automatise l'action mécanique traditionnellement réalisée manuellement par le conducteur.", { difficulty: "facile" }),
   q("mecanique", "Un arrêté de 1955 impose que tout frein à main électrique soit associé à :", [
-    { text: "Un dispositif de secours à action purement mécanique, en cas de défaillance électronique", correct: true },
+    { text: "Un dispositif de secours purement mécanique", correct: true },
     { text: "Aucune sécurité complémentaire n'est exigée par la réglementation", correct: false },
     { text: "Un second frein à main électrique redondant", correct: false },
   ], "Cette exigence garantit qu'un véhicule puisse toujours être immobilisé, même en cas de panne totale du système électronique."),
@@ -4746,7 +4746,7 @@ export const QUESTIONS = [
     { text: "20 €", correct: false },
   ], "Ce tarif unique, fixé par l'État, couvre la fabrication et l'envoi postal du certificat, quelle que soit la classe attribuée au véhicule."),
   q("environnement", "Une fois obtenue, la vignette Crit'Air reste valable :", [
-    { text: "Pendant toute la durée de vie du véhicule, tant que l'immatriculation ne change pas", correct: true },
+    { text: "Pendant toute la vie du véhicule", correct: true },
     { text: "Un an seulement, avec renouvellement annuel obligatoire", correct: false },
     { text: "5 ans, comme le contrôle technique initial", correct: false },
   ], "Aucun renouvellement périodique n'est nécessaire, contrairement à d'autres documents administratifs liés au véhicule.", { difficulty: "facile" }),
@@ -4774,7 +4774,7 @@ export const QUESTIONS = [
     { text: "6 mois d'emprisonnement seulement, sans amende", correct: false },
   ], "Cette infraction distincte de la conduite sans permis jamais obtenu vise un conducteur qui possédait un droit de conduire, désormais retiré ou suspendu."),
   q("divers", "Contrairement à l'idée reçue, entre les deux délits de conduite sans droit de conduire, la peine d'emprisonnement la plus longue concerne :", [
-    { text: "La conduite malgré suspension (2 ans), bien que l'amende soit plus faible que pour l'absence totale de permis", correct: true },
+    { text: "La conduite malgré une suspension", correct: true },
     { text: "Toujours la conduite sans avoir jamais obtenu le permis, sur les deux critères", correct: false },
     { text: "Les deux infractions sont punies de façon strictement identique", correct: false },
   ], "Ce paradoxe apparent s'explique par la gravité particulière de braver une décision judiciaire ou administrative déjà notifiée au conducteur."),
@@ -4784,14 +4784,14 @@ export const QUESTIONS = [
     { text: "La confiscation immédiate du véhicule sans procédure", correct: false },
   ], "Cette possibilité d'immobilisation immédiate a été intégrée aux mesures prises par le Comité interministériel de la sécurité routière de janvier 2018."),
   q("divers", "En cas d'accident causé par un conducteur sans permis, son assurance :", [
-    { text: "Refuse en principe de l'indemniser lui-même, tout en pouvant indemniser les victimes tierces via le FGAO", correct: true },
+    { text: "Refuse en principe de l'indemniser lui-même", correct: true },
     { text: "L'indemnise normalement comme n'importe quel autre conducteur assuré", correct: false },
     { text: "Refuse systématiquement d'indemniser qui que ce soit, victimes comprises", correct: false },
   ], "Le Fonds de Garantie des Assurances Obligatoires (FGAO) peut intervenir pour indemniser les victimes, mais se retourne ensuite généralement contre le conducteur fautif.", { difficulty: "facile" }),
   /* ===== VAGUE 83 -- contestation d'une amende (délais, données précises) ===== */
 
   q("divers", "Le délai habituel pour contester une amende forfaitaire (requête en exonération) est de :", [
-    { text: "45 jours à compter de la date d'envoi de l'avis de contravention", correct: true },
+    { text: "45 jours à compter de l'envoi de l'avis", correct: true },
     { text: "1 an à compter de la date de l'infraction", correct: false },
     { text: "8 jours seulement, sans exception", correct: false },
   ], "Ce délai court dès l'envoi de l'avis, et non à partir de sa réception effective par le contrevenant, un point souvent méconnu."),
@@ -4801,12 +4801,12 @@ export const QUESTIONS = [
     { text: "Permet de contester dans un délai supplémentaire de 15 jours", correct: false },
   ], "Le règlement de l'amende équivaut juridiquement à un aveu de l'infraction, fermant définitivement la voie de la contestation."),
   q("divers", "Pour certaines infractions constatées par un dispositif automatisé (radar), contester une amende impose souvent de verser au préalable :", [
-    { text: "Une consignation, d'un montant égal à l'amende forfaitaire, distincte du paiement définitif", correct: true },
+    { text: "Une consignation", correct: true },
     { text: "Le double du montant de l'amende initiale", correct: false },
     { text: "Aucun versement préalable n'est jamais requis", correct: false },
   ], "Cette consignation, restituée en cas de classement de l'infraction, garantit la sérieux de la démarche sans valoir reconnaissance de culpabilité."),
   q("divers", "Un automobiliste peut demander la photographie prise par un radar automatique afin de :", [
-    { text: "Vérifier l'identification exacte du véhicule et du conducteur au moment de l'infraction", correct: true },
+    { text: "Vérifier l'identification du véhicule", correct: true },
     { text: "Obtenir automatiquement l'annulation de l'amende", correct: false },
     { text: "Faire réduire le montant de l'amende de moitié", correct: false },
   ], "La consultation de la photographie permet de vérifier des éléments objectifs (plaque, conducteur visible), sans garantir pour autant l'annulation de l'amende."),
@@ -4824,7 +4824,7 @@ export const QUESTIONS = [
     { text: "Le préjudice routier aggravé", correct: false },
   ], "Ce second délit vise les accidents ayant causé des blessures graves, sans entraîner la mort de la victime, dans des circonstances aggravantes comparables."),
   q("conducteur", "Le délit de blessures routières se distingue selon la gravité des séquelles, mesurée par :", [
-    { text: "L'incapacité totale de travail (ITT) subie par la victime, supérieure ou inférieure à 3 mois", correct: true },
+    { text: "L'incapacité totale de travail (ITT) de la victime", correct: true },
     { text: "Le nombre de jours d'hospitalisation uniquement", correct: false },
     { text: "Le montant des frais médicaux engagés", correct: false },
   ], "Cette notion pénale d'ITT, distincte de l'arrêt de travail classique, sert de critère principal pour graduer la gravité de l'infraction."),
@@ -4857,7 +4857,7 @@ export const QUESTIONS = [
     { text: "3 mois après cette réception", correct: false },
   ], "Ce délai d'un mois garantit une continuité de couverture pendant la transition entre l'ancien et le nouveau contrat d'assurance."),
   q("divers", "Dans le cadre d'un changement d'assurance via la loi Hamon, les démarches de résiliation auprès de l'ancien assureur sont effectuées par :", [
-    { text: "Le nouvel assureur, qui se charge de notifier l'ancien à la place de l'assuré", correct: true },
+    { text: "Le nouvel assureur", correct: true },
     { text: "L'assuré lui-même, qui doit contacter son ancien assureur", correct: false },
     { text: "Un huissier mandaté conjointement par les deux assureurs", correct: false },
   ], "Cette simplification administrative facilite le changement de compagnie, l'assuré n'ayant plus à gérer lui-même la notification de résiliation."),
@@ -4874,7 +4874,7 @@ export const QUESTIONS = [
     { text: "500 véhicules", correct: false },
   ], "Cette capacité de surveillance multiple, bien supérieure aux radars classiques, en fait un dispositif particulièrement dissuasif sur les axes à fort trafic."),
   q("divers", "En plus des excès de vitesse, le radar tourelle est théoriquement capable de détecter :", [
-    { text: "Le franchissement de feu rouge, le non-respect des distances de sécurité et l'usage indu d'une voie réservée", correct: true },
+    { text: "Les feux rouges grillés et les distances de sécurité", correct: true },
     { text: "Uniquement les excès de vitesse, comme les radars classiques", correct: false },
     { text: "Uniquement le défaut de port de la ceinture de sécurité", correct: false },
   ], "Sa polyvalence technique lui permet, en théorie, de contrôler simultanément plusieurs types d'infractions grâce à la combinaison radar Doppler et caméra haute définition."),
@@ -4884,7 +4884,7 @@ export const QUESTIONS = [
     { text: "Aucun sens en particulier, il ne mesure que le franchissement de ligne", correct: false },
   ], "Cette capacité bidirectionnelle distingue le radar tourelle de nombreux radars fixes plus anciens, limités à un seul sens de contrôle.", { difficulty: "facile" }),
   q("divers", "Certaines cabines de radar tourelle, sur un même site, sont volontairement laissées vides ou inactives afin de :", [
-    { text: "Maintenir un effet dissuasif sur l'ensemble du réseau, malgré un nombre limité de dispositifs réellement actifs", correct: true },
+    { text: "Maintenir un effet dissuasif", correct: true },
     { text: "Servir uniquement de décoration esthétique au bord des routes", correct: false },
     { text: "Réduire les coûts de maintenance sans aucune autre justification", correct: false },
   ], "Cette stratégie permet de faire circuler un dispositif entre plusieurs cabines identiques, renforçant l'incertitude et donc la prudence des conducteurs."),
@@ -4952,7 +4952,7 @@ export const QUESTIONS = [
     { text: "Réduite de moitié en raison du contexte particulier", correct: false },
   ], "Cette aggravation vise à renforcer la protection des ouvriers travaillant à proximité immédiate de la circulation.", { difficulty: "difficile" }),
   q("vitesse", "L'aggravation de l'amende en zone de travaux s'applique à condition que :", [
-    { text: "La signalisation temporaire de limitation de vitesse soit conforme à la réglementation", correct: true },
+    { text: "La signalisation temporaire soit conforme", correct: true },
     { text: "Des ouvriers soient physiquement présents au moment du contrôle", correct: false },
     { text: "Le chantier dure depuis plus de 6 mois", correct: false },
   ], "La conformité de la signalisation, et non la présence effective d'ouvriers, conditionne l'application de cette aggravation de l'amende."),
@@ -4974,7 +4974,7 @@ export const QUESTIONS = [
     { text: "6 points, comme pour l'alcoolémie délictuelle", correct: false },
   ], "Cette sanction s'applique au conducteur lui-même, contrairement au passager qui, s'il est majeur, n'encourt aucun retrait de points."),
   q("securite", "Un passager majeur non attaché est sanctionné par une amende de 135 €, mais :", [
-    { text: "Sans aucun retrait de points, la responsabilité étant strictement pécuniaire", correct: true },
+    { text: "Sans aucun retrait de points", correct: true },
     { text: "Avec le même retrait de 3 points que le conducteur", correct: false },
     { text: "Avec un retrait de points imputé au conducteur du véhicule", correct: false },
   ], "Cette distinction s'explique par le fait que seul le titulaire du permis peut voir son capital de points affecté par une infraction."),
@@ -5002,17 +5002,17 @@ export const QUESTIONS = [
     { text: "0,5 gramme par litre de sang toutes les 5 minutes", correct: false },
   ], "Cette vitesse d'élimination, physiologiquement fixe, explique pourquoi aucune méthode (café, douche froide) ne peut réellement accélérer le processus."),
   q("conducteur", "Un homme de 75 kg consommant deux verres standards atteint généralement un taux d'alcoolémie proche de :", [
-    { text: "0,40 g/L, proche mais encore sous le seuil légal de 0,5 g/L", correct: true },
+    { text: "0,40 g/L", correct: true },
     { text: "0,05 g/L, très largement sous la limite", correct: false },
     { text: "1,2 g/L, largement au-dessus du seuil légal", correct: false },
   ], "Ce chiffre illustre à quel point le seuil légal peut être franchi rapidement, dès le deuxième ou troisième verre selon la corpulence."),
   q("conducteur", "À consommation égale d'alcool, les femmes atteignent généralement un taux d'alcoolémie :", [
-    { text: "Plus élevé que les hommes, du fait d'un coefficient de diffusion corporelle différent", correct: true },
+    { text: "Plus élevé que les hommes", correct: true },
     { text: "Identique aux hommes, le sexe n'ayant aucune influence", correct: false },
     { text: "Moins élevé que les hommes, quelle que soit la corpulence", correct: false },
   ], "La proportion différente d'eau corporelle entre hommes et femmes modifie la dilution de l'alcool dans le sang, expliquant cet écart."),
   q("conducteur", "Manger en même temps que l'on consomme de l'alcool :", [
-    { text: "Ralentit l'absorption mais ne réduit pas la quantité totale d'alcool finalement présente dans le sang", correct: true },
+    { text: "Ralentit seulement l'absorption de l'alcool", correct: true },
     { text: "Empêche totalement l'alcool de passer dans le sang", correct: false },
     { text: "Accélère l'absorption de l'alcool dans le sang", correct: false },
   ], "Manger retarde le pic d'alcoolémie sans pour autant diminuer la quantité globale d'alcool absorbée par l'organisme.", { difficulty: "facile" }),
@@ -5043,7 +5043,7 @@ export const QUESTIONS = [
     /* ===== VAGUE 93 -- ouverture de portière, poignée hollandaise, article R417-7 (données précises) ===== */
 
   q("usagers", "Selon l'article R417-7 du code de la route, ouvrir la portière d'un véhicule à l'arrêt est interdit lorsque :", [
-    { text: "Cette manœuvre constitue un danger pour le conducteur lui-même ou pour d'autres usagers", correct: true },
+    { text: "Cette manœuvre crée un danger", correct: true },
     { text: "Le véhicule est stationné en dehors des heures de bureau", correct: false },
     { text: "Le véhicule est garé depuis plus de 10 minutes", correct: false },
   ], "Cette obligation générale de prudence s'applique à toute ouverture de portière, quel que soit le côté du véhicule concerné."),
@@ -5053,12 +5053,12 @@ export const QUESTIONS = [
     { text: "3e classe", correct: false },
   ], "Il s'agit de la classe de contravention la plus légère, au même titre que certaines infractions mineures de stationnement."),
   q("usagers", "La technique dite de la « poignée hollandaise », consistant à ouvrir sa portière avec la main opposée, permet de :", [
-    { text: "Provoquer naturellement une rotation du buste incitant à vérifier l'angle mort avant d'ouvrir", correct: true },
+    { text: "Vérifier naturellement l'angle mort", correct: true },
     { text: "Verrouiller automatiquement la portière pour plus de sécurité", correct: false },
     { text: "Réduire l'usure de la charnière de la portière", correct: false },
   ], "Ce geste simple, originaire des Pays-Bas, réduit significativement le risque de heurter un cycliste ou un piéton lors de l'ouverture de la portière."),
   q("usagers", "En France, la poignée hollandaise est aujourd'hui :", [
-    { text: "Une pratique recommandée par la Sécurité routière, mais non rendue obligatoire par le code de la route", correct: true },
+    { text: "Recommandée, mais non obligatoire", correct: true },
     { text: "Une obligation légale sanctionnée en cas de non-respect", correct: false },
     { text: "Enseignée et évaluée obligatoirement lors de l'examen pratique du permis", correct: false },
   ], "Contrairement à certaines rumeurs, aucune amende spécifique ne sanctionne le fait de ne pas utiliser cette technique précise ; seule l'obligation générale de prudence (R417-7) reste applicable.", { difficulty: "difficile" }),
@@ -5089,7 +5089,7 @@ export const QUESTIONS = [
   /* ===== VAGUE 95 -- sens interdit, article R412-28 (données précises) ===== */
 
   q("signalisation", "Selon l'article R412-28 du code de la route, circuler en sens interdit est puni d'une amende de :", [
-    { text: "135 € (contravention de 4e classe), avec un retrait de 4 points", correct: true },
+    { text: "135 € et un retrait de 4 points", correct: true },
     { text: "35 € seulement, sans retrait de points", correct: false },
     { text: "68 € et un retrait de 1 point", correct: false },
   ], "Cette infraction est classée parmi les contraventions les plus sévèrement sanctionnées, en raison du risque élevé de collision frontale qu'elle engendre.", { image: WM("B1") }),
@@ -5104,12 +5104,12 @@ export const QUESTIONS = [
     { text: "Toléré tant que la manœuvre dure moins de 10 secondes", correct: false },
   ], "La loi assimile ce comportement à la circulation classique en sens interdit, avec les mêmes sanctions applicables."),
   q("signalisation", "Depuis juin 2015, un nouveau panneau de sens interdit carré sur fond jaune fluo a été créé pour être implanté principalement :", [
-    { text: "Sur les bretelles de sortie d'autoroute, pour prévenir les prises à contresens", correct: true },
+    { text: "Sur les bretelles de sortie d'autoroute", correct: true },
     { text: "Dans tous les centres-villes de France sans exception", correct: false },
     { text: "Uniquement aux abords des écoles", correct: false },
   ], "Ce panneau très visible cible spécifiquement les zones les plus à risque de prise à contresens accidentelle, notamment aux abords des autoroutes."),
   q("usagers", "Un cycliste circulant en sens interdit là où aucune dérogation « sauf vélos » n'est signalée risque une amende de :", [
-    { text: "35 € (contravention de 2e classe), une sanction moins sévère que pour un automobiliste", correct: true },
+    { text: "35 €", correct: true },
     { text: "Exactement la même amende de 135 € qu'un automobiliste", correct: false },
     { text: "Aucune amende, les cyclistes étant exemptés de cette règle", correct: false },
   ], "Bien que sanctionné moins lourdement financièrement, le cycliste reste en infraction et peut voir sa responsabilité engagée en cas d'accident."),
@@ -5117,7 +5117,7 @@ export const QUESTIONS = [
   /* ===== VAGUE 96 -- franchissement de feu rouge, article R412-30 (données précises 2026) ===== */
 
   q("signalisation", "Selon l'article R412-30 du code de la route, franchir un feu rouge fixe ou clignotant est puni d'une amende forfaitaire de :", [
-    { text: "135 € et d'un retrait de 4 points sur le permis", correct: true },
+    { text: "135 € et un retrait de 4 points", correct: true },
     { text: "35 € sans aucun retrait de points", correct: false },
     { text: "68 € et un retrait de 2 points", correct: false },
   ], "Cette contravention de 4e classe figure parmi les infractions les plus lourdement sanctionnées en matière de retrait de points."),
@@ -5127,12 +5127,12 @@ export const QUESTIONS = [
     { text: "6 mois, sans intervention d'un tribunal", correct: false },
   ], "Cette peine complémentaire reste à l'appréciation du tribunal et ne s'applique pas systématiquement à chaque franchissement constaté."),
   q("signalisation", "Lorsqu'un radar de feu rouge flashe un véhicule, la vitesse éventuellement mesurée au moment du passage :", [
-    { text: "N'est pas retenue comme infraction distincte d'excès de vitesse ; seul le franchissement du feu est verbalisé", correct: true },
+    { text: "N'est pas retenue comme infraction", correct: true },
     { text: "S'ajoute systématiquement à une seconde amende pour excès de vitesse", correct: false },
     { text: "Remplace l'infraction de franchissement du feu rouge", correct: false },
   ], "Ces radars combinés se concentrent sur l'infraction de franchissement du feu rouge, sans systématiquement verbaliser une éventuelle vitesse excessive au même instant."),
   q("signalisation", "Si un feu tricolore est totalement en panne (éteint) à un carrefour, les règles de priorité qui s'appliquent alors sont :", [
-    { text: "La priorité aux piétons puis la priorité à droite, comme en l'absence de toute signalisation lumineuse", correct: true },
+    { text: "La priorité à droite", correct: true },
     { text: "L'arrêt total obligatoire de tous les véhicules jusqu'au retour du courant", correct: false },
     { text: "Le passage prioritaire au véhicule arrivé en premier au carrefour", correct: false },
   ], "Un feu éteint équivaut à une absence de signalisation lumineuse, faisant reprendre les règles habituelles de priorité aux usagers."),
@@ -5154,7 +5154,7 @@ export const QUESTIONS = [
     { text: "50 % des décès sur la route", correct: false },
   ], "Ce chiffre illustre l'importance vitale du respect strict de cette signalisation, souvent négligée par excès de confiance ou d'inattention."),
   q("signalisation", "En cas de visibilité totalement nulle à un STOP, un conducteur peut :", [
-    { text: "Avancer prudemment après un premier arrêt et marquer un second arrêt avant de s'engager définitivement", correct: true },
+    { text: "Avancer prudemment puis marquer un second arrêt", correct: true },
     { text: "S'engager directement sans second contrôle après le premier arrêt", correct: false },
     { text: "Klaxonner puis s'engager immédiatement sans nouvel arrêt", correct: false },
   ], "Cette procédure en deux temps permet de vérifier progressivement la situation lorsque la visibilité depuis le point d'arrêt initial est insuffisante.", { difficulty: "facile" }),
@@ -5167,7 +5167,7 @@ export const QUESTIONS = [
     { text: "6 points, comme un grand excès de vitesse", correct: false },
   ], "Le franchissement complet, plus dangereux qu'un simple chevauchement, est sanctionné plus lourdement en termes de retrait de points.", { difficulty: "difficile" }),
   q("signalisation", "Le chevauchement d'une ligne continue, où seule une partie du véhicule empiète sur le marquage sans le franchir totalement, entraîne un retrait de :", [
-    { text: "1 point seulement, bien que l'amende reste identique à 135 €", correct: true },
+    { text: "1 point", correct: true },
     { text: "3 points, comme pour un franchissement complet", correct: false },
     { text: "Aucun point, seule une amende étant appliquée", correct: false },
   ], "Cette distinction fine entre chevauchement et franchissement complet, bien que sanctionnée par la même amende, se traduit par un retrait de points différent."),
@@ -5207,7 +5207,7 @@ export const QUESTIONS = [
   /* ===== VAGUE 100 -- refus de priorité à droite, article R415-5 (données précises) ===== */
 
   q("priorites", "Selon l'article R415-5 du code de la route, le refus de priorité à droite est sanctionné par une amende de 135 € et un retrait de :", [
-    { text: "4 points sur le permis de conduire", correct: true },
+    { text: "4 points", correct: true },
     { text: "1 point seulement", correct: false },
     { text: "6 points", correct: false },
   ], "Cette contravention de 4e classe, très fréquemment commise, reste l'une des infractions de priorité les plus sévèrement sanctionnées en points.", { difficulty: "difficile" }),
@@ -5239,7 +5239,7 @@ export const QUESTIONS = [
     { text: "Ne jamais avoir utilisé de clignotant de leur vie", correct: false },
   ], "Ce chiffre illustre à quel point cette infraction, pourtant simple à éviter, reste extrêmement répandue sur le réseau routier français."),
   q("divers", "L'usage du clignotant est légalement requis notamment :", [
-    { text: "Pour reprendre sa place dans la circulation après un arrêt ou un stationnement", correct: true },
+    { text: "Pour quitter un stationnement", correct: true },
     { text: "Uniquement pour tourner à une intersection classique", correct: false },
     { text: "Uniquement sur autoroute, lors d'un changement de voie", correct: false },
   ], "L'article R412-10 couvre un champ large de manœuvres, incluant le redémarrage après un stationnement, pas seulement les changements de direction aux carrefours."),
@@ -5330,12 +5330,12 @@ export const QUESTIONS = [
     { text: "3,5 mètres", correct: false },
   ], "Le critère de longueur, en plus du critère de poids, permet d'englober également certains ensembles routiers longs mais relativement légers."),
   q("usagers", "L'exception à cette règle des 50 mètres concerne notamment :", [
-    { text: "Les convois militaires et les véhicules des formations de sécurité civile", correct: true },
+    { text: "Les convois militaires", correct: true },
     { text: "Les véhicules de tourisme tractant une caravane", correct: false },
     { text: "Les autocars de transport scolaire", correct: false },
   ], "Ces exceptions reconnaissent les besoins opérationnels spécifiques de ces convois particuliers, soumis à leurs propres règles de circulation."),
   q("divers", "Selon la Cour de cassation, l'élément déterminant pour caractériser une infraction de non-respect des distances de sécurité (article R412-12) est :", [
-    { text: "La distance elle-même entre les véhicules, indépendamment de leur vitesse exacte", correct: true },
+    { text: "La distance entre les véhicules", correct: true },
     { text: "Uniquement la vitesse des deux véhicules concernés", correct: false },
     { text: "Le seul jugement subjectif de l'agent verbalisateur", correct: false },
   ], "La jurisprudence a précisé que ce n'est pas la vitesse en elle-même qui constitue l'infraction, mais bien l'insuffisance de la distance effectivement observée entre les véhicules.", { difficulty: "difficile" }),
@@ -5352,12 +5352,12 @@ export const QUESTIONS = [
     { text: "Entraîne un retrait de 6 points, la sanction la plus sévère", correct: false },
   ], "Contrairement à de nombreuses infractions liées au comportement de conduite, ce défaut d'entretien du véhicule ne pénalise pas le capital de points du conducteur."),
   q("mecanique", "Une astuce simple pour vérifier la profondeur des sculptures d'un pneu consiste à insérer :", [
-    { text: "Une pièce de 1 euro dans une rainure : si le bord doré reste visible, le pneu est sous la limite légale", correct: true },
+    { text: "Une pièce de 1 euro dans une rainure", correct: true },
     { text: "Une carte bancaire dans le sens de la largeur du pneu", correct: false },
     { text: "Une clé de contact dans le sens de la longueur du pneu", correct: false },
   ], "Ce test simple et accessible à tous permet une estimation rapide de l'usure sans nécessiter d'outil professionnel spécifique."),
   q("mecanique", "Avec des pneus lisses, le risque d'aquaplaning peut survenir dès une vitesse d'environ :", [
-    { text: "60 km/h, contre 80-90 km/h avec des pneus en bon état", correct: true },
+    { text: "60 km/h", correct: true },
     { text: "150 km/h, quel que soit l'état du pneu", correct: false },
     { text: "20 km/h, même avec des pneus neufs", correct: false },
   ], "Cette différence de seuil illustre concrètement l'impact majeur de l'état des pneus sur la sécurité, particulièrement en cas de pluie."),
@@ -5365,7 +5365,7 @@ export const QUESTIONS = [
   /* ===== VAGUE 107 -- défaut d'éclairage, distinction absence totale vs panne (données précises) ===== */
 
   q("mecanique", "Circuler de nuit sans aucun éclairage dans un lieu dépourvu d'éclairage public est sanctionné par une amende de 135 € et un retrait de :", [
-    { text: "4 points sur le permis, avec suspension possible jusqu'à 3 ans", correct: true },
+    { text: "4 points", correct: true },
     { text: "Aucun point, seule une amende étant prévue", correct: false },
     { text: "1 point seulement", correct: false },
   ], "Cette absence totale d'éclairage, bien plus grave qu'une simple ampoule grillée, est sanctionnée comme une infraction sérieuse mettant en danger la sécurité de tous."),
@@ -5392,7 +5392,7 @@ export const QUESTIONS = [
     { text: "Uniquement les enfants de moins de 6 ans", correct: false },
   ], "L'article R431-1-3 du code de la route cible spécifiquement les enfants, les adultes restant libres de porter ou non un casque à vélo classique."),
   q("usagers", "En cas de non-port du casque par un enfant de moins de 12 ans à vélo, l'amende de 135 € est adressée :", [
-    { text: "À l'adulte qui accompagne ou transporte l'enfant, jamais à l'enfant lui-même", correct: true },
+    { text: "À l'adulte qui l'accompagne", correct: true },
     { text: "Directement à l'enfant concerné", correct: false },
     { text: "Conjointement à l'enfant et à l'adulte", correct: false },
   ], "La loi considère que la responsabilité de veiller au respect de cette obligation incombe entièrement à l'adulte accompagnant."),
@@ -5483,7 +5483,7 @@ export const QUESTIONS = [
   /* ===== VAGUE 112 -- surnombre de passagers, article R412-1-1 (données précises) ===== */
 
   q("securite", "Depuis un décret de septembre 2018, transporter plus de passagers que le nombre de places assises indiqué sur la carte grise constitue :", [
-    { text: "Une infraction spécifique, sanctionnée par une amende de 135 € par passager en surnombre", correct: true },
+    { text: "Une infraction punie de 135 € par passager en trop", correct: true },
     { text: "Une pratique tolérée tant que chacun porte sa ceinture", correct: false },
     { text: "Une simple recommandation sans sanction associée", correct: false },
   ], "Avant ce décret, seul le défaut de port de la ceinture des passagers en surnombre était sanctionné ; le surnombre lui-même est désormais une infraction autonome."),
@@ -5498,7 +5498,7 @@ export const QUESTIONS = [
     { text: "J.1", correct: false },
   ], "Ce repère précis permet de vérifier facilement le nombre de places assises homologuées pour le véhicule concerné."),
   q("securite", "Transporter un enfant en surnombre, en plus de l'infraction pour le nombre de places, peut également entraîner une amende pour :", [
-    { text: "Défaut de port de la ceinture ou de dispositif de retenue adapté, cumulée à celle du surnombre", correct: true },
+    { text: "Défaut de ceinture ou de siège adapté", correct: true },
     { text: "Aucune sanction supplémentaire, une seule amende globale étant appliquée", correct: false },
     { text: "Défaut de présentation de la carte grise uniquement", correct: false },
   ], "Ces infractions peuvent se cumuler, rendant la sanction financière potentiellement très élevée en cas de transport de plusieurs enfants en surnombre."),
@@ -5539,7 +5539,7 @@ export const QUESTIONS = [
     { text: "Autorisé uniquement sur autoroute, jamais en ville", correct: false },
   ], "La configuration d'un trafic dense et ralenti sur plusieurs files justifie une tolérance particulière, différente des conditions de circulation fluide."),
   q("divers", "Dépasser par la droite un tramway circulant au milieu d'une route à double sens est :", [
-    { text: "Autorisé, sous réserve qu'aucun passager ne soit en train d'y monter ou d'en descendre", correct: true },
+    { text: "Autorisé si aucun passager ne monte ou descend", correct: true },
     { text: "Toujours interdit, quelle que soit la situation", correct: false },
     { text: "Autorisé uniquement si le tramway est complètement à l'arrêt", correct: false },
   ], "Cette exception légale spécifique tient compte de la configuration particulière des voies de tramway insérées au centre de certaines routes."),
@@ -5552,7 +5552,7 @@ export const QUESTIONS = [
     { text: "Un simple papier manuscrit indiquant l'heure d'arrivée", correct: false },
   ], "Les anciens modèles français à volets multiples ne sont plus acceptés depuis cette date, un disque non conforme étant assimilé à une absence de disque."),
   q("divers", "L'absence ou le mauvais réglage du disque en zone bleue est sanctionné par une amende de :", [
-    { text: "35 €, sans minoration possible en cas de paiement rapide", correct: true },
+    { text: "35 €", correct: true },
     { text: "135 €, avec minoration possible à 90 €", correct: false },
     { text: "11 €, la contravention la plus légère", correct: false },
   ], "Contrairement à de nombreuses autres infractions routières, les amendes de stationnement ne bénéficient d'aucun tarif minoré, quelle que soit la rapidité du paiement."),
@@ -5585,7 +5585,7 @@ export const QUESTIONS = [
     { text: "Impose un seuil réduit de 40 %", correct: false },
   ], "Cette liberté pour l'arrière du véhicule, à condition de disposer de deux rétroviseurs extérieurs, explique pourquoi de nombreux véhicules affichent des vitres arrière très sombres en toute légalité."),
   q("mecanique", "Une dérogation à l'obligation de transparence des vitres avant peut être accordée pour :", [
-    { text: "Des raisons médicales précises, comme certaines pathologies cutanées d'hypersensibilité aux UV", correct: true },
+    { text: "Des raisons médicales précises", correct: true },
     { text: "Un simple confort personnel exprimé par le conducteur", correct: false },
     { text: "Une préférence esthétique validée par le contrôle technique", correct: false },
   ], "Cette dérogation médicale, mentionnée sur le permis de conduire, reste strictement encadrée et réservée à des pathologies listées par arrêté ministériel."),
@@ -5593,7 +5593,7 @@ export const QUESTIONS = [
   /* ===== VAGUE 117 -- écouteurs/oreillettes au volant, article R412-6-1 (données précises) ===== */
 
   q("conducteur", "Depuis le 1er juillet 2015, porter des écouteurs, une oreillette ou un casque audio en conduisant est sanctionné par une amende de 135 € et un retrait de :", [
-    { text: "3 points sur le permis, comme pour le téléphone tenu en main", correct: true },
+    { text: "3 points", correct: true },
     { text: "Aucun point, seule une amende étant prévue", correct: false },
     { text: "6 points, la sanction la plus lourde", correct: false },
   ], "L'article R412-6-1 traite ces deux infractions (téléphone tenu en main et port à l'oreille) de façon identique en termes de sanction.", { difficulty: "difficile" }),
@@ -5620,17 +5620,17 @@ export const QUESTIONS = [
     { text: "Interdit uniquement sur autoroute", correct: false },
   ], "Ce mythe tenace ne correspond à aucune réalité juridique précise ; c'est un article beaucoup plus général qui peut, dans certains cas, s'appliquer."),
   q("conducteur", "Un conducteur en tongs peut toutefois être sanctionné sur le fondement de l'article R412-6, qui impose de :", [
-    { text: "Rester en permanence en position d'exécuter toutes les manœuvres sans délai ni gêne", correct: true },
+    { text: "Pouvoir manœuvrer à tout moment sans délai ni gêne", correct: true },
     { text: "Porter des chaussures fermées en toute circonstance", correct: false },
     { text: "Conduire uniquement avec des chaussures homologuées", correct: false },
   ], "Ce texte général, parfois qualifié de « fourre-tout », permet de sanctionner tout comportement jugé incompatible avec une maîtrise correcte du véhicule.", { difficulty: "difficile" }),
   q("conducteur", "L'amende encourue pour une conduite jugée entravée par des tongs ou l'absence de chaussures est de :", [
-    { text: "35 €, contravention de 2e classe, sans retrait de points", correct: true },
+    { text: "35 €, sans retrait de points", correct: true },
     { text: "135 € avec un retrait de 3 points", correct: false },
     { text: "68 € avec un retrait de 1 point", correct: false },
   ], "Avant 2003, cet article servait d'ailleurs aussi à sanctionner l'usage du téléphone au volant, faute d'infraction spécifique à l'époque."),
   q("conducteur", "Le risque concret le plus souvent cité concernant la conduite en tongs est :", [
-    { text: "Le coincement de la chaussure sous la pédale de frein ou d'accélérateur", correct: true },
+    { text: "Le coincement sous une pédale", correct: true },
     { text: "Une usure prématurée anormale des pédales du véhicule", correct: false },
     { text: "Un dérapage du pied sur le volant", correct: false },
   ], "Ce risque de blocage mécanique, en situation d'urgence, peut retarder ou empêcher une réaction rapide et précise du conducteur.", { difficulty: "facile" }),
@@ -5658,7 +5658,7 @@ export const QUESTIONS = [
     { text: "100 questions, avec un seuil de réussite fixé à 90 bonnes réponses", correct: false },
   ], "Ce format, identique à celui reproduit dans le mode examen blanc de cette application, constitue la référence officielle de l'épreuve théorique."),
   q("divers", "La validité du code de la route (ETG), une fois obtenu, est de :", [
-    { text: "5 ans, ou 5 présentations à l'épreuve pratique si cela survient avant", correct: true },
+    { text: "5 ans", correct: true },
     { text: "1 mois seulement", correct: false },
     { text: "10 ans, sans limite de présentations", correct: false },
   ], "Ce délai assez large permet aux candidats de préparer sereinement leur épreuve pratique sans crainte de voir leur code expirer trop rapidement."),
@@ -5668,14 +5668,14 @@ export const QUESTIONS = [
     { text: "Uniquement gagner du temps le jour de l'examen", correct: false },
   ], "La compréhension du pourquoi de chaque règle prépare bien mieux à la conduite réelle qu'une simple mémorisation des réponses attendues à l'examen."),
   q("divers", "En France, le taux de réussite national à l'épreuve théorique générale (code de la route) avoisine généralement :", [
-    { text: "60 %, ce qui laisse une marge de progression importante pour bien se préparer", correct: true },
+    { text: "60 %", correct: true },
     { text: "99 %, un taux quasiment garanti pour tous les candidats", correct: false },
     { text: "20 %, un taux extrêmement faible", correct: false },
   ], "Ce taux, loin d'être acquis d'avance, souligne l'intérêt d'un entraînement sérieux et régulier avant de se présenter à l'examen officiel."),
-  q("divers", "Bonne chance pour ton examen du code de la route !", [
-    { text: "Continue à t'entraîner régulièrement, la régularité paie plus que les révisions de dernière minute", correct: true },
-    { text: "Il vaut mieux tout réviser la veille au soir", correct: false },
-    { text: "L'entraînement n'a aucune influence sur la réussite à l'examen", correct: false },
+  q("divers", "Pour réussir l'examen du code de la route, le plus efficace est de :", [
+    { text: "S'entraîner régulièrement sur plusieurs semaines", correct: true },
+    { text: "Tout réviser la veille au soir de l'examen", correct: false },
+    { text: "Apprendre les réponses par cœur sans lire les corrections", correct: false },
   ], "Un entraînement étalé dans le temps, avec des révisions régulières, ancre bien mieux les connaissances qu'un bachotage intensif de dernière minute.", { difficulty: "facile" }),
   q("signalisation", "Un panneau de danger de forme triangulaire annonce, en principe, un risque situé à une distance d'environ :", [
     { text: "150 mètres en agglomération, davantage hors agglomération", correct: true },
@@ -5698,7 +5698,7 @@ export const QUESTIONS = [
     { text: "Jamais, ces catégories étant exemptées de tout contrôle médical", correct: false },
   ], "Ce suivi médical régulier garantit que les conducteurs professionnels restent aptes à la conduite de véhicules à fort enjeu de sécurité."),
   q("usagers", "Un piéton muni d'une canne blanche doit être considéré par les conducteurs comme :", [
-    { text: "Une personne malvoyante ou aveugle, nécessitant une vigilance et une prudence accrues", correct: true },
+    { text: "Une personne malvoyante ou aveugle", correct: true },
     { text: "Un simple randonneur équipé d'un bâton de marche", correct: false },
     { text: "Un signal sans signification particulière pour la circulation", correct: false },
   ], "La canne blanche est un signal reconnu internationalement, invitant les conducteurs à ralentir et à céder le passage avec une attention particulière."),
@@ -5708,7 +5708,7 @@ export const QUESTIONS = [
     { text: "Lui donner à boire abondamment pour la réhydrater", correct: false },
   ], "Le maintien au chaud et la présence rassurante d'un témoin contribuent à limiter l'aggravation de l'état de choc, en attendant une prise en charge médicale."),
   q("mecanique", "Un voyant orange allumé au tableau de bord signale généralement :", [
-    { text: "Une anomalie à surveiller, sans nécessiter un arrêt immédiat du véhicule", correct: true },
+    { text: "Une anomalie à surveiller", correct: true },
     { text: "Un danger immédiat imposant un arrêt sur-le-champ", correct: false },
     { text: "Un simple rappel d'entretien sans réelle importance", correct: false },
   ], "Contrairement à un voyant rouge qui impose un arrêt immédiat, un voyant orange invite à la prudence et à une vérification rapide, sans urgence absolue.", { difficulty: "facile" }),
@@ -5718,7 +5718,7 @@ export const QUESTIONS = [
     { text: "Augmenter la consommation de carburant de façon systématique", correct: false },
   ], "Une conduite anticipative limite les sollicitations brutales du moteur et des freins, avec des bénéfices concrets sur l'entretien et le budget carburant."),
   q("securite", "Le port d'un gilet réfléchissant est particulièrement recommandé pour un piéton circulant de nuit en dehors des agglomérations, car il :", [
-    { text: "Améliore fortement sa visibilité pour les conducteurs, même à bonne distance", correct: true },
+    { text: "Améliore fortement sa visibilité", correct: true },
     { text: "N'apporte aucune amélioration réelle de visibilité la nuit", correct: false },
     { text: "Est utile uniquement en cas de brouillard, jamais de nuit", correct: false },
   ], "Un piéton vêtu de couleurs sombres devient très difficile à distinguer de nuit ; un gilet réfléchissant multiplie sa visibilité à distance pour les conducteurs."),
@@ -5733,7 +5733,7 @@ export const QUESTIONS = [
     { text: "Le nombre de véhicules pouvant s'engager simultanément", correct: false },
   ], "Ce panonceau complémentaire aide le conducteur à anticiper précisément où s'applique l'obligation de céder le passage annoncée par le panneau principal."),
   q("vitesse", "Sur autoroute, en cas de brouillard réduisant la visibilité à moins de 50 mètres, la vitesse maximale autorisée passe à :", [
-    { text: "50 km/h, comme sur toutes les autres routes dans cette même situation", correct: true },
+    { text: "50 km/h", correct: true },
     { text: "110 km/h, seule une légère réduction étant appliquée", correct: false },
     { text: "130 km/h, la limite habituelle restant inchangée", correct: false },
   ], "Cette limitation uniforme à 50 km/h s'applique quel que soit le type de route dès que la visibilité descend sous ce seuil critique."),
@@ -5785,13 +5785,13 @@ export const QUESTIONS = [
     { text: "La confiscation immédiate du véhicule", correct: false },
   ], "Le défaut de vignette Crit'Air conforme en ZFE est sanctionné par une amende de 68 € pour les véhicules légers (135 € pour les poids lourds), sans retrait de points sur le permis.", { difficulty: "difficile" }),
   q("signalisation", "En mai 2026, une loi supprimant les zones à faibles émissions avait été votée par le Parlement. Quelle est la situation réelle des ZFE depuis cette date ?", [
-    { text: "Le Conseil constitutionnel a censuré cette suppression le 21 mai 2026 : les ZFE et la vignette Crit'Air restent en vigueur", correct: true },
+    { text: "La suppression a été censurée : les ZFE restent en vigueur", correct: true },
     { text: "Les ZFE ont bien été supprimées sur tout le territoire depuis le 21 mai 2026", correct: false },
     { text: "Seules les ZFE de Paris et Lyon ont été maintenues, les autres ont disparu", correct: false },
     { text: "La suppression est entrée en vigueur mais seulement pour les deux-roues", correct: false },
   ], "La suppression des ZFE, ajoutée par amendement à une loi de simplification économique, a été jugée sans lien suffisant avec le texte (cavalier législatif) et censurée par le Conseil constitutionnel : les ZFE restent donc actives.", { difficulty: "difficile" }),
   q("signalisation", "Un radar automatique de feu rouge déclenche une verbalisation. À quel moment précis l'infraction est-elle considérée comme constituée ?", [
-    { text: "Dès que l'avant du véhicule franchit la ligne d'effet des feux (LEF) alors que le rouge est allumé depuis au moins 0,1 seconde", correct: true },
+    { text: "Dès que l'avant du véhicule franchit la ligne au rouge", correct: true },
     { text: "Uniquement si le véhicule traverse entièrement le carrefour au rouge", correct: false },
     { text: "Dès que le feu passe au rouge, quel que soit l'endroit où se trouve le véhicule", correct: false },
     { text: "Seulement si un autre usager a dû freiner pour éviter une collision", correct: false },
@@ -5821,7 +5821,7 @@ export const QUESTIONS = [
     { text: "40 km/h, valeur intermédiaire par défaut", correct: false },
   ], "Un panneau de prescription de vitesse (rond à fond blanc, bordure rouge) s'applique immédiatement à son emplacement et remplace la prescription antérieure, sans qu'un panneau de fin de zone soit nécessaire.", { difficulty: "difficile" }),
   q("signalisation", "Sur autoroute, un panneau à messages variables affiche « 110 » alors que le panneau fixe indique 130. Quelle vitesse le conducteur doit-il respecter ?", [
-    { text: "110 km/h : le message variable, activé en fonction des conditions de circulation ou météo, prime sur le panneau fixe", correct: true },
+    { text: "110 km/h : le message variable prime sur le panneau fixe", correct: true },
     { text: "130 km/h : seul le panneau fixe a une valeur réglementaire contraignante", correct: false },
     { text: "Le conducteur peut choisir la vitesse qu'il estime la plus sûre entre les deux valeurs", correct: false },
     { text: "120 km/h, moyenne entre les deux valeurs affichées", correct: false },
@@ -5833,7 +5833,7 @@ export const QUESTIONS = [
     { text: "N'est en infraction que si un cycliste est physiquement présent dans le sas à cet instant", correct: false },
   ], "Le sas vélo est une zone d'avancement réservée aux cycles avant la ligne d'arrêt des véhicules à moteur ; s'y arrêter constitue un franchissement anticipé de la ligne d'effet des feux, sanctionné comme tel.", { difficulty: "difficile" }),
   q("signalisation", "Un panneau « cédez le passage » (triangle pointe en bas) impose-t-il un arrêt obligatoire comme un STOP ?", [
-    { text: "Non : il impose de céder le passage et de ralentir, mais l'arrêt n'est obligatoire que si la circulation l'exige", correct: true },
+    { text: "Non, l'arrêt n'est obligatoire que si la circulation l'exige", correct: true },
     { text: "Oui, l'arrêt total est obligatoire dans tous les cas, exactement comme au STOP", correct: false },
     { text: "Non, il n'impose aucune obligation particulière si la route abordée est peu fréquentée", correct: false },
     { text: "Oui, mais uniquement en agglomération", correct: false },
@@ -5845,7 +5845,7 @@ export const QUESTIONS = [
     { text: "Attendre le passage au vert avant de tourner, le panonceau n'étant qu'indicatif", correct: false },
   ], "Ce dispositif, expérimenté puis généralisé dans plusieurs villes, autorise le tourne-à-droite au feu rouge à condition de marquer un temps d'observation et de céder le passage aux usagers prioritaires, notamment les piétons engagés.", { difficulty: "difficile" }),
   q("priorites", "Un conducteur refuse la priorité à un véhicule arrivant par la droite à une intersection non protégée par un panneau. Quelle sanction encourt-il ?", [
-    { text: "135 € d'amende et 4 points, comme pour un refus de priorité classique", correct: true },
+    { text: "135 € d'amende et 4 points", correct: true },
     { text: "35 € d'amende sans retrait de points", correct: false },
     { text: "135 € d'amende sans retrait de points", correct: false },
     { text: "Aucune sanction si aucun accident ne survient", correct: false },
@@ -5874,12 +5874,12 @@ export const QUESTIONS = [
     { text: "Uniquement un rappel à l'ordre verbal sans conséquence sur le permis", correct: false },
     { text: "Une amende de 35 € car il s'agit d'une priorité différente de la priorité à droite classique", correct: false },
   ], "Le refus de priorité à un véhicule d'intérêt général prioritaire relève du même régime que tout refus de priorité (135 €, 4 points), avec un risque de qualification pénale plus lourde en cas d'accident provoqué.", { difficulty: "difficile" }),
-  q("priorites", "À une intersection en T, la route que vous suivez se termine dans une route transversale non prioritaire. Qui est prioritaire par défaut, en l'absence de tout panneau ?", [
-    { text: "Les véhicules circulant sur la route transversale, en vertu de la priorité à droite ou à gauche selon le sens", correct: true },
-    { text: "Le véhicule arrivant en bout de la route qui se termine, car il roule tout droit", correct: false },
-    { text: "Le véhicule le plus rapide au moment de l'approche", correct: false },
+  q("priorites", "À une intersection en T sans aucun panneau ni marquage, quelle règle s'applique ?", [
+    { text: "La priorité à droite, comme à toute intersection", correct: true },
+    { text: "La route qui continue tout droit est toujours prioritaire", correct: false },
+    { text: "Le véhicule le plus rapide passe en premier", correct: false },
     { text: "Aucune règle ne s'applique dans une intersection en T", correct: false },
-  ], "En l'absence de signalisation, la règle de la priorité à droite (ou à gauche selon la configuration) continue de s'appliquer même dans une intersection en T : le fait que la route se termine ne crée pas automatiquement une priorité.", { difficulty: "difficile" }),
+  ], "La forme du carrefour ne change rien : sans signalisation, chacun cède le passage aux véhicules venant de sa droite. Un véhicule qui débouche de la route se terminant en T est donc prioritaire sur ceux qui l'ont à leur droite.", { difficulty: "difficile" }),
   q("priorites", "Un conducteur s'engage sur un rond-point alors qu'un panneau « cédez le passage » est placé à l'entrée. Un véhicule est déjà engagé dans l'anneau au moment où il s'engage. Que risque-t-il en cas de refus de céder le passage ?", [
     { text: "135 € d'amende et 4 points au titre du non-respect d'un panneau « cédez le passage » (article R415-7)", correct: true },
     { text: "Aucune sanction, la priorité dans les ronds-points n'étant qu'une convention non écrite", correct: false },
@@ -5899,13 +5899,13 @@ export const QUESTIONS = [
     { text: "Les feux tricolores seulement s'ils sont en panne", correct: false },
   ], "Les gestes et signaux d'un agent régulant la circulation ont toujours priorité sur la signalisation lumineuse, les panneaux et les règles générales de priorité, y compris la priorité à droite.", { difficulty: "difficile" }),
   q("priorites", "Un conducteur circule sur une voie où une signalisation temporaire de chantier impose un rétrécissement à une seule voie, gérée par un alternat sans feu ni panneau B15/C18. Qui est prioritaire ?", [
-    { text: "Le sens de circulation indiqué comme prioritaire par la signalisation de chantier, ou à défaut celui dont la voie n'est pas rétrécie", correct: true },
+    { text: "Le sens indiqué comme prioritaire par la signalisation de chantier", correct: true },
     { text: "Aucune priorité ne peut être établie sans feu tricolore : les véhicules doivent se croiser au jugé", correct: false },
     { text: "Le premier véhicule arrivé au niveau du rétrécissement, indépendamment du sens de circulation", correct: false },
     { text: "Le sens montant est toujours prioritaire sur le sens descendant", correct: false },
   ], "Un alternat manuel doit être régi par une signalisation de chantier (panneaux B15/C18 ou piquets K10) précisant le sens prioritaire ; à défaut de cette signalisation, c'est le sens dont la voie reste normale qui conserve la priorité.", { difficulty: "difficile" }),
   q("priorites", "Un cycliste aborde une intersection équipée d'un panneau « cédez le passage cycliste au feu rouge » (le petit panonceau triangulaire avec flèche jaune, dit « M12 »). Que l'autorise-t-il à faire ?", [
-    { text: "Franchir le feu rouge dans la direction indiquée par la flèche, à condition de céder le passage aux autres usagers", correct: true },
+    { text: "Franchir le feu rouge dans le sens de la flèche en cédant le passage", correct: true },
     { text: "Franchir n'importe quel feu rouge sans restriction de direction", correct: false },
     { text: "S'arrêter obligatoirement même si la voie est libre", correct: false },
     { text: "Rouler sur le trottoir pour éviter le carrefour", correct: false },
@@ -5922,14 +5922,14 @@ export const QUESTIONS = [
     { text: "Oui, sans aucune restriction, à tout moment de la journée", correct: false },
     { text: "Oui, uniquement les dimanches et jours fériés", correct: false },
   ], "Une ligne discontinue en bordure de voie réservée signifie que son franchissement ponctuel est toléré (pour tourner ou stationner très brièvement), contrairement à une ligne continue qui l'interdit totalement.", { difficulty: "difficile" }),
-  q("priorites", "Sur une route à grande circulation traversant une agglomération, la priorité à droite s'applique-t-elle systématiquement aux intersections avec les rues secondaires ?", [
-    { text: "Non, la route à grande circulation reste généralement prioritaire, sauf signalisation contraire à chaque carrefour", correct: true },
-    { text: "Oui, la priorité à droite prévaut toujours dès l'entrée en agglomération", correct: false },
-    { text: "Non, seule la présence d'un feu tricolore peut donner priorité à la route principale", correct: false },
-    { text: "Oui, sauf le dimanche où la route principale redevient prioritaire", correct: false },
-  ], "Une route à grande circulation conserve en général son caractère prioritaire même en traversée d'agglomération, matérialisé par une signalisation spécifique à chaque intersection secondaire, écartant la priorité à droite par défaut.", { difficulty: "difficile" }),
+  q("priorites", "En agglomération, vous circulez sur une route à grande circulation. À une intersection sans aucune signalisation, devez-vous la priorité à droite ?", [
+    { text: "Oui, la priorité à droite s'applique", correct: true },
+    { text: "Non, une route à grande circulation est toujours prioritaire", correct: false },
+    { text: "Non, seuls les feux tricolores donnent la priorité", correct: false },
+    { text: "Oui, mais uniquement face aux poids lourds", correct: false },
+  ], "La règle qui oblige à céder le passage aux véhicules d'une route à grande circulation ne vaut que hors agglomération. En ville, sans panneau de priorité, la priorité à droite s'applique.", { difficulty: "difficile" }),
   q("priorites", "Deux véhicules arrivent simultanément à une intersection sans aucune signalisation, l'un venant de la droite d'un rond-point sans priorité indiquée mais hors giratoire classique. La règle qui prévaut est :", [
-    { text: "La priorité à droite, règle par défaut du Code de la route en l'absence de toute autre indication", correct: true },
+    { text: "La priorité à droite", correct: true },
     { text: "La priorité au véhicule le plus rapide pour dégager l'intersection", correct: false },
     { text: "La priorité au véhicule transportant le plus de passagers", correct: false },
     { text: "Aucune règle : le passage se fait au jugé mutuel sans base légale", correct: false },
@@ -5941,19 +5941,19 @@ export const QUESTIONS = [
     { text: "Il doit ralentir fortement en prévision d'un carrefour dangereux", correct: false },
   ], "Ce panneau annonce une intersection où le conducteur qui le voit conserve la priorité sur les usagers arrivant des voies transversales, à l'inverse d'un panneau annonçant un carrefour où il devra céder le passage.", { difficulty: "difficile" }),
   q("priorites", "Un automobiliste circule sur une place à sens giratoire matérialisée uniquement par un marquage au sol, sans aucun panneau. Doit-il céder le passage aux véhicules déjà engagés dans l'anneau ?", [
-    { text: "Non : en l'absence de panneau « cédez le passage », c'est la priorité à droite qui s'applique, donc les véhicules qui s'engagent sont prioritaires", correct: true },
+    { text: "Non : sans panneau, la priorité à droite s'applique", correct: true },
     { text: "Oui, la logique des ronds-points modernes s'applique automatiquement même sans panneau", correct: false },
     { text: "Cela dépend uniquement de la taille du giratoire", correct: false },
     { text: "Cela dépend du nombre de voies dans l'anneau", correct: false },
   ], "C'est un piège fréquent : sans panneau « cédez le passage » ou « vous n'avez pas la priorité » à l'entrée, un giratoire reste soumis à la priorité à droite classique, contrairement à l'immense majorité des giratoires modernes qui portent ce panneau.", { difficulty: "difficile" }),
   q("vitesse", "Depuis le décret du 22 décembre 2025, un excès de vitesse égal ou supérieur à 50 km/h au-dessus de la limite autorisée est :", [
-    { text: "Un délit relevant de l'article L413-1 du Code de la route, et non plus une simple contravention", correct: true },
+    { text: "Un délit, et non plus une contravention", correct: true },
     { text: "Toujours une contravention de 5e classe, comme avant la réforme", correct: false },
     { text: "Un délit uniquement en cas de récidive dans les 3 ans", correct: false },
     { text: "Une contravention de 4e classe identique aux autres excès de vitesse", correct: false },
   ], "Le décret du 22 décembre 2025 a supprimé les articles R413-14 et R413-14-1 pour ce palier : le grand excès de vitesse (+50 km/h) relève désormais de l'article L413-1 du Code de la route et constitue un délit, avec confiscation du véhicule quasi systématique.", { difficulty: "difficile" }),
   q("vitesse", "Un conducteur est flashé à 175 km/h sur une portion d'autoroute limitée à 110 km/h (soit +65 km/h). Quelle est la conséquence directe de la réforme de décembre 2025 sur son dossier ?", [
-    { text: "Il est désormais susceptible de comparaître au tribunal correctionnel et de voir son véhicule confisqué de façon quasi automatique", correct: true },
+    { text: "Il peut être jugé au tribunal correctionnel et voir son véhicule confisqué", correct: true },
     { text: "Rien ne change par rapport à l'ancien régime : simple amende forfaitaire de 5e classe", correct: false },
     { text: "Il ne risque plus aucune peine de prison, la réforme ayant supprimé cette possibilité", correct: false },
     { text: "Il conserve tous ses points, la nouvelle qualification ne portant que sur l'amende", correct: false },
@@ -6019,7 +6019,7 @@ export const QUESTIONS = [
     { text: "90 km/h, la limite standard restant inchangée sous la pluie", correct: false },
   ], "Sur une route bidirectionnelle sans terre-plein central, la vitesse est déjà limitée à 80 km/h par défaut pour un conducteur confirmé ; en cas de pluie, cette limite de 80 km/h ne change pas car elle est déjà la limite « pluie » de référence sur ce type de voie (110 km/h en conditions normales sur route à chaussées séparées passe à 100 km/h sous la pluie).", { difficulty: "difficile" }),
   q("vitesse", "Une contravention pour grand excès de vitesse (avant la réforme de décembre 2025) pouvait être payée par amende forfaitaire délictuelle (AFD) si :", [
-    { text: "Le conducteur était identifié sans ambiguïté et acceptait cette procédure simplifiée évitant le tribunal", correct: true },
+    { text: "Le conducteur était identifié et acceptait cette procédure", correct: true },
     { text: "Le conducteur roulait à moins de 60 km/h au-dessus de la limite", correct: false },
     { text: "Le véhicule était immatriculé à l'étranger", correct: false },
     { text: "L'infraction avait été commise de nuit", correct: false },
@@ -6043,7 +6043,7 @@ export const QUESTIONS = [
     { text: "Un intervalle d'une longueur de véhicule par tranche de 10 km/h", correct: false },
   ], "La règle des deux secondes est la référence pédagogique pour estimer la distance de sécurité en conditions normales : elle doit être doublée, voire triplée, sur chaussée mouillée ou en cas de visibilité réduite.", { difficulty: "difficile" }),
   q("vitesse", "Un conducteur double la vitesse à laquelle il circulait, passant de 60 à 120 km/h. Sa distance de freinage est, en théorie, multipliée par :", [
-    { text: "4, en raison de la relation quadratique entre vitesse et énergie cinétique", correct: true },
+    { text: "4, car elle varie avec le carré de la vitesse", correct: true },
     { text: "2, proportionnellement à la vitesse", correct: false },
     { text: "1,5, l'effet n'étant que partiellement proportionnel", correct: false },
     { text: "8, en raison d'un effet cubique", correct: false },
@@ -6055,7 +6055,7 @@ export const QUESTIONS = [
     { text: "Oui, mais seulement si le moteur est encore en marche et la boîte en prise", correct: false },
   ], "L'article R412-6-1 s'applique dès que le véhicule est « en circulation », ce qui inclut les arrêts temporaires à un feu rouge ou dans un embouteillage : la simple consultation de l'heure, téléphone en main, suffit à caractériser l'infraction.", { difficulty: "difficile" }),
   q("conducteur", "Quelle est la sanction de base pour usage d'un téléphone tenu en main au volant, hors mesures préfectorales locales ?", [
-    { text: "135 € d'amende, 3 points retirés, et une possible suspension de permis jusqu'à 3 ans", correct: true },
+    { text: "135 € d'amende et 3 points, avec suspension possible", correct: true },
     { text: "90 € d'amende sans retrait de points ni suspension possible", correct: false },
     { text: "135 € d'amende et 4 points, comme un refus de priorité", correct: false },
     { text: "35 € d'amende, comme un feu orange grillé", correct: false },
@@ -6091,7 +6091,7 @@ export const QUESTIONS = [
     { text: "5 ans d'emprisonnement et 9 000 € d'amende", correct: false },
   ], "La loi du 9 juillet 2025 a alourdi la peine de base pour conduite après usage de stupéfiants, désormais fixée à 3 ans d'emprisonnement et 9 000 € d'amende (contre 2 ans et 4 500 € auparavant).", { difficulty: "difficile" }),
   q("conducteur", "En cas de cumul entre alcool et stupéfiants au volant, la peine encourue et le retrait de points sont :", [
-    { text: "Jusqu'à 5 ans d'emprisonnement, 15 000 € d'amende, et un retrait de 9 points — seule exception au plafond habituel de 8 points cumulés", correct: true },
+    { text: "Jusqu'à 5 ans d'emprisonnement, 15 000 € d'amende et un retrait de 9 points", correct: true },
     { text: "Identiques à une simple infraction d'alcool seul : 6 points et 4 500 € d'amende", correct: false },
     { text: "6 ans d'emprisonnement, 18 000 € d'amende, et un retrait de 12 points", correct: false },
     { text: "3 ans d'emprisonnement, 9 000 € d'amende, et un retrait de 6 points, sans majoration liée au cumul", correct: false },
@@ -6103,7 +6103,7 @@ export const QUESTIONS = [
     { text: "12 points, identique à un permis classique dès l'obtention", correct: false },
   ], "L'article L223-1 du Code de la route prévoit qu'à l'obtention du permis, celui-ci est affecté de la moitié du nombre maximal de points, soit 6 points sur 12, durant toute la période probatoire.", { difficulty: "difficile" }),
   q("conducteur", "Un titulaire d'un permis probatoire obtenu après un apprentissage classique (hors conduite accompagnée) voit son capital de points progresser comment, en l'absence de toute infraction ?", [
-    { text: "6 points la 1re année, 8 points la 2e, 10 points la 3e, puis 12 points au terme de la 3e année", correct: true },
+    { text: "6, 8, 10, puis 12 points au bout de 3 ans", correct: true },
     { text: "6, 9, puis 12 points sur seulement 2 ans", correct: false },
     { text: "6 points fixes pendant 3 ans, puis un saut direct à 12 points", correct: false },
     { text: "6, 10, puis 12 points sur 2 ans", correct: false },
@@ -6139,7 +6139,7 @@ export const QUESTIONS = [
     { text: "Un motif de nullité systématique de la procédure, protégeant le conducteur de toute poursuite", correct: false },
   ], "Le refus de se soumettre aux vérifications est traité par la loi aussi sévèrement qu'une conduite positive : jusqu'à 2 ans d'emprisonnement et 4 500 € d'amende, précisément pour éviter que le refus ne devienne une stratégie d'évitement des sanctions.", { difficulty: "difficile" }),
   q("conducteur", "Un stage de sensibilisation à la sécurité routière suivi volontairement permet à un conducteur en permis probatoire de récupérer au maximum :", [
-    { text: "4 points, dans la limite du plafond de points en vigueur pour son permis (6 en probatoire, 12 hors probatoire)", correct: true },
+    { text: "4 points, dans la limite du plafond de son permis", correct: true },
     { text: "12 points d'un coup, quel que soit le solde initial", correct: false },
     { text: "2 points seulement, contre 4 points hors période probatoire", correct: false },
     { text: "Un nombre de points illimité si plusieurs stages sont suivis la même année", correct: false },
@@ -6175,23 +6175,23 @@ export const QUESTIONS = [
     { text: "Est protégé automatiquement par un système de détection radar obligatoire sur tous les camions", correct: false },
   ], "Malgré les rétroviseurs additionnels, l'angle mort avant-droit des poids lourds reste une zone où un piéton ou un cycliste peut totalement échapper à la vue du conducteur, ce qui explique la majorité des accidents mortels lors des virages à droite en ville.", { difficulty: "difficile" }),
   q("usagers", "Un piéton s'engage sur un passage protégé alors que le feu piéton est encore rouge, mais aucun véhicule n'arrive. Un automobiliste qui le percute a-t-il automatiquement raison sur le plan de la responsabilité ?", [
-    { text: "Non : la loi protège fortement les piétons, et le conducteur reste en général responsable sauf faute inexcusable du piéton", correct: true },
+    { text: "Non : le conducteur reste en général responsable", correct: true },
     { text: "Oui, un piéton traversant au rouge perd systématiquement tout droit à indemnisation", correct: false },
     { text: "Oui, la responsabilité est automatiquement partagée à 50/50 dans tous les cas", correct: false },
     { text: "Non, mais uniquement si le piéton est mineur", correct: false },
   ], "La loi Badinter protège fortement les piétons, y compris fautifs : le conducteur reste presque toujours responsable de l'indemnisation, sauf en cas de faute inexcusable du piéton qui serait la cause exclusive de l'accident — une exception rarement retenue par les tribunaux.", { difficulty: "difficile" }),
   q("usagers", "Un automobiliste s'apprête à dépasser un cavalier sur une route étroite. Quelle règle spécifique s'applique en plus de la distance latérale ?", [
-    { text: "Il doit adapter sa vitesse et éviter tout bruit soudain (klaxon, accélération) susceptible d'effrayer le cheval", correct: true },
+    { text: "Il doit éviter tout bruit soudain susceptible d'effrayer le cheval", correct: true },
     { text: "Il doit s'arrêter obligatoirement et attendre que le cavalier descende de cheval", correct: false },
     { text: "Aucune règle spécifique ne s'applique en dehors de la distance latérale générale", correct: false },
     { text: "Il doit obligatoirement klaxonner avant de dépasser pour prévenir le cavalier", correct: false },
   ], "Au-delà de la distance latérale minimale identique à celle d'un cycliste, la prudence impose d'éviter tout bruit ou geste brusque susceptible d'effrayer l'animal, qui pourrait réagir de façon imprévisible et dangereuse.", { difficulty: "difficile" }),
-  q("usagers", "Un motocycliste circule entre deux files de voitures à l'arrêt dans un bouchon (pratique dite « interfiling »). Sur le plan légal actuel en France :", [
-    { text: "Cette pratique n'est pas expressément autorisée par un texte pérenne et reste risquée juridiquement en cas d'accident", correct: true },
-    { text: "Elle est totalement légale et encadrée par un panneau spécifique depuis 2021", correct: false },
-    { text: "Elle est interdite uniquement sur autoroute mais autorisée en ville", correct: false },
-    { text: "Elle est autorisée à condition de ne pas dépasser 30 km/h", correct: false },
-  ], "Contrairement à une croyance répandue, aucun texte pérenne ne généralise et n'encadre clairement l'interfiling en France : les motards qui le pratiquent restent en zone d'incertitude juridique, notamment en matière de responsabilité en cas d'accident.", { difficulty: "difficile" }),
+  q("usagers", "Circulation dense sur autoroute : une moto peut-elle circuler entre les deux files les plus à gauche (« inter-files ») ?", [
+    { text: "Oui, sous conditions, à 50 km/h au maximum", correct: true },
+    { text: "Oui, sans limite de vitesse particulière", correct: false },
+    { text: "Non, cette pratique est interdite partout", correct: false },
+    { text: "Oui, mais uniquement dans les départements en expérimentation", correct: false },
+  ], "Depuis le décret du 9 janvier 2025, la circulation inter-files est inscrite au Code de la route. Elle est réservée aux voies à chaussées séparées limitées à 70 km/h ou plus, quand la circulation est dense. La vitesse est de 50 km/h au maximum, et de 30 km/h si une file est à l'arrêt.", { difficulty: "difficile" }),
   q("usagers", "Un utilisateur de trottinette électrique en libre-service (EDPM) doit-il respecter les mêmes règles de priorité aux intersections qu'un cycliste ?", [
     { text: "Oui, les engins de déplacement personnel motorisés (EDPM) sont soumis aux mêmes règles de circulation que les cycles", correct: true },
     { text: "Non, les trottinettes ne sont soumises à aucune règle de priorité, étant assimilées aux piétons", correct: false },
@@ -6199,13 +6199,13 @@ export const QUESTIONS = [
     { text: "Cela dépend uniquement de la vitesse à laquelle circule l'utilisateur", correct: false },
   ], "Les engins de déplacement personnel motorisés (EDPM), catégorie qui inclut les trottinettes électriques, sont juridiquement assimilés aux cycles pour les règles de circulation, y compris les règles de priorité aux intersections.", { difficulty: "difficile" }),
   q("usagers", "Un automobiliste double un groupe de cyclistes roulant en peloton sur une route à double sens. Un cycliste isolé se trouve juste après le groupe, à quelques mètres. Que doit faire le conducteur ?", [
-    { text: "Considérer l'ensemble comme un seul obstacle continu et maintenir la distance latérale sur toute la manœuvre, y compris pour le cycliste isolé", correct: true },
+    { text: "Considérer l'ensemble comme un seul obstacle et garder la distance latérale jusqu'au bout", correct: true },
     { text: "Se rabattre dès la fin du peloton, avant même d'avoir dépassé le cycliste isolé qui suit", correct: false },
     { text: "Accélérer fortement pour limiter le temps d'exposition, quitte à réduire temporairement la distance latérale", correct: false },
     { text: "Klaxonner pour signaler sa présence à chaque cycliste dépassé individuellement", correct: false },
   ], "Un peloton suivi de près par un cycliste isolé doit être traité comme un ensemble continu : le conducteur doit maintenir la distance de sécurité jusqu'à avoir dépassé la totalité du groupe, cycliste isolé compris.", { difficulty: "difficile" }),
   q("usagers", "Un piéton muni d'une canne blanche s'apprête à traverser à un passage protégé sans feu de signalisation. Quelle est l'obligation du conducteur ?", [
-    { text: "S'arrêter pour le laisser traverser, la canne blanche imposant une vigilance renforcée au-delà de l'obligation générale de céder le passage", correct: true },
+    { text: "S'arrêter pour le laisser traverser", correct: true },
     { text: "Ralentir seulement, sans obligation de s'arrêter complètement", correct: false },
     { text: "Klaxonner pour signaler sa présence avant de poursuivre sa route", correct: false },
     { text: "Aucune obligation spécifique différente de celle applicable à tout piéton", correct: false },
@@ -6217,7 +6217,7 @@ export const QUESTIONS = [
     { text: "Une amende de 375 € et la confiscation immédiate du vélo", correct: false },
   ], "Un cycliste circulant de nuit ou en cas de visibilité insuffisante sans l'éclairage réglementaire (avant, arrière, catadioptres) s'expose à une amende forfaitaire de 11 € par équipement manquant lors d'un contrôle.", { difficulty: "difficile" }),
   q("usagers", "Un automobiliste veut tourner à droite alors qu'un cycliste circule tout droit sur une bande cyclable située à sa droite. Qui est prioritaire ?", [
-    { text: "Le cycliste qui continue tout droit sur la bande cyclable, l'automobiliste devant céder le passage avant de tourner", correct: true },
+    { text: "Le cycliste qui continue tout droit", correct: true },
     { text: "L'automobiliste, qui a engagé sa manœuvre de virage en premier", correct: false },
     { text: "Cela dépend uniquement de la vitesse respective des deux usagers", correct: false },
     { text: "Aucun des deux : la priorité doit être négociée au cas par cas", correct: false },
@@ -6229,13 +6229,13 @@ export const QUESTIONS = [
     { text: "Oui, mais uniquement s'il est accompagné d'un adulte à pied", correct: false },
   ], "Le Code de la route autorise les enfants de moins de 8 ans à circuler à vélo sur le trottoir, à condition de rouler à une allure modérée et de ne pas gêner la circulation des piétons.", { difficulty: "difficile" }),
   q("usagers", "Un automobiliste ouvre sa portière côté circulation sans vérifier son rétroviseur, blessant un cycliste qui passait. Quelle règle a-t-il enfreinte ?", [
-    { text: "L'obligation de s'assurer, avant d'ouvrir une portière, qu'aucun danger ne résulte de cette manœuvre pour les autres usagers", correct: true },
+    { text: "L'obligation de vérifier l'absence de danger avant d'ouvrir une portière", correct: true },
     { text: "Aucune règle spécifique, l'ouverture de portière n'étant pas encadrée par le Code de la route", correct: false },
     { text: "Une simple règle de courtoisie sans valeur juridique contraignante", correct: false },
     { text: "Une règle qui ne s'applique qu'aux véhicules professionnels (taxis, VTC)", correct: false },
   ], "Le Code de la route impose au conducteur comme aux passagers de s'assurer qu'ils peuvent ouvrir une portière sans danger ni gêne pour les autres usagers, notamment les cyclistes circulant le long du véhicule ; ce type d'accident (« emportiérage ») engage la responsabilité de celui qui ouvre la portière.", { difficulty: "difficile" }),
   q("usagers", "Sur une voie partagée où cyclistes et automobilistes circulent (chaucidou), l'automobiliste qui croise un cycliste en sens inverse doit :", [
-    { text: "Ralentir et, si nécessaire, empiéter légèrement sur la bande centrale ou se déporter pour maintenir une distance suffisante", correct: true },
+    { text: "Ralentir et garder une distance suffisante", correct: true },
     { text: "Forcer le cycliste à s'arrêter en bordure de chaussée avant de le croiser", correct: false },
     { text: "Klaxonner obligatoirement avant tout croisement avec un cycliste", correct: false },
     { text: "S'arrêter complètement jusqu'à ce que le cycliste soit passé", correct: false },
@@ -6247,7 +6247,7 @@ export const QUESTIONS = [
     { text: "Cela dépend uniquement de la vitesse maximale de l'engin", correct: false },
   ], "Les gyroroues et monoroues électriques entrent dans la catégorie des engins de déplacement personnel motorisés (EDPM), soumis aux règles de circulation applicables aux cycles, et non à celles des piétons.", { difficulty: "difficile" }),
   q("secours", "Un automobiliste témoin d'un accident de la route s'éloigne sans porter assistance à une victime consciente et en danger, alors qu'il aurait pu agir sans risque pour lui-même. Quelle infraction pénale risque-t-il ?", [
-    { text: "La non-assistance à personne en danger (article 223-6 du Code pénal), punie de 5 ans d'emprisonnement et 75 000 € d'amende", correct: true },
+    { text: "La non-assistance à personne en danger", correct: true },
     { text: "Un simple défaut d'assurance, sanctionné par une amende de 3 750 €", correct: false },
     { text: "Aucune infraction s'il n'est pas responsable de l'accident", correct: false },
     { text: "Une contravention de 4e classe uniquement", correct: false },
@@ -6277,7 +6277,7 @@ export const QUESTIONS = [
     { text: "Dès le premier jour d'ITT, sans seuil intermédiaire", correct: false },
   ], "La loi distingue deux niveaux : les blessures routières avec ITT inférieure à 3 mois sont punies de 3 ans d'emprisonnement et 45 000 € d'amende, tandis qu'une ITT supérieure à 3 mois porte la peine à 5 ans d'emprisonnement et 75 000 € d'amende.", { difficulty: "difficile" }),
   q("secours", "Un conducteur impliqué dans un accident corporel doit se soumettre à un examen médical d'aptitude à la conduite dans quel délai, lorsque son état laisse présumer une incompatibilité avec la conduite ?", [
-    { text: "72 heures à compter de l'accident, ou à compter du moment où son état de santé le permet", correct: true },
+    { text: "72 heures, ou dès que son état le permet", correct: true },
     { text: "30 jours, délai standard pour tout examen médical lié au permis", correct: false },
     { text: "Immédiatement sur les lieux de l'accident, sans délai possible", correct: false },
     { text: "Aucun délai n'est fixé par la loi, l'examen restant facultatif", correct: false },
@@ -6325,7 +6325,7 @@ export const QUESTIONS = [
     { text: "Prendre des photos de la scène pour le constat avant toute autre action", correct: false },
   ], "La méthode « protéger, alerter, secourir » impose de sécuriser la zone en premier lieu (signalisation, mise à l'abri des personnes) afin d'éviter un suraccident, avant même d'alerter les secours ou d'intervenir directement.", { difficulty: "difficile" }),
   q("secours", "Déplacer une victime consciente et sans signe de détresse vitale immédiatement après un accident est-il recommandé, en l'absence de danger immédiat (incendie, sur-accident) ?", [
-    { text: "Non, il est préférable de ne pas la mobiliser inutilement, notamment en cas de suspicion de traumatisme du dos ou du cou", correct: true },
+    { text: "Non, il vaut mieux ne pas la mobiliser", correct: true },
     { text: "Oui, il faut systématiquement l'éloigner du véhicule accidenté par précaution", correct: false },
     { text: "Oui, mais uniquement si elle se plaint de douleurs", correct: false },
     { text: "Cela n'a aucune importance tant que la victime reste consciente", correct: false },
@@ -6361,7 +6361,7 @@ export const QUESTIONS = [
     { text: "Une défaillance mineure sans conséquence sur la validité du contrôle", correct: false },
   ], "Une usure des pneus sous 1,6 mm constitue une défaillance majeure au contrôle technique, imposant une contre-visite dans un délai de deux mois, le véhicule ne pouvant continuer à circuler normalement sans remise en conformité.", { difficulty: "difficile" }),
   q("mecanique", "Un pneu présentant une hernie ou une déformation visible sur le flanc est-il considéré comme conforme, même si sa profondeur de sculpture est supérieure à 1,6 mm ?", [
-    { text: "Non, une hernie constitue un défaut structurel du pneu, indépendant de l'usure de la bande de roulement", correct: true },
+    { text: "Non, une hernie est un défaut structurel du pneu", correct: true },
     { text: "Oui, seule la profondeur de sculpture est prise en compte par la réglementation", correct: false },
     { text: "Non, mais uniquement si la hernie dépasse 5 centimètres de diamètre", correct: false },
     { text: "Oui, tant que le pneu conserve sa pression nominale", correct: false },
@@ -6379,7 +6379,7 @@ export const QUESTIONS = [
     { text: "Non, seuls les véhicules de plus de 10 places sont concernés par cette obligation", correct: false },
   ], "L'avertisseur sonore fait partie des équipements obligatoires vérifiés au contrôle technique : tout véhicule à moteur doit en être équipé et il doit être fonctionnel, son usage étant néanmoins réglementé (interdiction en agglomération sauf danger immédiat).", { difficulty: "difficile" }),
   q("mecanique", "L'usage du klaxon (avertisseur sonore) en agglomération est-il autorisé en toutes circonstances ?", [
-    { text: "Non, il n'est autorisé qu'en cas de danger immédiat, hors agglomération son usage étant plus largement toléré", correct: true },
+    { text: "Non, il n'est autorisé qu'en cas de danger immédiat", correct: true },
     { text: "Oui, sans aucune restriction, à toute heure du jour et de la nuit", correct: false },
     { text: "Non, il est totalement interdit en agglomération, même en cas de danger", correct: false },
     { text: "Oui, mais uniquement entre 8h et 20h", correct: false },
@@ -6397,31 +6397,31 @@ export const QUESTIONS = [
     { text: "Une amende automatique de 135 € appliquée directement par le centre de contrôle", correct: false },
   ], "Contrairement à une défaillance majeure qui laisse un délai de 2 mois avant contre-visite, une défaillance critique (danger immédiat, notamment sur le système de freinage) peut justifier une restriction de circulation dès le jour même du contrôle.", { difficulty: "difficile" }),
   q("mecanique", "Les plaquettes de frein avant s'usent-elles généralement plus vite que les plaquettes arrière sur un véhicule à traction avant ?", [
-    { text: "Oui, car le freinage sollicite davantage l'essieu avant qui supporte un report de charge lors du freinage", correct: true },
+    { text: "Oui, car le freinage sollicite davantage l'essieu avant", correct: true },
     { text: "Non, l'usure est strictement identique sur les quatre roues", correct: false },
     { text: "Non, les plaquettes arrière s'usent plus vite car elles freinent en dernier", correct: false },
     { text: "Cela dépend uniquement de la marque du véhicule, sans logique mécanique générale", correct: false },
   ], "Lors du freinage, le transfert de masse vers l'avant du véhicule augmente la charge sur les roues avant, qui fournissent donc l'essentiel de l'effort de freinage : les plaquettes avant s'usent en conséquence plus rapidement que les arrière.", { difficulty: "difficile" }),
   q("mecanique", "Les rétroviseurs extérieurs sont-ils un équipement obligatoire vérifié au contrôle technique ?", [
-    { text: "Oui, leur présence, leur fixation et leur état sont contrôlés, tout comme le rétroviseur intérieur", correct: true },
+    { text: "Oui, leur présence et leur état sont contrôlés", correct: true },
     { text: "Non, seul le rétroviseur intérieur est vérifié au contrôle technique", correct: false },
     { text: "Non, les rétroviseurs ne font l'objet d'aucune vérification réglementaire", correct: false },
     { text: "Oui, mais uniquement sur les véhicules utilitaires", correct: false },
   ], "Le contrôle technique vérifie la présence, la fixation et le bon état des rétroviseurs extérieurs et intérieur, éléments essentiels de la visibilité du conducteur et donc de la sécurité routière.", { difficulty: "difficile" }),
   q("mecanique", "L'insertion de clous ou d'éléments métalliques dans les sculptures d'un pneu (pneus cloutés) est-elle autorisée toute l'année en France ?", [
-    { text: "Non, elle n'est autorisée que pendant une période hivernale définie et dans certaines zones, sauf exceptions", correct: true },
+    { text: "Non, seulement pendant une période hivernale définie", correct: true },
     { text: "Oui, sans restriction de période ni de zone géographique", correct: false },
     { text: "Non, elle est totalement interdite en toutes circonstances en France", correct: false },
     { text: "Oui, mais uniquement sur les véhicules à quatre roues motrices", correct: false },
   ], "L'article R314-3 encadre strictement l'usage des pneus cloutés, autorisé uniquement durant une période hivernale définie chaque année par arrêté et sur certaines zones, en dehors desquelles leur usage est interdit.", { difficulty: "difficile" }),
   q("mecanique", "Le liquide de frein doit-il être remplacé périodiquement même s'il n'a jamais atteint le niveau minimal du réservoir ?", [
-    { text: "Oui, car il absorbe l'humidité au fil du temps, ce qui abaisse sa température d'ébullition et réduit l'efficacité du freinage", correct: true },
+    { text: "Oui, car il absorbe l'humidité avec le temps", correct: true },
     { text: "Non, tant que le niveau reste correct, aucun remplacement n'est nécessaire", correct: false },
     { text: "Non, le liquide de frein ne se dégrade jamais avec le temps", correct: false },
     { text: "Oui, mais uniquement tous les 10 ans, indépendamment du kilométrage", correct: false },
   ], "Le liquide de frein est hygroscopique : il absorbe progressivement l'humidité de l'air, ce qui abaisse son point d'ébullition et peut provoquer une perte d'efficacité du freinage (effet vapor-lock), d'où une préconisation de remplacement périodique (généralement tous les 2 ans).", { difficulty: "difficile" }),
   q("mecanique", "Les feux de croisement doivent-ils être allumés de jour dans certaines circonstances prévues par le Code de la route, indépendamment de tout équipement automatique ?", [
-    { text: "Oui, notamment en cas de visibilité insuffisante liée aux conditions atmosphériques (brouillard, forte pluie)", correct: true },
+    { text: "Oui, notamment en cas de brouillard ou de forte pluie", correct: true },
     { text: "Non, l'allumage de jour reste toujours facultatif quelle que soit la météo", correct: false },
     { text: "Oui, mais uniquement pour les véhicules de plus de 10 ans", correct: false },
     { text: "Non, seuls les feux de jour à LED intégrés dispensent de toute obligation", correct: false },
@@ -6433,7 +6433,7 @@ export const QUESTIONS = [
     { text: "Non, seule la distance parcourue est limitée, pas la vitesse", correct: false },
   ], "Une roue de secours temporaire (galette), plus étroite et non conçue pour un usage prolongé, impose généralement une limitation de vitesse à 80 km/h ainsi qu'une distance d'utilisation limitée, précisées par le constructeur.", { difficulty: "difficile" }),
   q("mecanique", "Le remplacement d'une courroie de distribution non respecté au-delà de l'intervalle préconisé par le constructeur expose principalement à quel risque mécanique majeur ?", [
-    { text: "La casse du moteur en cas de rupture de la courroie, potentiellement irréversible sur un moteur à soupapes non protégées", correct: true },
+    { text: "La casse du moteur", correct: true },
     { text: "Une simple perte de puissance progressive sans risque de casse", correct: false },
     { text: "Un risque uniquement électrique, sans lien avec le moteur", correct: false },
     { text: "Une usure accélérée des pneus uniquement", correct: false },
@@ -6457,7 +6457,7 @@ export const QUESTIONS = [
     { text: "Un tarif proportionnel à la puissance fiscale du véhicule", correct: false },
   ], "La vignette Crit'Air est délivrée au tarif unique d'environ 3 à 4 € frais de port inclus, quelle que soit la classe environnementale attribuée au véhicule (de Crit'Air 0 à Crit'Air 5).", { difficulty: "difficile" }),
   q("environnement", "L'éco-conduite recommande d'anticiper les ralentissements pour lever le pied plutôt que de freiner tardivement. Quel est le principal bénéfice environnemental de cette pratique ?", [
-    { text: "Elle permet une décélération en roue libre ou en frein moteur, réduisant la consommation de carburant sans perte d'énergie utile par le freinage", correct: true },
+    { text: "Elle réduit la consommation de carburant grâce au frein moteur", correct: true },
     { text: "Elle n'a aucun effet mesurable sur la consommation, seul l'entretien du véhicule comptant réellement", correct: false },
     { text: "Elle réduit uniquement l'usure des pneus, sans lien avec la consommation de carburant", correct: false },
     { text: "Elle n'améliore que le confort des passagers, sans bénéfice environnemental", correct: false },
@@ -6469,13 +6469,13 @@ export const QUESTIONS = [
     { text: "Exactement 10 %, quel que soit le type de trajet", correct: false },
   ], "Selon les estimations de l'ADEME, une conduite agressive (accélérations brusques, régimes moteur élevés, freinages tardifs) peut entraîner une surconsommation de carburant pouvant atteindre 40 % par rapport à une conduite souple et anticipative.", { difficulty: "difficile" }),
   q("environnement", "Le Conseil constitutionnel a censuré la suppression des ZFE le 21 mai 2026. Sur quel motif juridique cette censure repose-t-elle principalement ?", [
-    { text: "Un « cavalier législatif » : la mesure n'avait pas de lien suffisant avec le texte de loi dans lequel elle avait été insérée", correct: true },
+    { text: "Un « cavalier législatif » sans lien suffisant avec le texte de loi", correct: true },
     { text: "Une atteinte directe au principe constitutionnel de protection de l'environnement", correct: false },
     { text: "Un vice de forme lié à l'absence de vote du Sénat sur cette disposition", correct: false },
     { text: "Une contradiction avec le droit européen sur la qualité de l'air", correct: false },
   ], "La suppression des ZFE avait été ajoutée par amendement à un texte de simplification de la vie économique. Le Conseil constitutionnel a jugé ce lien insuffisant (cavalier législatif), motif purement procédural qui a entraîné la censure sans se prononcer sur le fond.", { difficulty: "difficile" }),
   q("environnement", "Le contrôle technique intègre-t-il une mesure des émissions polluantes pour les véhicules essence et diesel ?", [
-    { text: "Oui, un contrôle de la pollution (opacité des fumées pour le diesel, taux de CO pour l'essence) fait partie des points vérifiés", correct: true },
+    { text: "Oui, un contrôle de la pollution fait partie des points vérifiés", correct: true },
     { text: "Non, seule la sécurité mécanique est vérifiée, sans aucun contrôle environnemental", correct: false },
     { text: "Oui, mais uniquement pour les véhicules diesel, l'essence étant exemptée", correct: false },
     { text: "Non, ce contrôle n'existe que pour les véhicules utilitaires professionnels", correct: false },
@@ -6493,13 +6493,13 @@ export const QUESTIONS = [
     { text: "Il ne modifie que la tenue de route, sans lien avec la consommation", correct: false },
   ], "Un pneu sous-gonflé augmente la résistance au roulement, ce qui accroît l'effort du moteur pour maintenir la même vitesse et donc la consommation de carburant, tout en accélérant l'usure du pneu et en dégradant la tenue de route.", { difficulty: "difficile" }),
   q("environnement", "Le covoiturage régulier pour les trajets domicile-travail peut-il donner droit à une aide financière incitative de l'État ou des collectivités ?", [
-    { text: "Oui, une prime au covoiturage peut être versée aux conducteurs pour les premiers trajets effectués via une application labellisée", correct: true },
+    { text: "Oui, une prime peut être versée pour les premiers trajets", correct: true },
     { text: "Non, aucun dispositif d'aide n'existe en France pour le covoiturage", correct: false },
     { text: "Oui, mais uniquement pour les trajets de plus de 200 km", correct: false },
     { text: "Non, seule la voiture électrique bénéficie d'aides financières", correct: false },
   ], "Un dispositif de prime au covoiturage existe en France, versé par les plateformes labellisées aux conducteurs qui réalisent leurs premiers trajets de covoiturage, dans le cadre des politiques de réduction des émissions liées aux déplacements domicile-travail.", { difficulty: "difficile" }),
   q("environnement", "Le malus écologique applicable à l'achat d'un véhicule neuf est-il calculé en fonction de sa consommation de carburant ou de ses émissions de CO2 ?", [
-    { text: "De ses émissions de CO2 par kilomètre, mesurées selon le cycle d'homologation en vigueur", correct: true },
+    { text: "De ses émissions de CO2 par kilomètre", correct: true },
     { text: "De sa consommation de carburant exprimée en litres aux 100 km", correct: false },
     { text: "Uniquement de son poids, sans lien avec les émissions", correct: false },
     { text: "De sa puissance fiscale exprimée en chevaux uniquement", correct: false },
@@ -6511,7 +6511,7 @@ export const QUESTIONS = [
     { text: "Rétrograder le plus tôt possible avant chaque virage, indépendamment de la vitesse", correct: false },
   ], "L'éco-conduite préconise de passer les rapports supérieurs dès que possible et de rouler au régime moteur le plus bas compatible avec une conduite souple, le moteur consommant proportionnellement moins de carburant à bas régime pour une même vitesse.", { difficulty: "difficile" }),
   q("environnement", "La climatisation d'un véhicule a-t-elle un impact significatif sur la consommation de carburant, notamment en usage urbain à faible vitesse ?", [
-    { text: "Oui, elle peut augmenter la consommation de façon notable, l'effet étant proportionnellement plus marqué à faible vitesse", correct: true },
+    { text: "Oui, surtout à faible vitesse", correct: true },
     { text: "Non, la climatisation moderne n'a plus aucun impact sur la consommation", correct: false },
     { text: "Oui, mais uniquement sur autoroute à haute vitesse", correct: false },
     { text: "Non, seul le chauffage a un impact sur la consommation, pas la climatisation", correct: false },
@@ -6523,13 +6523,13 @@ export const QUESTIONS = [
     { text: "Non, seuls les professionnels peuvent bénéficier de cette conversion, jamais les particuliers", correct: false },
   ], "Depuis un décret de 2020, le rétrofit électrique est encadré juridiquement en France : des kits homologués permettent de convertir un véhicule thermique en véhicule électrique, avec mise à jour de la carte grise, sous réserve du respect de normes techniques strictes.", { difficulty: "difficile" }),
   q("environnement", "Le leasing social, dispositif visant à faciliter l'accès à un véhicule électrique pour les ménages modestes, cible principalement quel objectif de politique environnementale ?", [
-    { text: "Accélérer le renouvellement du parc automobile vers des véhicules moins polluants, notamment pour les personnes concernées par les restrictions ZFE", correct: true },
+    { text: "Accélérer le passage à des véhicules moins polluants", correct: true },
     { text: "Financer exclusivement l'achat de véhicules thermiques récents", correct: false },
     { text: "Subventionner uniquement les deux-roues motorisés électriques", correct: false },
     { text: "Remplacer intégralement le dispositif du bonus écologique classique pour tous les acheteurs", correct: false },
   ], "Le leasing social vise à rendre accessible la location d'un véhicule électrique à un coût réduit pour les ménages aux revenus modestes, notamment ceux résidant dans ou à proximité d'une ZFE et concernés par les restrictions de circulation des véhicules polluants.", { difficulty: "difficile" }),
   q("environnement", "Une accélération progressive plutôt que brutale au démarrage réduit-elle uniquement la consommation, ou a-t-elle un autre effet notable sur le véhicule ?", [
-    { text: "Elle réduit aussi l'usure mécanique (transmission, pneus, embrayage) en plus de la consommation de carburant", correct: true },
+    { text: "Elle réduit aussi l'usure mécanique", correct: true },
     { text: "Elle n'a aucun effet autre que la consommation de carburant", correct: false },
     { text: "Elle augmente l'usure des freins de façon disproportionnée", correct: false },
     { text: "Elle n'affecte que le confort sonore, sans lien mécanique", correct: false },
@@ -6541,37 +6541,37 @@ export const QUESTIONS = [
     { text: "750 € d'amende automatique, sans possibilité de minoration", correct: false },
   ], "L'article R412-1 sanctionne le non-port de la ceinture de sécurité par une contravention de 4e classe : 135 € d'amende forfaitaire (pouvant atteindre 750 € en cas de contestation rejetée) et un retrait de 3 points sur le permis du conducteur.", { difficulty: "difficile" }),
   q("securite", "Un enfant de moins de 10 ans doit-il obligatoirement être installé dans un système de retenue homologué (siège auto, réhausseur), sans exception ?", [
-    { text: "En principe oui, sauf exceptions prévues par la loi : morphologie adaptée à la ceinture, certificat médical d'exemption, ou transport en taxi", correct: true },
+    { text: "En principe oui, sauf quelques exceptions prévues par la loi", correct: true },
     { text: "Non, la ceinture de sécurité classique suffit dès l'âge de 6 ans dans tous les cas", correct: false },
     { text: "Oui, absolument sans aucune exception possible, quel que soit le contexte", correct: false },
     { text: "Non, cette obligation ne s'applique qu'aux trajets de plus de 50 km", correct: false },
   ], "L'article R412-2 impose un système de retenue homologué pour tout enfant de moins de 10 ans, avec des exceptions limitées : morphologie rendant la ceinture adaptée, certificat médical d'exemption, ou transport dans un taxi ou un véhicule de transport en commun.", { difficulty: "difficile" }),
   q("securite", "Dans un véhicule dont un siège n'est pas équipé de ceinture de sécurité, un enfant de moins de 3 ans peut-il y être transporté ?", [
-    { text: "Non, il est formellement interdit de transporter un enfant de moins de 3 ans sur un siège dépourvu de ceinture de sécurité", correct: true },
+    { text: "Non, c'est formellement interdit", correct: true },
     { text: "Oui, à condition d'être tenu fermement par un adulte assis à ses côtés", correct: false },
     { text: "Oui, sans restriction particulière, la présence d'un adulte suffisant", correct: false },
     { text: "Non, cette interdiction ne concerne que les enfants de moins d'un an", correct: false },
   ], "Le Code de la route interdit formellement de transporter un enfant de moins de 3 ans sur un siège non équipé de ceinture de sécurité, quelle que soit la présence d'un adulte à proximité.", { difficulty: "difficile" }),
   q("securite", "Un stationnement qualifié de « dangereux » (article R417-9), par exemple juste après un virage sans visibilité, est-il sanctionné de la même façon qu'un stationnement gênant classique ?", [
-    { text: "Non, il est plus sévèrement sanctionné : 135 € d'amende et un retrait de 3 points, contrairement au stationnement gênant qui ne retire aucun point", correct: true },
+    { text: "Non, il est plus sévèrement sanctionné : 135 € et un retrait de 3 points", correct: true },
     { text: "Oui, la sanction est strictement identique dans les deux cas : 35 € sans retrait de points", correct: false },
     { text: "Non, il est moins sanctionné, car considéré comme une simple gêne temporaire", correct: false },
     { text: "Oui, les deux infractions entraînent systématiquement la mise en fourrière", correct: false },
   ], "Contrairement au stationnement gênant (35 €, sans point) ou très gênant (135 €, sans point), le stationnement dangereux au sens de l'article R417-9 constitue une mise en danger caractérisée et entraîne un retrait de 3 points en plus de l'amende de 135 €.", { difficulty: "difficile" }),
   q("securite", "Le chargement d'un véhicule dépassant l'aplomb arrière doit être signalé par un dispositif spécifique dès quel dépassement ?", [
-    { text: "Dès que le chargement dépasse d'un mètre l'aplomb arrière du véhicule, un panneau ou dispositif de signalisation devient obligatoire", correct: true },
+    { text: "Dès qu'il dépasse d'un mètre l'aplomb arrière", correct: true },
     { text: "Dès le moindre centimètre de dépassement, sans aucune tolérance", correct: false },
     { text: "Uniquement au-delà de 3 mètres de dépassement", correct: false },
     { text: "Aucune signalisation n'est jamais exigée quel que soit le dépassement", correct: false },
   ], "Lorsqu'un chargement dépasse d'un mètre ou plus l'aplomb arrière du véhicule, la réglementation impose la pose d'un dispositif de signalisation (panneau, flamme ou dispositif réfléchissant) pour avertir les autres usagers.", { difficulty: "difficile" }),
   q("securite", "Un conducteur transporte une charge non arrimée qui se détache et cause un accident. Sa responsabilité pénale peut-elle être engagée même sans intention de nuire ?", [
-    { text: "Oui, un défaut d'arrimage causant un dommage à autrui peut engager la responsabilité pénale du conducteur pour blessures ou homicide involontaires", correct: true },
+    { text: "Oui, pour blessures ou homicide involontaires", correct: true },
     { text: "Non, seule une intention de nuire clairement établie permettrait d'engager sa responsabilité pénale", correct: false },
     { text: "Non, seule une responsabilité civile (indemnisation) peut être recherchée, jamais pénale", correct: false },
     { text: "Oui, mais uniquement si le véhicule est un poids lourd professionnel", correct: false },
   ], "Un défaut d'arrimage relève de la négligence ou de l'imprudence : s'il cause un accident corporel, la responsabilité pénale du conducteur peut être engagée pour blessures ou homicide involontaires, indépendamment de toute intention de nuire.", { difficulty: "difficile" }),
   q("securite", "Le port du gilet de haute visibilité est-il obligatoire uniquement en cas de panne, ou également dans d'autres circonstances prévues par le Code de la route ?", [
-    { text: "Il est obligatoire dès que le conducteur ou un passager doit sortir du véhicule immobilisé sur la chaussée ou ses abords de nuit ou par visibilité insuffisante", correct: true },
+    { text: "Il est obligatoire pour sortir du véhicule immobilisé de nuit ou par mauvaise visibilité", correct: true },
     { text: "Il n'est obligatoire qu'en cas de panne sur autoroute, jamais sur route ordinaire", correct: false },
     { text: "Il n'est jamais obligatoire, seul le triangle de signalisation l'étant", correct: false },
     { text: "Il est obligatoire uniquement pour le conducteur, jamais pour les passagers", correct: false },
@@ -6583,7 +6583,7 @@ export const QUESTIONS = [
     { text: "Aucun des deux n'est sanctionné si le passager est assis à l'arrière du véhicule", correct: false },
   ], "Pour un passager majeur, c'est lui-même qui est sanctionné en cas de non-port de la ceinture. En revanche, si le passager non attaché a moins de 18 ans, c'est le conducteur qui devient responsable et encourt la sanction.", { difficulty: "difficile" }),
   q("securite", "Un siège auto pour enfant doit-il obligatoirement être installé dos à la route jusqu'à un certain âge ou une certaine taille ?", [
-    { text: "Oui, la réglementation impose l'installation dos à la route au minimum jusqu'à ce que l'enfant atteigne l'âge ou le poids fixé par l'homologation du siège (généralement autour de 15 mois selon les normes actuelles)", correct: true },
+    { text: "Oui, au minimum jusqu'à l'âge ou au poids fixé par l'homologation du siège", correct: true },
     { text: "Non, l'installation face à la route est autorisée dès la naissance sans restriction", correct: false },
     { text: "Oui, mais uniquement jusqu'à l'âge de 3 mois", correct: false },
     { text: "Non, cette orientation est une simple recommandation sans valeur réglementaire", correct: false },
@@ -6595,37 +6595,37 @@ export const QUESTIONS = [
     { text: "La distance n'a aucune importance tant que le triangle est visible", correct: false },
   ], "Le triangle de présignalisation doit être placé à une distance suffisante (généralement autour de 30 mètres, davantage sur autoroute) pour permettre aux autres usagers d'anticiper la présence du véhicule immobilisé, en tenant compte de la visibilité et de la vitesse de la voie.", { difficulty: "difficile" }),
   q("securite", "Le fait de circuler avec un chargement qui masque partiellement les feux arrière ou la plaque d'immatriculation constitue-t-il une infraction distincte du défaut d'arrimage ?", [
-    { text: "Oui, le masquage des feux ou de la plaque est une infraction spécifique, indépendante de la question de l'arrimage du chargement", correct: true },
+    { text: "Oui, c'est une infraction distincte", correct: true },
     { text: "Non, il s'agit exactement de la même infraction que le défaut d'arrimage", correct: false },
     { text: "Non, aucune sanction n'est prévue tant que le chargement lui-même est bien arrimé", correct: false },
     { text: "Oui, mais uniquement si le masquage dépasse 50 % de la surface du feu", correct: false },
   ], "Le Code de la route sanctionne séparément le fait de circuler avec une plaque d'immatriculation ou des feux masqués, rendus illisibles ou peu visibles, qu'il s'agisse d'un défaut d'entretien ou d'un chargement mal positionné.", { difficulty: "difficile" }),
   q("securite", "Une remorque tractée par un véhicule léger doit-elle obligatoirement être équipée de feux de freinage et de clignotants fonctionnels ?", [
-    { text: "Oui, dès lors que la remorque est attelée et circule sur la voie publique, ses feux doivent être fonctionnels et synchronisés avec ceux du véhicule tracteur", correct: true },
+    { text: "Oui, dès lors que la remorque circule sur la voie publique", correct: true },
     { text: "Non, seuls les feux de position arrière sont obligatoires sur une remorque", correct: false },
     { text: "Non, l'obligation ne concerne que les remorques de plus de 750 kg", correct: false },
     { text: "Oui, mais uniquement pour une circulation de nuit", correct: false },
   ], "Toute remorque attelée à un véhicule doit être équipée de feux de position, de freinage et de clignotants fonctionnels, correctement synchronisés avec ceux du véhicule tracteur, quelle que soit sa charge et l'heure de circulation.", { difficulty: "difficile" }),
   q("securite", "Un conducteur transportant des animaux domestiques dans son véhicule doit veiller à ce que ceux-ci :", [
-    { text: "Ne puissent pas gêner sa conduite ni compromettre la sécurité, un dispositif de retenue (cage, grille, harnais) étant recommandé voire exigé selon les cas", correct: true },
+    { text: "Ne puissent pas gêner sa conduite", correct: true },
     { text: "Restent obligatoirement dans le coffre, quelle que soit la taille du véhicule", correct: false },
     { text: "N'aient aucune restriction particulière, le Code de la route ne concernant pas les animaux", correct: false },
     { text: "Soient systématiquement tenus en laisse par un passager pendant tout le trajet", correct: false },
   ], "Le Code de la route impose que rien ne puisse gêner les mouvements du conducteur ou compromettre la sécurité : un animal domestique doit donc être maintenu par un dispositif adapté (cage, grille de séparation, harnais de sécurité) pour éviter tout risque en cas de freinage ou d'accident.", { difficulty: "difficile" }),
   q("securite", "Le port du casque est-il obligatoire pour le conducteur et le passager d'un cyclomoteur ou d'une motocyclette, quelle que soit la cylindrée ?", [
-    { text: "Oui, sans exception liée à la cylindrée, dès lors qu'il s'agit d'un deux-roues motorisé", correct: true },
+    { text: "Oui, sans exception liée à la cylindrée", correct: true },
     { text: "Non, uniquement au-delà de 125 cm3 de cylindrée", correct: false },
     { text: "Non, uniquement hors agglomération", correct: false },
     { text: "Oui, mais uniquement pour le conducteur, jamais pour le passager", correct: false },
   ], "Le port du casque homologué est obligatoire pour le conducteur et tout passager d'un deux-roues motorisé, quelle que soit la cylindrée du véhicule (y compris les cyclomoteurs de faible puissance) et le lieu de circulation.", { difficulty: "difficile" }),
   q("securite", "Une charge dépassant latéralement le gabarit du véhicule de plus de 20 centimètres de chaque côté nécessite-t-elle une signalisation ou une autorisation particulière ?", [
-    { text: "Oui, un dépassement latéral significatif impose une signalisation spécifique, voire une autorisation de transport exceptionnel au-delà de certains seuils", correct: true },
+    { text: "Oui, une signalisation spécifique, voire une autorisation de transport", correct: true },
     { text: "Non, aucun seuil de dépassement latéral n'est réglementé en France", correct: false },
     { text: "Oui, mais uniquement pour les véhicules agricoles", correct: false },
     { text: "Non, seul le dépassement à l'arrière du véhicule est réglementé", correct: false },
   ], "Le dépassement latéral d'un chargement au-delà des limites de gabarit autorisées impose une signalisation adaptée et, au-delà de certains seuils, une autorisation de transport exceptionnel délivrée par les autorités compétentes.", { difficulty: "difficile" }),
   q("securite", "Un airbag frontal déployé lors d'un choc peut-il être dangereux pour un enfant installé dans un siège auto orienté dos à la route à l'avant du véhicule ?", [
-    { text: "Oui, c'est pourquoi il est formellement interdit d'installer un siège dos à la route sur un siège passager avant équipé d'un airbag actif non désactivé", correct: true },
+    { text: "Oui, il faut donc désactiver l'airbag avant d'installer ce siège", correct: true },
     { text: "Non, l'airbag frontal ne présente aucun risque particulier pour un siège orienté dos à la route", correct: false },
     { text: "Oui, mais uniquement si l'enfant a plus de 2 ans", correct: false },
     { text: "Non, cette interdiction ne concerne que les airbags latéraux, jamais les airbags frontaux", correct: false },
@@ -6643,13 +6643,13 @@ export const QUESTIONS = [
     { text: "Aucune sanction spécifique, la piste cyclable n'étant pas mentionnée par le Code de la route", correct: false },
   ], "Depuis le décret du 2 juillet 2015, le stationnement sur une bande ou piste cyclable est qualifié de stationnement très gênant (article R417-11) et sanctionné par une amende forfaitaire de 135 €, sans retrait de points.", { difficulty: "difficile" }),
   q("divers", "Un stationnement gênant peut-il, dans certaines zones touristiques, être requalifié en stationnement « abusif » ?", [
-    { text: "Oui, si le véhicule n'est pas déplacé dans les deux heures suivant le procès-verbal initial pour stationnement gênant", correct: true },
+    { text: "Oui, s'il n'est pas déplacé dans les deux heures suivant le procès-verbal", correct: true },
     { text: "Non, ces deux notions sont totalement indépendantes l'une de l'autre", correct: false },
     { text: "Oui, mais uniquement pour les véhicules de moins de 3,5 tonnes", correct: false },
     { text: "Non, la requalification n'existe que pour le stationnement dangereux", correct: false },
   ], "L'article R417-13 permet, dans les zones touristiques, de requalifier un stationnement gênant en stationnement abusif si le véhicule concerné (bus, camping-car, caravane, véhicule avec remorque) n'est pas déplacé dans les deux heures suivant la contravention initiale.", { difficulty: "difficile" }),
   q("divers", "Le délit de fuite, défini à l'article L231-1 du Code de la route et 434-10 du Code pénal, s'applique-t-il uniquement en cas d'accident corporel ?", [
-    { text: "Non, il s'applique dès qu'un dommage matériel ou corporel, même léger, résulte de l'accident et que le conducteur tente d'échapper à sa responsabilité", correct: true },
+    { text: "Non, un simple dommage matériel suffit", correct: true },
     { text: "Oui, il ne concerne que les accidents ayant causé des blessures ou un décès", correct: false },
     { text: "Non, il s'applique même en l'absence de tout dommage, dès lors qu'un accident a eu lieu", correct: false },
     { text: "Oui, mais uniquement si un piéton est impliqué dans l'accident", correct: false },
@@ -6661,7 +6661,7 @@ export const QUESTIONS = [
     { text: "Une simple amende de 3 750 €, sans peine de prison possible", correct: false },
   ], "L'article L231-1 du Code de la route, renvoyant à l'article 434-10 du Code pénal, punit le délit de fuite de 3 ans d'emprisonnement et 75 000 € d'amende ; ces peines peuvent être doublées en cas de blessures graves ou de décès de la victime.", { difficulty: "difficile" }),
   q("divers", "Le refus de remplir un constat amiable après un accrochage constitue-t-il, à lui seul, un délit de fuite ?", [
-    { text: "Non, le constat amiable n'est pas obligatoire et son refus seul ne caractérise pas un délit de fuite, contrairement au fait de quitter les lieux sans se faire connaître", correct: true },
+    { text: "Non, le refus seul ne caractérise pas un délit de fuite", correct: true },
     { text: "Oui, tout refus de constat amiable est automatiquement assimilé à un délit de fuite", correct: false },
     { text: "Oui, mais uniquement si l'autre conducteur porte plainte dans les 24 heures", correct: false },
     { text: "Non, mais il entraîne systématiquement un retrait de 6 points", correct: false },
@@ -6679,13 +6679,13 @@ export const QUESTIONS = [
     { text: "1 500 €, sans possibilité de minoration ou de majoration", correct: false },
   ], "L'article L324-2 prévoit une amende forfaitaire délictuelle de 500 € pour le défaut d'assurance, réductible à 400 € en cas de paiement rapide, ou majorée à 1 000 € en cas de retard — un montant très inférieur au plafond judiciaire de 3 750 € encouru en cas de poursuite classique ou de récidive.", { difficulty: "difficile" }),
   q("divers", "Sur autoroute, la bande d'arrêt d'urgence peut-elle être utilisée en tant que voie de circulation temporaire lors de certaines périodes de forte affluence ?", [
-    { text: "Oui, certaines sections peuvent être ouvertes temporairement à la circulation lors de pics de trafic, sur décision et signalisation spécifique des autorités", correct: true },
+    { text: "Oui, certaines sections peuvent être ouvertes temporairement", correct: true },
     { text: "Non, la bande d'arrêt d'urgence ne peut jamais servir à la circulation, quelle que soit la situation", correct: false },
     { text: "Oui, mais uniquement pour les véhicules de transport en commun", correct: false },
     { text: "Non, sauf en cas d'accident bloquant totalement les voies de circulation normales", correct: false },
   ], "Dans certaines zones à fort trafic, des dispositifs de « voie dynamique » permettent d'ouvrir temporairement la bande d'arrêt d'urgence à la circulation lors de pics d'affluence, sous réserve d'une signalisation lumineuse spécifique l'autorisant explicitement.", { difficulty: "difficile" }),
   q("divers", "Un conducteur emprunte la bande d'arrêt d'urgence pour doubler une file de véhicules ralentis par un bouchon, en l'absence de toute autorisation de voie dynamique. Que risque-t-il ?", [
-    { text: "Une amende et un retrait de points pour circulation sur une voie interdite à la circulation normale, la bande d'arrêt d'urgence étant réservée aux cas d'urgence", correct: true },
+    { text: "Une amende et un retrait de points", correct: true },
     { text: "Aucune sanction tant qu'il ne cause pas d'accident", correct: false },
     { text: "Une simple mise en garde verbale en cas de contrôle, sans amende", correct: false },
     { text: "Une amende uniquement, sans retrait de points, car aucune vitesse excessive n'est en cause", correct: false },
@@ -6697,13 +6697,13 @@ export const QUESTIONS = [
     { text: "Un délit puni d'une peine de prison", correct: false },
   ], "Occuper sans titre un emplacement réservé aux personnes handicapées est qualifié de stationnement très gênant (NATINF spécifique rattaché à l'article R417-11), sanctionné par une amende forfaitaire de 135 €.", { difficulty: "difficile" }),
   q("divers", "Sur autoroute, l'arrêt sur la chaussée (hors bande d'arrêt d'urgence) pour un motif autre qu'une urgence absolue est-il autorisé ?", [
-    { text: "Non, il est strictement interdit et particulièrement dangereux, l'arrêt n'étant toléré que sur la bande d'arrêt d'urgence ou aux aires prévues à cet effet", correct: true },
+    { text: "Non, il y est strictement interdit et dangereux", correct: true },
     { text: "Oui, à condition d'allumer ses feux de détresse", correct: false },
     { text: "Oui, pendant une durée maximale de 5 minutes", correct: false },
     { text: "Non, sauf entre 22h et 6h où l'arrêt est toléré", correct: false },
   ], "L'arrêt sur la chaussée d'autoroute est interdit en dehors d'une urgence absolue : seuls la bande d'arrêt d'urgence, les aires de repos ou de service sont prévus pour s'arrêter, l'arrêt sur une voie de circulation exposant à un risque de suraccident majeur.", { difficulty: "difficile" }),
   q("divers", "En cas de défaut d'assurance constaté lors d'un contrôle routier, comment les forces de l'ordre peuvent-elles détecter l'infraction sans même arrêter le conducteur ?", [
-    { text: "Par croisement automatique des plaques d'immatriculation avec le Fichier des Véhicules Assurés (FVA) via les radars", correct: true },
+    { text: "Par lecture des plaques et croisement avec le fichier des assurés", correct: true },
     { text: "Uniquement par un contrôle physique manuel des papiers du véhicule", correct: false },
     { text: "Le défaut d'assurance ne peut jamais être détecté sans un contrôle routier direct", correct: false },
     { text: "Uniquement en cas d'accident impliquant le véhicule non assuré", correct: false },
@@ -6721,13 +6721,13 @@ export const QUESTIONS = [
     { text: "Oui, mais uniquement si un camion de livraison est présent au même moment", correct: false },
   ], "Un emplacement de livraison n'est réservé aux véhicules de livraison que pendant les horaires affichés sur le panonceau ; en dehors de ces plages, y stationner sans y être autorisé constitue un stationnement gênant classique.", { difficulty: "difficile" }),
   q("divers", "Sur autoroute, le dépassement par la droite est-il autorisé lorsque la circulation se fait par files parallèles en cas de fort trafic ?", [
-    { text: "Oui, dans cette configuration spécifique de circulation dense en files parallèles, le dépassement par la droite est toléré", correct: true },
+    { text: "Oui, il est toléré dans cette situation", correct: true },
     { text: "Non, le dépassement par la droite reste interdit en toute circonstance sur autoroute", correct: false },
     { text: "Oui, mais uniquement pour les véhicules prioritaires", correct: false },
     { text: "Non, sauf si la file de gauche est totalement à l'arrêt", correct: false },
   ], "L'interdiction générale de dépasser par la droite comporte une exception reconnue lorsque la circulation s'effectue par files parallèles en raison d'un trafic dense, situation où chaque file progresse à son propre rythme sans que cela constitue un dépassement irrégulier.", { difficulty: "difficile" }),
   q("divers", "Un véhicule tombé en panne sur autoroute doit être signalé et déplacé. Si le conducteur ne peut pas le déplacer lui-même, que doit-il faire en priorité pour sa sécurité ?", [
-    { text: "Évacuer le véhicule par la droite, se mettre à l'abri derrière les glissières de sécurité, et utiliser une borne d'appel d'urgence orange", correct: true },
+    { text: "Évacuer par la droite, se mettre derrière la glissière et appeler depuis une borne", correct: true },
     { text: "Rester dans le véhicule en panne avec les warnings allumés en attendant une dépanneuse", correct: false },
     { text: "Marcher sur la bande d'arrêt d'urgence en sens inverse de la circulation pour chercher de l'aide", correct: false },
     { text: "Déposer immédiatement un triangle sur la voie de circulation la plus proche du véhicule", correct: false },
