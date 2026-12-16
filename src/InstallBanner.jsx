@@ -160,9 +160,9 @@ export default function InstallBanner() {
       <button className="cdr-install__close" onClick={close} aria-label="Fermer">
         ×
       </button>
-      <p className="cdr-install__title">Garde le Code sous la main</p>
+      <p className="cdr-install__title">Appli disponible sur iOS et Android</p>
       <p className="cdr-install__text">
-        Ajoute-le à ton écran d'accueil, il s'ouvrira comme une appli.
+        Gratuite, sans passer par l'App Store ni le Play Store.
       </p>
       {platform === "android" && canPrompt ? (
         <button className="cdr-install__cta" onClick={install}>
@@ -200,7 +200,8 @@ const css = `
 .cdr-install .cdr-install__title {
   padding-right: 40px;
   font-family: Sora, Manrope, system-ui, sans-serif;
-  font-size: 17px;
+  font-size: 16px;
+  line-height: 1.3;
   font-weight: 700;
 }
 .cdr-install .cdr-install__text { margin-top: 4px; color: #E6DCF5; }
