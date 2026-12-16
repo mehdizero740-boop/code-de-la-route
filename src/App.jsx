@@ -215,6 +215,35 @@ function NewPasswordScreen({ onDone }) {
   );
 }
 
+/* ---------- Confirmation avant de se déconnecter ---------- */
+function LogoutDialog({ cloud, onCancel, onConfirm }) {
+  const ref = useRef(null);
+  useEffect(() => { ref.current?.showModal(); }, []);
+
+  return (
+    <dialog
+      ref={ref}
+      className="confirm-dialog"
+      aria-labelledby="logout-title"
+      onCancel={(e) => { e.preventDefault(); onCancel(); }}
+      onClick={(e) => { if (e.target === ref.current) onCancel(); }}
+    >
+      <div className="confirm-dialog-body">
+        <h2 id="logout-title">Êtes-vous sûr de vouloir vous déconnecter ?</h2>
+        <p>
+          {cloud
+            ? "Votre progression reste enregistrée dans votre compte. Vous la retrouverez en vous reconnectant."
+            : "La progression de ce profil sera effacée de cet appareil."}
+        </p>
+        <div className="confirm-dialog-actions">
+          <button className="btn-ghost" onClick={onCancel} autoFocus>Annuler</button>
+          <button className="btn-danger" onClick={onConfirm}>Se déconnecter</button>
+        </div>
+      </div>
+    </dialog>
+  );
+}
+
 function ProfileBar({ profile, mastery, readiness, onLocalProfile, onCloudDone, onOpenProgress, onLogout }) {
 
   const [open, setOpen] = useState(false);
@@ -263,7 +292,11 @@ function ProfileBar({ profile, mastery, readiness, onLocalProfile, onCloudDone, 
             {mastery.attempted > 0 && (
         <span className="readiness-pill" title={readiness.message}>🎯 {readiness.pct}% prêt·e</span>
       )}
-           <button className="profile-logout" onClick={onLogout} title="Se déconnecter" aria-label="Se déconnecter">⤴</button>
+           <button className="profile-logout" onClick={onLogout} title="Se déconnecter" aria-label="Se déconnecter">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M15 8l4 4-4 4M19 12H9" />
+            </svg>
+          </button>
 
     </div>
   );
@@ -1130,7 +1163,10 @@ export default function App() {
     setProfile(p);
   }, []);
 
+  const [confirmLogout, setConfirmLogout] = useState(false);
+  const askLogout = useCallback(() => setConfirmLogout(true), []);
   const logout = useCallback(() => {
+    setConfirmLogout(false);
     signOutProfile(profile);
     setProfile(null);
     setStats({});
@@ -1171,7 +1207,7 @@ export default function App() {
           onCloudDone={handleCloudDone}
                onOpenProgress={() => setScreen("progress")}
           onStartDifficulty={startDifficulty}
-          onLogout={logout}
+          onLogout={askLogout}
           onOpenLegal={() => setScreen("legal")}
         />
       )}
@@ -1201,7 +1237,7 @@ export default function App() {
         />
       )}
       {screen === "progress" && (
-            <Progress profile={profile} stats={stats} readiness={readiness} badges={badges} onHome={() => setScreen("home")} onLogout={logout} />
+            <Progress profile={profile} stats={stats} readiness={readiness} badges={badges} onHome={() => setScreen("home")} onLogout={askLogout} />
 
 
       )}
@@ -1210,6 +1246,9 @@ export default function App() {
       )}
       {screen === "results" && (
         <Results result={result} profile={profile} onRestart={() => setScreen("home")} onHome={() => setScreen("home")} onOpenProgress={() => setScreen("progress")} />
+      )}
+      {confirmLogout && profile && (
+        <LogoutDialog cloud={profile.cloud} onCancel={() => setConfirmLogout(false)} onConfirm={logout} />
       )}
     </div>
   );
