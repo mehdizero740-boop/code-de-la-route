@@ -62,6 +62,17 @@ function ShareIcon() {
   );
 }
 
+// Dessins génériques : caméra en pastille (iPhone) ou en point (Android).
+function PhoneIcon({ kind }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="5.5" y="2" width="13" height="20" rx={kind === "ios" ? 3.5 : 2} />
+      {kind === "ios" ? <path d="M10.5 5.5h3" /> : <path d="M12 5.5h.01" />}
+      <path d="M12 9.5v6M9.5 13l2.5 2.5 2.5-2.5" />
+    </svg>
+  );
+}
+
 function Steps({ platform }) {
   if (platform === "ios") {
     return (
@@ -108,19 +119,28 @@ function Steps({ platform }) {
 export default function InstallBanner() {
   const [platform, setPlatform] = useState(null);
   const [visible, setVisible] = useState(false);
+  const [detected, setDetected] = useState(null);
+  const [installed, setInstalled] = useState(() => isInstalled());
+  const [manual, setManual] = useState(false); // ouvert avec les boutons du haut
   const [canPrompt, setCanPrompt] = useState(Boolean(savedPrompt));
 
   useEffect(() => {
-    const detected = getPlatform();
-    if (!detected || isInstalled() || wasClosedRecently()) return;
+    const current = getPlatform();
+    setDetected(current);
 
-    setPlatform(detected);
     const onReady = () => setCanPrompt(true);
-    const onInstalled = () => setVisible(false);
+    const onInstalled = () => { setInstalled(true); setVisible(false); };
     window.addEventListener("cdr-install-ready", onReady);
     window.addEventListener("appinstalled", onInstalled);
     if (savedPrompt) setCanPrompt(true);
-    const timer = setTimeout(() => setVisible(true), 1500);
+    // Ouverture automatique, sauf si la personne a déjà ouvert l'explication elle-même.
+    let timer;
+    if (current && !isInstalled() && !wasClosedRecently()) {
+      timer = setTimeout(() => {
+        setPlatform((chosen) => chosen || current);
+        setVisible(true);
+      }, 1500);
+    }
 
     return () => {
       clearTimeout(timer);
@@ -128,6 +148,13 @@ export default function InstallBanner() {
       window.removeEventListener("appinstalled", onInstalled);
     };
   }, []);
+
+  function open(kind) {
+    // Dans Instagram ou TikTok, il faut d'abord passer par le vrai navigateur.
+    setPlatform(detected === `inapp-${kind}` ? detected : kind);
+    setManual(true);
+    setVisible(true);
+  }
 
   function close() {
     setVisible(false);
@@ -152,30 +179,75 @@ export default function InstallBanner() {
     }
   }
 
-  if (!visible) return null;
+  if (installed) return null;
+
+  const isIos = platform === "ios" || platform === "inapp-ios";
 
   return (
-    <aside className="cdr-install" aria-label="Installer l'application">
+    <>
       <style>{css}</style>
-      <button className="cdr-install__close" onClick={close} aria-label="Fermer">
-        ×
-      </button>
-      <p className="cdr-install__title">Appli disponible sur iOS et Android</p>
-      <p className="cdr-install__text">
-        Gratuite, sans passer par l'App Store ni le Play Store.
-      </p>
-      {platform === "android" && canPrompt ? (
-        <button className="cdr-install__cta" onClick={install}>
-          Ajouter à l'écran d'accueil
+      <div className="cdr-platforms" role="group" aria-label="Installer l'application">
+        <button onClick={() => open("ios")} aria-label="Installer sur iPhone">
+          <PhoneIcon kind="ios" /> iPhone
         </button>
-      ) : (
-        <Steps platform={platform} />
+        <button onClick={() => open("android")} aria-label="Installer sur Android">
+          <PhoneIcon kind="android" /> Android
+        </button>
+      </div>
+      {visible && (
+        <aside className="cdr-install" aria-label="Installer l'application">
+          <button className="cdr-install__close" onClick={close} aria-label="Fermer">
+            ×
+          </button>
+          <p className="cdr-install__title">
+            {manual ? `Installer sur ${isIos ? "iPhone" : "Android"}` : "Appli disponible sur iOS et Android"}
+          </p>
+          <p className="cdr-install__text">
+            {detected
+              ? "Gratuite, sans passer par l'App Store ni le Play Store."
+              : "Ouvre ce site sur ton téléphone, puis :"}
+          </p>
+          {platform === "android" && detected === "android" && canPrompt ? (
+            <button className="cdr-install__cta" onClick={install}>
+              Ajouter à l'écran d'accueil
+            </button>
+          ) : (
+            <Steps platform={platform} />
+          )}
+        </aside>
       )}
-    </aside>
+    </>
   );
 }
 
 const css = `
+.cdr-platforms {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  gap: 6px;
+}
+.cdr-platforms button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 40px;
+  padding: 0 12px 0 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  font: 700 13px Manrope, system-ui, sans-serif;
+  cursor: pointer;
+}
+.cdr-platforms svg { width: 19px; height: 19px; color: var(--violet-bright); }
+.cdr-platforms button:focus-visible { outline: 3px solid var(--violet-bright); outline-offset: 2px; }
+@media (max-width: 350px) {
+  .cdr-platforms button { padding: 0 10px; }
+  .cdr-platforms svg { display: none; }
+}
 .cdr-install {
   position: fixed;
   z-index: 1000;
