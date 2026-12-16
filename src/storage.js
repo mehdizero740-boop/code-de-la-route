@@ -7,7 +7,14 @@ import { supabase, cloudEnabled } from "./supabaseClient.js";
 const LOCAL_PROFILE_KEY = "cdlr_profile";
 const LOCAL_STATS_PREFIX = "cdlr_stats_";
 
+// Visiteur sans compte : sa progression reste sur l'appareil, puis rejoint
+// son compte s'il en crée un (voir adoptGuestProgress).
+const GUEST = { id: "guest", cloud: false };
+
 export { cloudEnabled };
+
+// Lu au chargement, car Supabase efface ensuite ces informations de l'adresse.
+let openedFromRecoveryLink = window.location.hash.includes("type=recovery");
 
 /* ============ Repli local (pas de compte / pas de Supabase) ============ */
 
@@ -42,7 +49,11 @@ function localGetStats(profile) {
 }
 
 function localSaveStats(profile, stats) {
-  localStorage.setItem(LOCAL_STATS_PREFIX + profile.id, JSON.stringify(stats));
+  try {
+    localStorage.setItem(LOCAL_STATS_PREFIX + profile.id, JSON.stringify(stats));
+  } catch (err) {
+    console.error(err); // navigation privée ou stockage plein
+  }
 }
 
 /* ============ API publique (utilisée par App.jsx) ============ */
@@ -62,22 +73,38 @@ export async function getSessionProfile() {
 }
 
 // Écoute les changements de connexion (connexion depuis un autre onglet, expiration, etc.)
-export function subscribeAuth(callback) {
+// onRecovery est appelé quand la personne arrive depuis le lien « mot de passe oublié ».
+export function subscribeAuth(callback, onRecovery) {
   if (!cloudEnabled) return () => {};
-  const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+  const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
     callback(userToProfile(session?.user));
+    if (event === "PASSWORD_RECOVERY" || (openedFromRecoveryLink && session)) {
+      openedFromRecoveryLink = false;
+      onRecovery?.();
+    }
   });
   return () => sub.subscription.unsubscribe();
 }
 
+// Renvoie null si l'adresse doit d'abord être confirmée par email.
 export async function signUpCloud(email, password, name) {
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
-    options: { data: { full_name: name.trim() } },
+    options: { data: { full_name: name.trim() }, emailRedirectTo: window.location.origin },
   });
   if (error) throw error;
-  return userToProfile(data.user);
+  return data.session ? userToProfile(data.user) : null;
+}
+
+export async function sendPasswordReset(email) {
+  const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin });
+  if (error) throw error;
+}
+
+export async function updatePassword(password) {
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) throw error;
 }
 
 export async function signInCloud(email, password) {
@@ -99,7 +126,7 @@ export async function signOutProfile(profile) {
 }
 
 export async function getStats(profile) {
-  if (!profile) return {};
+  if (!profile) return localGetStats(GUEST);
   if (profile.cloud && cloudEnabled) {
     const { data, error } = await supabase.from("question_stats").select("*").eq("user_id", profile.id);
     if (error) { console.error(error); return {}; }
@@ -107,23 +134,51 @@ export async function getStats(profile) {
     for (const row of data) {
       map[row.question_id] = { seen: row.seen, correct: row.correct, wrong: row.wrong, streak: row.streak };
     }
-    return map;
+    return data.length === 0 ? adoptGuestProgress(profile) : map;
   }
   return localGetStats(profile);
 }
 
-// Enregistre une réponse et renvoie la carte de stats mise à jour.
-export async function recordAnswer(profile, questionId, correct, currentStats) {
-  const prev = currentStats[questionId] || { seen: 0, correct: 0, wrong: 0, streak: 0 };
-  const next = {
+// Compte encore vide : on y transfère la progression faite sans compte sur cet appareil.
+async function adoptGuestProgress(profile) {
+  const guestStats = localGetStats(GUEST);
+  const rows = Object.entries(guestStats).map(([question_id, s]) => ({
+    user_id: profile.id, question_id, seen: s.seen, correct: s.correct, wrong: s.wrong, streak: s.streak,
+  }));
+  if (rows.length === 0) return {};
+
+  const { error } = await supabase.from("question_stats").upsert(rows);
+  if (error) { console.error(error); return guestStats; } // on garde la copie locale pour réessayer
+
+  try {
+    localStorage.removeItem(LOCAL_STATS_PREFIX + GUEST.id);
+    for (const keyFor of [streakKey, examPassKey, historyKey]) {
+      const value = localStorage.getItem(keyFor(null));
+      if (value !== null && localStorage.getItem(keyFor(profile)) === null) localStorage.setItem(keyFor(profile), value);
+      localStorage.removeItem(keyFor(null));
+    }
+  } catch (err) {
+    console.error(err);
+  }
+  return guestStats;
+}
+
+// Nouvelle statistique d'une question après une réponse.
+export function nextStat(prev = { seen: 0, correct: 0, wrong: 0, streak: 0 }, correct) {
+  return {
     seen: prev.seen + 1,
     correct: prev.correct + (correct ? 1 : 0),
     wrong: prev.wrong + (correct ? 0 : 1),
     streak: correct ? prev.streak + 1 : 0,
   };
+}
+
+// Enregistre une réponse et renvoie la carte de stats mise à jour.
+export async function recordAnswer(profile, questionId, correct, currentStats) {
+  const next = nextStat(currentStats[questionId], correct);
   const updated = { ...currentStats, [questionId]: next };
 
-  if (profile.cloud && cloudEnabled) {
+  if (profile?.cloud && cloudEnabled) {
     const { error } = await supabase.from("question_stats").upsert({
       user_id: profile.id,
       question_id: questionId,
@@ -132,7 +187,7 @@ export async function recordAnswer(profile, questionId, correct, currentStats) {
     });
     if (error) console.error(error);
   } else {
-    localSaveStats(profile, updated);
+    localSaveStats(profile || GUEST, updated);
   }
   return updated;
 }

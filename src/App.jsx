@@ -1,10 +1,11 @@
-import React, { useState, useCallback, useEffect, useMemo } from "react";
+import React, { useState, useCallback, useEffect, useMemo, useRef } from "react";
 import { THEMES, QUESTIONS, getQuestionsByTheme } from "./data/questions.js";
 import { COURSES, getCourse } from "./data/courses.js";
 import InstallBanner from "./InstallBanner.jsx";
 import {
   cloudEnabled, getSessionProfile, subscribeAuth, signUpCloud, signInCloud,
-  createLocalProfile, signOutProfile, getStats, recordAnswer, pickAdaptive, computeMastery,
+  sendPasswordReset, updatePassword,
+  createLocalProfile, signOutProfile, getStats, recordAnswer, nextStat, pickAdaptive, computeMastery,
   touchStreak, getStreak, hasPracticedToday, recordReadinessSnapshot, getReadinessHistory,
   recordExamPass, hasPassedExam,
 
@@ -98,29 +99,51 @@ function RoadProgress({ current, total }) {
   );
 }
 
+const EXAM_SECONDS = 20; // temps par question, comme à l'examen officiel
+
+function authErrorMessage(err) {
+  const msg = err?.message || "";
+  if (/invalid login credentials/i.test(msg)) return "Email ou mot de passe incorrect.";
+  if (/email not confirmed/i.test(msg)) return "Confirme d'abord ton adresse avec le lien reçu par email.";
+  if (/already registered/i.test(msg)) return "Un compte existe déjà avec cet email.";
+  if (/not authorized|sending .*email/i.test(msg)) return "L'email n'a pas pu être envoyé. Réessaie plus tard.";
+  if (/rate limit|security purposes/i.test(msg)) return "Trop de demandes. Attends un peu avant de réessayer.";
+  if (/different from the old/i.test(msg)) return "Choisis un mot de passe différent de l'ancien.";
+  if (/fetch|network/i.test(msg)) return "Connexion impossible. Vérifie ton réseau et réessaie.";
+  return msg || "Une erreur est survenue. Réessaie.";
+}
+
 /* ---------- Auth / profil (compte multi-appareils si Supabase est configuré) ---------- */
 function AuthPanel({ onDone }) {
-  const [mode, setMode] = useState("signup"); // signup | signin
+  const [mode, setMode] = useState("signup"); // signup | signin | forgot
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [info, setInfo] = useState("");
   const [loading, setLoading] = useState(false);
+
+  const changeMode = (next) => { setMode(next); setError(""); setInfo(""); };
 
   const submit = async (e) => {
     e.preventDefault();
     setError("");
+    setInfo("");
     setLoading(true);
     try {
       if (mode === "signup") {
         const profile = await signUpCloud(email, password, name || email.split("@")[0]);
-        onDone(profile);
+        if (profile) onDone(profile);
+        else setInfo("Compte créé ! Ouvre le lien reçu par email pour l'activer (regarde aussi les spams).");
+      } else if (mode === "forgot") {
+        await sendPasswordReset(email);
+        setInfo("Si un compte existe avec cet email, un lien vient d'être envoyé. Regarde aussi les spams.");
       } else {
         const profile = await signInCloud(email, password);
         onDone(profile);
       }
     } catch (err) {
-      setError(err.message === "Invalid login credentials" ? "Email ou mot de passe incorrect." : err.message);
+      setError(authErrorMessage(err));
     } finally {
       setLoading(false);
     }
@@ -129,21 +152,66 @@ function AuthPanel({ onDone }) {
   return (
     <form className="auth-form" onSubmit={submit}>
       <div className="auth-tabs">
-        <button type="button" className={"auth-tab" + (mode === "signup" ? " active" : "")} onClick={() => setMode("signup")}>Créer un compte</button>
-        <button type="button" className={"auth-tab" + (mode === "signin" ? " active" : "")} onClick={() => setMode("signin")}>Se connecter</button>
+        <button type="button" className={"auth-tab" + (mode === "signup" ? " active" : "")} onClick={() => changeMode("signup")}>Créer un compte</button>
+        <button type="button" className={"auth-tab" + (mode !== "signup" ? " active" : "")} onClick={() => changeMode("signin")}>Se connecter</button>
       </div>
       {mode === "signup" && (
                <input className="profile-input" placeholder="Ton prénom" aria-label="Ton prénom" value={name} onChange={(e) => setName(e.target.value)} maxLength={30} />
       )}
       <input className="profile-input" type="email" placeholder="Email" aria-label="Adresse email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-      <input className="profile-input" type="password" placeholder="Mot de passe (6 caractères min.)" aria-label="Mot de passe" value={password} onChange={(e) => setPassword(e.target.value)} minLength={6} required />
+      {mode !== "forgot" && (
+        <input className="profile-input" type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} placeholder="Mot de passe (6 caractères min.)" aria-label="Mot de passe" value={password} onChange={(e) => setPassword(e.target.value)} minLength={6} required />
+      )}
 
-      {error && <p className="auth-error">{error}</p>}
+      {error && <p className="auth-error" role="alert">{error}</p>}
+      {info && <p className="auth-info" role="status">{info}</p>}
       <button type="submit" className="btn-primary profile-submit" disabled={loading} style={{ width: "100%" }}>
-        {loading ? "…" : mode === "signup" ? "Créer mon compte" : "Se connecter"}
+        {loading ? "…" : mode === "signup" ? "Créer mon compte" : mode === "forgot" ? "Recevoir le lien" : "Se connecter"}
       </button>
+      {mode === "signin" && <button type="button" className="auth-link" onClick={() => changeMode("forgot")}>Mot de passe oublié ?</button>}
+      {mode === "forgot" && <button type="button" className="auth-link" onClick={() => changeMode("signin")}>← Retour à la connexion</button>}
       {mode === "signup" && <p className="auth-hint">Utilise le même email + mot de passe sur un autre appareil pour retrouver ta progression.</p>}
     </form>
+  );
+}
+
+/* ---------- Nouveau mot de passe (après le lien reçu par email) ---------- */
+function NewPasswordScreen({ onDone }) {
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [saved, setSaved] = useState(false);
+
+  const submit = async (e) => {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+    try {
+      await updatePassword(password);
+      setSaved(true);
+    } catch (err) {
+      setError(authErrorMessage(err));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="theme-list-screen">
+      <h1 className="progress-title">Nouveau mot de passe</h1>
+      {saved ? (
+        <div className="auth-form">
+          <p className="auth-info" role="status">Mot de passe modifié. Tu es connecté.</p>
+          <button type="button" className="btn-primary" onClick={onDone}>Continuer</button>
+        </div>
+      ) : (
+        <form className="auth-form" onSubmit={submit}>
+          <input className="profile-input" type="password" autoComplete="new-password" placeholder="Nouveau mot de passe (6 caractères min.)" aria-label="Nouveau mot de passe" value={password} onChange={(e) => setPassword(e.target.value)} minLength={6} required />
+          {error && <p className="auth-error" role="alert">{error}</p>}
+          <button type="submit" className="btn-primary" disabled={loading}>{loading ? "…" : "Enregistrer"}</button>
+        </form>
+      )}
+    </div>
   );
 }
 
@@ -158,7 +226,7 @@ function ProfileBar({ profile, mastery, readiness, onLocalProfile, onCloudDone, 
         {!open ? (
           <button className="profile-bar-cta" onClick={() => setOpen(true)}>
             <SignBadge tone="yellow" size={30}>👤</SignBadge>
-            <span>{cloudEnabled ? "Se connecter pour suivre ta progression partout" : "Créer un profil pour suivre ta progression"}</span>
+            <span>{cloudEnabled ? "Se connecter pour retrouver ta progression partout" : "Créer un profil pour suivre ta progression"}</span>
           </button>
         ) : cloudEnabled ? (
           <AuthPanel onDone={(p) => { onCloudDone(p); setOpen(false); }} />
@@ -172,6 +240,12 @@ function ProfileBar({ profile, mastery, readiness, onLocalProfile, onCloudDone, 
             <button type="submit" className="btn-primary profile-submit" disabled={!name.trim()}>OK</button>
             <button type="button" className="btn-ghost profile-cancel" onClick={() => setOpen(false)}>Annuler</button>
           </form>
+        )}
+        {!open && mastery.attempted > 0 && (
+          <button className="guest-progress" onClick={onOpenProgress}>
+            <span>📈 Ma progression</span>
+            <span className="readiness-pill" title={readiness.message}>🎯 {readiness.pct}% prêt·e</span>
+          </button>
         )}
       </div>
     );
@@ -226,11 +300,11 @@ function Home({ onStartExam, onOpenThemes, onOpenCourses, onStartTheme, onStartD
 
         <p className="hero-sub">
           Vrais panneaux, corrections détaillées, conditions d'examen réelles.
-          Entraîne-toi thème par thème ou passe directement un blanc chronométré.
+          Entraîne-toi thème par thème ou passe directement un examen blanc chronométré.
         </p>
         <div className="hero-actions">
           <button className="btn-primary btn-hero" onClick={onStartExam}>
-            Démarrer l'examen blanc -- 40 questions
+            Démarrer l'examen blanc : 40 questions, 20 s chacune
           </button>
                     <button className="btn-ghost-light btn-hero" onClick={onOpenThemes}>
             Découvrir par thème
@@ -529,8 +603,9 @@ function Progress({ profile, stats, readiness, badges, onHome, onLogout }) {
       <div className="quiz-topbar">
         <button className="btn-ghost" onClick={onHome}>← Accueil</button>
       </div>
-      <h1 className="progress-title">Progression de {profile.name}</h1>
-{profile.cloud && <p className="auth-hint" style={{ margin: "-10px 0 18px" }}>Synchronisée sur tous tes appareils via {profile.email}.</p>}
+      <h1 className="progress-title">{profile ? `Progression de ${profile.name}` : "Ma progression"}</h1>
+      {!profile && <p className="auth-hint" style={{ margin: "-10px 0 18px" }}>Enregistrée sur cet appareil. Crée un compte depuis l'accueil pour la retrouver partout.</p>}
+{profile?.cloud && <p className="auth-hint" style={{ margin: "-10px 0 18px" }}>Synchronisée sur tous tes appareils via {profile.email}.</p>}
       <div className="readiness-card">
         <div className="score-ring readiness-ring" style={{ "--pct": readiness.pct }}>
           <div className="score-ring-inner">
@@ -583,7 +658,7 @@ function Progress({ profile, stats, readiness, badges, onHome, onLogout }) {
           </div>
         ))}
       </div>
-      <button className="btn-ghost profile-reset" onClick={onLogout}>Se déconnecter</button>
+      {profile && <button className="btn-ghost profile-reset" onClick={onLogout}>Se déconnecter</button>}
     </div>
   );
 }
@@ -598,7 +673,7 @@ function QuestionImage({ src, alt }) {
   );
 }
 
-function Quiz({ questions, onFinish, onExit, onAnswer }) {
+function Quiz({ questions, exam = false, onFinish, onExit, onAnswer }) {
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState([]);
   const [revealed, setRevealed] = useState(false);
@@ -623,16 +698,56 @@ function Quiz({ questions, onFinish, onExit, onAnswer }) {
     else setSelected([i]);
   };
 
+  const isRight = () => {
+    const correctSet = shuffledAnswers.map((a, i) => (a.correct ? i : null)).filter((x) => x !== null);
+    return correctSet.length === selected.length && correctSet.every((i) => selected.includes(i));
+  };
+
   const validate = () => {
     if (selected.length === 0) return;
-    const correctSet = shuffledAnswers.map((a, i) => (a.correct ? i : null)).filter((x) => x !== null);
-    const isCorrect = correctSet.length === selected.length && correctSet.every((i) => selected.includes(i));
+    if (exam) { submitExamAnswer(); return; }
+    const isCorrect = isRight();
     if (isCorrect) setScore((s) => s + 1);
     setAnswers((a) => [...a, { question: qc, selected, correct: isCorrect }]);
     onAnswer(qc.id, isCorrect);
     setRevealed(true);
   };
-const next = () => {
+
+  // Examen blanc : on enregistre la réponse (même vide si le temps est écoulé)
+  // et on passe à la suite, sans correction avant la fin.
+  const submittedIndex = useRef(-1);
+  const submitExamAnswer = () => {
+    if (submittedIndex.current === index) return; // évite un double envoi (clic + fin du chrono)
+    submittedIndex.current = index;
+    const isCorrect = isRight();
+    const given = selected.map((i) => shuffledAnswers[i].text);
+    const nextAnswers = [...answers, { question: qc, selected, given, correct: isCorrect }];
+    const nextScore = score + (isCorrect ? 1 : 0);
+    onAnswer(qc.id, isCorrect);
+    setAnswers(nextAnswers);
+    setScore(nextScore);
+    if (index + 1 >= questions.length) onFinish({ score: nextScore, total: questions.length, answers: nextAnswers, exam: true });
+    else { setIndex(index + 1); setSelected([]); }
+  };
+
+  const [secondsLeft, setSecondsLeft] = useState(EXAM_SECONDS);
+  const submitRef = useRef(submitExamAnswer);
+  submitRef.current = submitExamAnswer;
+  useEffect(() => {
+    if (!exam) return;
+    // Basé sur l'heure de fin : le chrono reste juste même si l'onglet passe en arrière-plan.
+    const deadline = Date.now() + EXAM_SECONDS * 1000;
+    setSecondsLeft(EXAM_SECONDS);
+    window.scrollTo(0, 0);
+    const timer = setInterval(() => {
+      const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+      setSecondsLeft(left);
+      if (left === 0) { clearInterval(timer); submitRef.current(); }
+    }, 250);
+    return () => clearInterval(timer);
+  }, [exam, index]);
+
+  const next = () => {
     if (!hintDismissed) { setHintDismissed(true); try { localStorage.setItem("swipeHintSeen", "1"); } catch {} }
     if (index + 1 >= questions.length) onFinish({ score, total: questions.length, answers });
     else { setIndex((i) => i + 1); setSelected([]); setRevealed(false); }
@@ -669,6 +784,11 @@ const next = () => {
       <div className="quiz-topbar">
         <button className="btn-ghost" onClick={onExit}>← Quitter</button>
         <RoadProgress current={index + 1} total={questions.length} />
+        {exam && (
+          <span className={"exam-timer mono" + (secondsLeft <= 5 ? " urgent" : "")} role="timer" aria-label={`${secondsLeft} secondes restantes`}>
+            {secondsLeft} s
+          </span>
+        )}
       </div>
   <div
       className="quiz-card"
@@ -695,13 +815,18 @@ const next = () => {
                     {multi ? (selected.includes(i) ? "☑" : "☐") : (selected.includes(i) ? "●" : "○")}
                   </span>{a.text}
                 </button>
-                {isLastSelected && (
+                {isLastSelected && !exam && (
                   <button className="btn-primary answer-validate" onClick={validate}>Valider</button>
                 )}
               </React.Fragment>
             );
           })}
         </div>
+        {exam && (
+          <button className="btn-primary exam-validate" onClick={validate} disabled={selected.length === 0}>
+            {index + 1 >= questions.length ? "Valider et terminer" : "Valider"}
+          </button>
+        )}
         {revealed && (
           <div className={"explanation " + (lastAnswer?.correct ? "ok" : "ko")}>
             <strong>{lastAnswer?.correct ? "Bonne réponse !" : "Pas tout à fait."}</strong>
@@ -748,9 +873,9 @@ function Confetti() {
 }
 
 function Results({ result, profile, onRestart, onHome, onOpenProgress }) {
-  const { score, total, answers } = result;
+  const { score, total, answers, exam } = result;
   const pct = Math.round((score / total) * 100);
-  const passed = total === 40 ? score >= 35 : pct >= 80;
+  const passed = exam ? score >= 35 : pct >= 80;
   const animatedScore = useCountUp(score);
 
   const byTheme = THEMES.map((t) => {
@@ -764,10 +889,10 @@ function Results({ result, profile, onRestart, onHome, onOpenProgress }) {
     ? byTheme.reduce((worst, t) => (t.pct < worst.pct ? t : worst), byTheme[0])
     : null;
 
-  const statusMsg = total === 40
+  const statusMsg = exam
     ? (passed
         ? "Admis ! Tu passerais l'examen officiel (seuil : 35/40)."
-        : `Pas encore. Il faut 35/40 pour valider -- encore ${35 - score} bonnes réponses à trouver.`)
+        : `Pas encore. Il faut 35/40 pour valider : il te manque ${35 - score} bonne${35 - score > 1 ? "s" : ""} réponse${35 - score > 1 ? "s" : ""}.`)
     : (passed ? "Belle série, continue comme ça !" : "Continue de t'entraîner, tu progresses.");
 
    const focusMsg = weakest && weakest.pct < 1
@@ -824,6 +949,9 @@ function Results({ result, profile, onRestart, onHome, onOpenProgress }) {
         {answers.filter((a) => !a.correct).map((a, i) => (
           <div className="review-item" key={i}>
             <p className="review-q">{a.question.question}</p>
+            <QuestionImage src={a.question.image} alt="" />
+            {a.given && <p className="review-given">Ta réponse : {a.given.length > 0 ? a.given.join(" / ") : "aucune (temps écoulé)"}</p>}
+            <p className="review-answer">Bonne réponse : {a.question.answers.filter((x) => x.correct).map((x) => x.text).join(" / ")}</p>
             <p className="review-explanation">{a.question.explanation}</p>
           </div>
         ))}
@@ -832,7 +960,7 @@ function Results({ result, profile, onRestart, onHome, onOpenProgress }) {
             <div className="quiz-actions results-actions">
         <button className="btn-ghost" onClick={handleShare}>📤 Partager</button>
         <button className="btn-ghost" onClick={onHome}>Accueil</button>
-        {profile && <button className="btn-ghost" onClick={onOpenProgress}>Ma progression</button>}
+        <button className="btn-ghost" onClick={onOpenProgress}>Ma progression</button>
         <button className="btn-primary" onClick={onRestart}>Recommencer</button>
       </div>
 
@@ -844,6 +972,7 @@ export default function App() {
   const [booting, setBooting] = useState(true);
   const [screen, setScreen] = useState("home");
   const [questions, setQuestions] = useState([]);
+  const [examMode, setExamMode] = useState(false);
   const [result, setResult] = useState(null);
   const [profile, setProfile] = useState(null);
       const [stats, setStats] = useState({});
@@ -861,6 +990,9 @@ export default function App() {
     try { localStorage.setItem("cdlr_theme", theme); } catch {}
   }, [theme]);
 
+  // Chaque nouvel écran s'ouvre en haut de page.
+  useEffect(() => { window.scrollTo(0, 0); }, [screen]);
+
   const toggleTheme = useCallback(() => {
     setTheme((t) => (t === "dark" ? "light" : "dark"));
   }, []);
@@ -873,7 +1005,11 @@ export default function App() {
       const p = await getSessionProfile();
       if (active) setProfile(p);
     })();
-    const unsubscribe = subscribeAuth((p) => { if (active) setProfile(p); });
+    const unsubscribe = subscribeAuth(
+      // Même compte : on garde l'objet actuel pour ne pas recharger les stats en plein quiz.
+      (p) => { if (active) setProfile((cur) => (cur && p && cur.id === p.id ? cur : p)); },
+      () => { if (active) setScreen("new-password"); }
+    );
     const t = setTimeout(() => setBooting(false), 900);
     return () => { active = false; unsubscribe(); clearTimeout(t); };
   }, []);
@@ -892,6 +1028,9 @@ export default function App() {
 
     return () => { active = false; };
   }, [profile]);
+
+  const statsRef = useRef(stats);
+  statsRef.current = stats;
 
   const mastery = useMemo(() => computeMastery(stats, QUESTIONS), [stats]);
   const readiness = useMemo(() => computeReadiness(stats), [stats]);
@@ -912,40 +1051,27 @@ export default function App() {
 
   const startExam = useCallback(() => {
     setQuestions(pickAdaptive(QUESTIONS, 40, stats));
+    setExamMode(true);
     setScreen("quiz");
   }, [stats]);
 
-  const startTheme = useCallback((themeId) => {
-    const pool = getQuestionsByTheme(themeId);
+  const startPractice = useCallback((pool) => {
+    if (pool.length === 0) return;
     setQuestions(pickAdaptive(pool, Math.min(20, pool.length), stats));
-    setScreen("quiz");
-  }, [stats]);
-   const startDifficulty = useCallback((level) => {
-    try {
-    const pool = QUESTIONS.filter((q) => q.difficulty === level);
-    if (pool.length === 0) { alert("Aucune question trouvée pour : " + level); return; }
-    setQuestions(pickAdaptive(pool, Math.min(20, pool.length), stats));
-    setScreen("quiz");
-    } catch (err) {
-      alert("ERREUR : " + err.message);
-    }
-    setQuestions(pickAdaptive(pool, Math.min(20, pool.length), stats));
+    setExamMode(false);
     setScreen("quiz");
   }, [stats]);
 
-
-  const startReview = useCallback(() => {
-    if (reviewPool.length === 0) return;
-    setQuestions(pickAdaptive(reviewPool, Math.min(20, reviewPool.length), stats));
-    setScreen("quiz");
-  }, [reviewPool, stats]);
-
+  const startTheme = useCallback((themeId) => startPractice(getQuestionsByTheme(themeId)), [startPractice]);
+  const startDifficulty = useCallback((level) => startPractice(QUESTIONS.filter((q) => q.difficulty === level)), [startPractice]);
+  const startReview = useCallback(() => startPractice(reviewPool), [startPractice, reviewPool]);
 
   const handleAnswer = useCallback((questionId, correct) => {
-    setStats((current) => {
-      recordAnswer(profile, questionId, correct, current).then(setStats);
-      return current;
-    });
+    // statsRef est mis à jour tout de suite : deux réponses rapprochées ne s'écrasent pas.
+    const current = statsRef.current;
+    statsRef.current = { ...current, [questionId]: nextStat(current[questionId], correct) };
+    setStats(statsRef.current);
+    recordAnswer(profile, questionId, correct, current);
     setStreak(touchStreak(profile));
     setPracticedToday(true);
 
@@ -954,7 +1080,7 @@ export default function App() {
   const finish = useCallback((r) => {
     setResult(r);
     setScreen("results");
-    if (r.total === 40 && r.score >= 35) {
+    if (r.exam && r.score >= 35) {
       recordExamPass(profile);
       setExamPassed(true);
     }
@@ -1008,13 +1134,12 @@ export default function App() {
           onCloudDone={handleCloudDone}
                onOpenProgress={() => setScreen("progress")}
           onStartDifficulty={startDifficulty}
-
-                    streak={streak}
-          practicedToday={practicedToday}
-
           onLogout={logout}
           onOpenLegal={() => setScreen("legal")}
         />
+      )}
+      {screen === "new-password" && (
+        <NewPasswordScreen onDone={() => setScreen("home")} />
       )}
       {screen === "legal" && (
 
@@ -1022,10 +1147,7 @@ export default function App() {
       )}
       {screen === "themes" && (
 
-        <ThemeList onStartTheme={startTheme} 
-                  onStartDifficulty={startDifficulty}
-
-        onHome={() => setScreen("home")} />
+        <ThemeList onStartTheme={startTheme} onHome={() => setScreen("home")} />
       )}
       {screen === "courses" && (
         <CourseList
@@ -1041,13 +1163,13 @@ export default function App() {
           onStartTheme={startTheme}
         />
       )}
-      {screen === "progress" && profile && (
+      {screen === "progress" && (
             <Progress profile={profile} stats={stats} readiness={readiness} badges={badges} onHome={() => setScreen("home")} onLogout={logout} />
 
 
       )}
       {screen === "quiz" && (
-        <Quiz questions={questions} onFinish={finish} onExit={() => setScreen("home")} onAnswer={handleAnswer} />
+        <Quiz questions={questions} exam={examMode} onFinish={finish} onExit={() => setScreen("home")} onAnswer={handleAnswer} />
       )}
       {screen === "results" && (
         <Results result={result} profile={profile} onRestart={() => setScreen("home")} onHome={() => setScreen("home")} onOpenProgress={() => setScreen("progress")} />

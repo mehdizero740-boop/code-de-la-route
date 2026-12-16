@@ -16,6 +16,9 @@ export const THEMES = [
   { id: "divers", label: "Stationnement, autoroute, dispositions diverses", icon: "🅿️", color: "#4A4A6A" },
 ];
 
+// Important : l'identifiant de chaque question dépend de sa position dans la liste.
+// Ajouter les nouvelles questions à la fin et ne pas en supprimer, sinon la
+// progression déjà enregistrée ne correspondrait plus aux bonnes questions.
 let uid = 0;
 const q = (theme, question, answers, explanation, opts = {}) => ({
   id: `${theme}-${++uid}`, theme, question, answers, explanation,
@@ -3205,29 +3208,6 @@ export const QUESTIONS = [
     { text: "Sortir et attendre à côté de son véhicule sans gilet", correct: false },
   ], "Sortir du véhicule en sécurité et s'éloigner vers une niche équipée d'un téléphone d'urgence limite les risques en cas d'incident grave.", { difficulty: "facile" }),
 
-
-/* ===== VAGUE 28 — loi Badinter, indemnisation des victimes ===== */
-
-  q("divers", "La loi dite « loi Badinter », qui facilite l'indemnisation des victimes d'accidents de la circulation, date de :", [
-    { text: "1985", correct: true },
-    { text: "2005", correct: false },
-  ], "Cette loi du 5 juillet 1985 a profondément transformé le régime d'indemnisation des victimes de la route en France."),
-  q("divers", "Avant la loi Badinter, une victime d'accident de la route devait, pour être indemnisée :", [
-    { text: "Prouver la faute du conducteur responsable", correct: true },
-    { text: "Simplement démontrer l'existence de son dommage", correct: false },
-  ], "Ce principe classique de la responsabilité civile rendait les procédures longues et incertaines avant la réforme de 1985."),
-  q("divers", "Grâce à la loi Badinter, un piéton ou un cycliste victime d'un accident impliquant un véhicule à moteur est en principe indemnisé :", [
-    { text: "Même si une faute simple de sa part a contribué à l'accident", correct: true },
-    { text: "Uniquement s'il n'a commis absolument aucune erreur", correct: false },
-  ], "Seule une faute dite « inexcusable », cause exclusive de l'accident, peut priver ces usagers vulnérables de leur droit à indemnisation, un cas rarement retenu en pratique."),
-  q("divers", "Concernant le conducteur victime d'un accident, la loi Badinter prévoit un régime :", [
-    { text: "Différent, où sa propre faute peut réduire ou exclure son droit à indemnisation", correct: true },
-    { text: "Strictement identique à celui des piétons et cyclistes", correct: false },
-  ], "Le conducteur, considéré comme acteur potentiel du risque, bénéficie d'une protection moins automatique que les usagers non motorisés."),
-  q("divers", "La loi Badinter accorde une protection encore renforcée à certaines victimes, notamment :", [
-    { text: "Les moins de 16 ans, les plus de 70 ans, et les personnes ayant un taux d'invalidité d'au moins 80 %", correct: true },
-    { text: "Uniquement aux personnes possédant un véhicule assuré tous risques", correct: false },
-  ], "Ces catégories bénéficient d'un régime encore plus protecteur, quasiment sans possibilité pour l'assureur d'opposer une faute de leur part."),
 
   /* ===== VAGUE 28 -- loi Badinter, indemnisation des victimes ===== */
 

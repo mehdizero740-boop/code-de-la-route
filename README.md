@@ -1,6 +1,6 @@
 # Code de la Route
 
-Appli d'entraînement au code de la route — 1000 questions, 10 thèmes officiels, vrais panneaux.
+Appli d'entraînement au code de la route — plus de 1000 questions, 10 thèmes officiels, vrais panneaux.
 
 ## Stack
 
@@ -44,5 +44,5 @@ src/
   App.jsx             → toute la logique et les écrans (accueil, quiz, résultats)
   styles.css          → design (thème route, jaune/noir)
   data/
-    questions.js      → les 1000 questions, par thème
+    questions.js      → toutes les questions, par thème
 ```
