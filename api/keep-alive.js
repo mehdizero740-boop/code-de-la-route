@@ -16,10 +16,19 @@ export default async function handler(req, res) {
       headers: { apikey: key },
       signal: AbortSignal.timeout(8000),
     });
-    if (!response.ok) console.error("Supabase a répondu", response.status);
-    return res
-      .status(response.ok ? 200 : 502)
-      .json({ ok: response.ok, supabaseStatus: response.status });
+    if (response.ok) {
+      return res.status(200).json({ ok: true, supabaseStatus: response.status });
+    }
+
+    // Seuls le code et le message d'erreur sont renvoyés, jamais la clé.
+    const detail = await response.json().catch(() => ({}));
+    console.error("Supabase a répondu", response.status, detail);
+    return res.status(502).json({
+      ok: false,
+      supabaseStatus: response.status,
+      code: detail.code ?? null,
+      message: detail.message ?? null,
+    });
   } catch (error) {
     console.error("Supabase injoignable", error);
     return res.status(502).json({ ok: false, reason: "base injoignable" });
