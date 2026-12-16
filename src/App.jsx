@@ -2,7 +2,7 @@ import React, { useState, useCallback, useEffect, useMemo, useRef } from "react"
 import { THEMES, QUESTIONS, getQuestionsByTheme } from "./data/questions.js";
 import { COURSES, getCourse } from "./data/courses.js";
 import InstallBanner from "./InstallBanner.jsx";
-import { speechSupported, isVoiceOn, setVoiceOn, speak, stopSpeaking, unlockSpeechOnFirstTap } from "./speech.js";
+import { speechSupported, isVoiceOn, setVoiceOn, speak, preloadSpeech, stopSpeaking, unlockSpeechOnFirstTap } from "./speech.js";
 import {
   cloudEnabled, getSessionProfile, subscribeAuth, signUpCloud, signInCloud,
   sendPasswordReset, updatePassword,
@@ -574,6 +574,9 @@ function LegalScreen({ onHome }) {
           <p className="course-section-body">
             L'authentification et les données de compte (email, statistiques de progression) sont hébergées par Supabase Inc., utilisant une infrastructure cloud sécurisée.
           </p>
+          <p className="course-section-body">
+            La lecture des questions utilise une voix de synthèse générée par intelligence artificielle.
+          </p>
         </div>
         <div className="course-section">
           <h2 className="course-section-title">Données personnelles</h2>
@@ -743,7 +746,7 @@ function Quiz({ questions, exam = false, previousAnswers = [], onProgress, onFin
   const readQuestion = (onEnd) => speak([
     qc.question,
     multi ? "Plusieurs réponses possibles." : "",
-    ...shuffledAnswers.map((a, i) => `Réponse ${LETTERS[i]}. ${a.text}`),
+    ...shuffledAnswers.map((a, i) => [`Réponse ${LETTERS[i]}`, a.text]),
   ], onEnd);
   const stopVoice = () => { stopSpeaking(); setExamHold(false); };
   const toggleVoice = () => {
@@ -756,6 +759,8 @@ function Quiz({ questions, exam = false, previousAnswers = [], onProgress, onFin
     if (!voice) return;
     if (exam) setExamHold(true);
     readQuestion(() => setExamHold(false));
+    const upcoming = questions[index + 1];
+    if (upcoming) preloadSpeech([upcoming.question, ...upcoming.answers.map((a) => a.text)]);
     return stopSpeaking;
     // Seul le changement de question relance la lecture.
   }, [index]);

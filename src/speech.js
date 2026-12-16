@@ -1,6 +1,11 @@
-// Lecture à voix haute avec la voix du téléphone (gratuit, sans compte ni serveur).
+// Lecture à voix haute : d'abord la voix enregistrée (Hélène, fichiers MP3 hébergés sur Supabase),
+// et si une question n'est pas enregistrée, la voix du téléphone.
+import { clipId, toSpoken } from "./voiceText.js";
+import { supabaseUrl } from "./supabaseClient.js";
+
 const synth = typeof window !== "undefined" ? window.speechSynthesis : null;
-export const speechSupported = Boolean(synth && typeof window.SpeechSynthesisUtterance === "function");
+const phoneVoice = Boolean(synth && typeof window.SpeechSynthesisUtterance === "function");
+export const speechSupported = phoneVoice || (typeof window !== "undefined" && typeof window.Audio === "function");
 
 const KEY = "cdlr_voice";
 export function isVoiceOn() {
@@ -31,22 +36,44 @@ function frenchVoice() {
   const voices = synth.getVoices().filter((v) => /^fr/i.test(v.lang));
   return voices.sort((a, b) => scoreVoice(b) - scoreVoice(a))[0] || null;
 }
-if (speechSupported) synth.getVoices(); // lance le chargement de la liste des voix
+if (phoneVoice) synth.getVoices(); // lance le chargement de la liste des voix
 
-// Les abréviations sont mal lues par certaines voix.
-export function toSpoken(text) {
-  return text
-    .replace(/km\/h/g, "kilomètres heure")
-    .replace(/mg\/l/gi, "milligramme par litre")
-    .replace(/g\/l/gi, "gramme par litre")
-    .replace(/cm³|cm3/g, "centimètres cubes")
-    .replace(/\bcm\b/g, "centimètres")
-    .replace(/(\d)\s?kg\b/g, "$1 kilos")
-    .replace(/(\d)\s?m\b(?!['’])/g, "$1 mètres")
-    .replace(/[«»]/g, "")
-    .replace(/\s--\s/g, ", ")
-    .replace(/\s+/g, " ")
-    .trim();
+// ---------- Voix enregistrée ----------
+const CLIPS = supabaseUrl ? `${supabaseUrl}/storage/v1/object/public/voix/` : null;
+const SILENCE = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
+const LOAD_TIMEOUT = 4000;
+const PAUSE_SHORT = 180; // entre « Réponse A » et son texte
+const PAUSE_LONG = 450; // entre deux réponses
+
+let player = null;
+function getPlayer() {
+  if (!player && typeof window.Audio === "function") {
+    player = new window.Audio();
+    player.preload = "auto";
+  }
+  return player;
+}
+
+const clips = new Map(); // texte -> Promise<Blob|null>
+function loadClip(text) {
+  if (clips.has(text)) return clips.get(text);
+  const load = fetch(`${CLIPS}${clipId(text)}.mp3`)
+    .then((r) => (r.ok ? r.blob() : null))
+    .catch(() => { clips.delete(text); return null; }); // hors ligne : on réessaiera
+  clips.set(text, load);
+  if (clips.size > 80) clips.delete(clips.keys().next().value);
+  return load;
+}
+async function loadClips(texts) {
+  if (!CLIPS || !getPlayer()) return null;
+  const all = Promise.all(texts.map(loadClip)).then((b) => (b.every(Boolean) ? b : null));
+  const late = new Promise((resolve) => setTimeout(() => resolve(null), LOAD_TIMEOUT));
+  return Promise.race([all, late]);
+}
+
+// Charge d'avance la question suivante pour que la lecture démarre sans attente.
+export function preloadSpeech(texts) {
+  if (CLIPS && getPlayer()) texts.forEach(loadClip);
 }
 
 let current = 0;
@@ -57,14 +84,61 @@ export function stopSpeaking() {
   current += 1;
   clearTimeout(guard);
   alive = [];
-  if (speechSupported) synth.cancel();
+  if (phoneVoice) synth.cancel();
+  if (player) { player.onended = null; player.onerror = null; player.pause(); }
 }
 
 // Lit les phrases l'une après l'autre, puis appelle onEnd (une seule fois).
+// Une phrase est un texte, ou un groupe de textes à enchaîner (["Réponse A", "Oui"]).
 // onEnd est aussi appelé si la voix ne démarre pas ou se bloque.
 export function speak(parts, onEnd = () => {}) {
-  if (!speechSupported) { onEnd(); return; }
   stopSpeaking();
+  const groups = parts.map((p) => [].concat(p).filter(Boolean)).filter((g) => g.length > 0);
+  if (!speechSupported || groups.length === 0) { onEnd(); return; }
+  unlockPlayer(); // toujours pendant l'appui : iPhone refuse un son lancé plus tard
+  const id = current;
+  loadClips(groups.flat()).then((blobs) => {
+    if (id !== current) return;
+    if (blobs) playClips(id, groups, blobs, onEnd);
+    else speakWithPhone(groups.map((g) => g.join(". ")), onEnd);
+  });
+}
+
+function playClips(id, groups, blobs, onEnd) {
+  const pauses = groups.flatMap((g) => g.map((_, i) => (i === g.length - 1 ? PAUSE_LONG : PAUSE_SHORT)));
+  const audio = getPlayer();
+  let url = null;
+  const release = () => { if (url) URL.revokeObjectURL(url); url = null; };
+  const finish = () => { if (id !== current) return; stopSpeaking(); release(); onEnd(); };
+  const play = (i) => {
+    if (id !== current) { release(); return; }
+    release();
+    url = URL.createObjectURL(blobs[i]);
+    audio.onended = () => {
+      if (id !== current) return;
+      clearTimeout(guard);
+      if (i === blobs.length - 1) finish();
+      else guard = setTimeout(() => play(i + 1), pauses[i]);
+    };
+    audio.onerror = finish;
+    audio.src = url;
+    // Garde-fou : 48 kbit/s = 6 Ko par seconde de son.
+    clearTimeout(guard);
+    guard = setTimeout(finish, (blobs[i].size / 6000) * 1000 + 5000);
+    const started = audio.play();
+    started?.catch?.(() => {
+      if (id !== current) return;
+      if (i > 0) { finish(); return; }
+      release();
+      speakWithPhone(groups.map((g) => g.join(". ")), onEnd);
+    });
+  };
+  play(0);
+}
+
+function speakWithPhone(parts, onEnd) {
+  stopSpeaking();
+  if (!phoneVoice) { onEnd(); return; }
   const id = current;
   const finish = () => {
     if (id !== current) return;
@@ -95,12 +169,22 @@ export function speak(parts, onEnd = () => {}) {
   alive.forEach((u) => synth.speak(u));
 }
 
-// iPhone n'autorise la voix qu'après un premier appui : on la débloque au premier geste.
+// iPhone n'autorise le son qu'après un premier appui : on le débloque au premier geste.
+let playerUnlocked = false;
+function unlockPlayer() {
+  const audio = getPlayer();
+  if (!audio || playerUnlocked) return;
+  audio.src = SILENCE;
+  audio.play()?.then?.(() => { playerUnlocked = true; }, () => {});
+}
+
 export function unlockSpeechOnFirstTap() {
   if (!speechSupported) return () => {};
   const unlock = () => {
     document.removeEventListener("click", unlock, true);
-    if (!isVoiceOn() || synth.speaking) return;
+    if (!isVoiceOn()) return;
+    unlockPlayer();
+    if (!phoneVoice || synth.speaking) return;
     const u = new window.SpeechSynthesisUtterance(" ");
     u.volume = 0;
     synth.speak(u);
