@@ -214,6 +214,25 @@ export function pickAdaptive(pool, count, stats) {
   return withKeys.slice(0, count).map((x) => x.q);
 }
 
+// Examen blanc : même équilibre que l'épreuve officielle (conducteur 10, autres
+// usagers 5, circulation 4, route 4, mécanique 4, environnement 3, sécurité 3,
+// notions diverses 3, prendre/quitter le véhicule 3, premiers secours 1),
+// adapté au découpage en thèmes de l'appli.
+export const EXAM_SPLIT = {
+  conducteur: 7, vitesse: 4, usagers: 5, signalisation: 4, priorites: 4,
+  mecanique: 4, divers: 5, environnement: 3, securite: 3, secours: 1,
+};
+
+export function pickExam(pool, stats) {
+  const picked = Object.entries(EXAM_SPLIT).flatMap(([theme, count]) =>
+    pickAdaptive(pool.filter((q) => q.theme === theme), count, stats));
+  for (let i = picked.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [picked[i], picked[j]] = [picked[j], picked[i]];
+  }
+  return picked;
+}
+
 export function computeMastery(stats, pool) {
   const attempted = pool.filter((q) => stats[q.id]);
   const mastered = attempted.filter((q) => (stats[q.id]?.streak || 0) >= 3);

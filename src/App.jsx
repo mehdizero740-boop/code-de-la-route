@@ -6,7 +6,7 @@ import { speechSupported, isVoiceOn, setVoiceOn, speak, stopSpeaking, unlockSpee
 import {
   cloudEnabled, getSessionProfile, subscribeAuth, signUpCloud, signInCloud,
   sendPasswordReset, updatePassword,
-  createLocalProfile, signOutProfile, getStats, recordAnswer, nextStat, saveSession, loadSession, clearSession, pickAdaptive, computeMastery,
+  createLocalProfile, signOutProfile, getStats, recordAnswer, nextStat, saveSession, loadSession, clearSession, pickAdaptive, pickExam, computeMastery,
   touchStreak, getStreak, hasPracticedToday, recordReadinessSnapshot, getReadinessHistory,
   recordExamPass, hasPassedExam,
 
@@ -1139,7 +1139,7 @@ export default function App() {
   );
 
   const startExam = useCallback(() => {
-    setQuestions(pickAdaptive(QUESTIONS, 40, stats));
+    setQuestions(pickExam(QUESTIONS, stats));
     setPreviousAnswers([]);
     setExamMode(true);
     setScreen("quiz");
