@@ -29,7 +29,11 @@ const THEME_PHOTOS = {
 };
 
 /* ---------- Score de préparation à l'examen ---------- */
-function computeReadiness(stats) {
+// « prêt », « prête », ou « prêt·e » si la personne ne l'a pas précisé.
+const readyWord = (gender) => (gender === "femme" ? "prête" : gender === "homme" ? "prêt" : "prêt·e");
+
+function computeReadiness(stats, gender) {
+  const ready = readyWord(gender);
   const themeScores = THEMES.map((t) => {
     const pool = getQuestionsByTheme(t.id);
     const { attempted, mastered } = computeMastery(stats, pool);
@@ -45,9 +49,9 @@ function computeReadiness(stats) {
   let message;
   if (pct < 40) message = "Continue à t'entraîner, tu as encore du chemin.";
   else if (pct < 70) message = "Tu progresses bien, poursuis sur ta lancée.";
-  else if (pct < 90) message = "Tu es presque prêt·e pour l'examen !";
-  else message = "Tu es prêt·e pour l'examen !";
-    return { pct, message, weakest };
+  else if (pct < 90) message = `Tu es presque ${ready} pour l'examen !`;
+  else message = `Tu es ${ready} pour l'examen !`;
+    return { pct, message, weakest, ready };
 }
 
 /* ---------- Badges / succès ---------- */
@@ -61,7 +65,7 @@ function computeBadges({ mastery, streak, readiness, examPassed }) {
     { id: "mastered-200", icon: "🏅", label: "200 questions maîtrisées", unlocked: mastery.mastered >= 200 },
     { id: "mastered-500", icon: "🥇", label: "500 questions maîtrisées", unlocked: mastery.mastered >= 500 },
     { id: "exam-passed", icon: "✅", label: "Examen blanc réussi", unlocked: examPassed },
-    { id: "ready-90", icon: "💯", label: "Prêt·e à 90 %", unlocked: readiness.pct >= 90 },
+    { id: "ready-90", icon: "💯", label: `${readiness.ready.replace("p", "P")} à 90 %`, unlocked: readiness.pct >= 90 },
   ];
 }
 
@@ -118,6 +122,7 @@ function authErrorMessage(err) {
 function AuthPanel({ onDone }) {
   const [mode, setMode] = useState("signup"); // signup | signin | forgot
   const [name, setName] = useState("");
+  const [gender, setGender] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -133,7 +138,7 @@ function AuthPanel({ onDone }) {
     setLoading(true);
     try {
       if (mode === "signup") {
-        const profile = await signUpCloud(email, password, name || email.split("@")[0]);
+        const profile = await signUpCloud(email, password, name || email.split("@")[0], gender);
         if (profile) onDone(profile);
         else setInfo("Compte créé ! Ouvre le lien reçu par email pour l'activer (regarde aussi les spams).");
       } else if (mode === "forgot") {
@@ -158,6 +163,15 @@ function AuthPanel({ onDone }) {
       </div>
       {mode === "signup" && (
                <input className="profile-input" placeholder="Ton prénom" aria-label="Ton prénom" value={name} onChange={(e) => setName(e.target.value)} maxLength={30} />
+      )}
+      {mode === "signup" && (
+        <div className="gender-field" role="group" aria-label="Tu es (facultatif)">
+          <span className="gender-label">Tu es <small>(facultatif)</small></span>
+          {[["femme", "Femme"], ["homme", "Homme"]].map(([value, label]) => (
+            <button key={value} type="button" className={"gender-btn" + (gender === value ? " active" : "")} aria-pressed={gender === value}
+              onClick={() => setGender(gender === value ? "" : value)}>{label}</button>
+          ))}
+        </div>
       )}
       <input className="profile-input" type="email" placeholder="Email" aria-label="Adresse email" value={email} onChange={(e) => setEmail(e.target.value)} required />
       {mode !== "forgot" && (
@@ -202,7 +216,7 @@ function NewPasswordScreen({ onDone }) {
       <h1 className="progress-title">Nouveau mot de passe</h1>
       {saved ? (
         <div className="auth-form">
-          <p className="auth-info" role="status">Mot de passe modifié. Tu es connecté.</p>
+          <p className="auth-info" role="status">C'est bon, ton mot de passe est modifié.</p>
           <button type="button" className="btn-primary" onClick={onDone}>Continuer</button>
         </div>
       ) : (
@@ -274,7 +288,7 @@ function ProfileBar({ profile, mastery, readiness, onLocalProfile, onCloudDone, 
         {!open && mastery.attempted > 0 && (
           <button className="guest-progress" onClick={onOpenProgress}>
             <span>📈 Ma progression</span>
-            <span className="readiness-pill" title={readiness.message}>🎯 {readiness.pct}% prêt·e</span>
+            <span className="readiness-pill" title={readiness.message}>🎯 {readiness.pct}% {readiness.ready}</span>
           </button>
         )}
       </div>
@@ -291,7 +305,7 @@ function ProfileBar({ profile, mastery, readiness, onLocalProfile, onCloudDone, 
         </span>
       </button>
             {mastery.attempted > 0 && (
-        <span className="readiness-pill" title={readiness.message}>🎯 {readiness.pct}% prêt·e</span>
+        <span className="readiness-pill" title={readiness.message}>🎯 {readiness.pct}% {readiness.ready}</span>
       )}
            <button className="profile-logout" onClick={onLogout} title="Se déconnecter" aria-label="Se déconnecter">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -581,7 +595,7 @@ function LegalScreen({ onHome }) {
         <div className="course-section">
           <h2 className="course-section-title">Données personnelles</h2>
           <p className="course-section-body">
-            Si vous créez un compte, seules votre adresse email et vos statistiques de progression (questions vues, réussies) sont conservées, dans le seul but de synchroniser votre avancement entre appareils.
+            Si vous créez un compte, votre adresse email, votre prénom et vos statistiques de progression (questions vues, réussies) sont conservés pour synchroniser votre avancement entre appareils. Vous pouvez aussi indiquer si vous êtes une femme ou un homme : c'est facultatif et sert uniquement à adapter les textes qui s'adressent à vous.
           </p>
           <p className="course-section-body">
             Aucune donnée n'est vendue, partagée avec des tiers à des fins commerciales, ni utilisée pour de la publicité. Vous pouvez demander la suppression de votre compte et de vos données à tout moment via l'adresse de contact ci-dessus.
@@ -1127,7 +1141,7 @@ export default function App() {
   statsRef.current = stats;
 
   const mastery = useMemo(() => computeMastery(stats, QUESTIONS), [stats]);
-  const readiness = useMemo(() => computeReadiness(stats), [stats]);
+  const readiness = useMemo(() => computeReadiness(stats, profile?.gender), [stats, profile?.gender]);
   const badges = useMemo(
     () => computeBadges({ mastery, streak, readiness, examPassed }),
     [mastery, streak, readiness, examPassed]

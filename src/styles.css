@@ -469,6 +469,14 @@ html[data-theme="dark"] .explanation.ko { color: #FFD0CB; }
   cursor: pointer;
 }
 .auth-tab.active { background: var(--violet); color: #fff; border-color: var(--violet); }
+.gender-field { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.gender-label { font-size: 13px; font-weight: 700; padding: 0 4px 0 6px; }
+.gender-label small { font-weight: 600; color: var(--ink-soft); }
+.gender-btn {
+  flex: 1; min-height: 44px; min-width: 72px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper);
+  color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.gender-btn.active { background: var(--violet); color: #fff; border-color: var(--violet); }
 .auth-error { color: var(--red); font-size: 12.5px; margin: 0; font-weight: 600; }
 .auth-info { color: var(--green); font-size: 13px; margin: 0; font-weight: 600; line-height: 1.4; }
 .auth-link {

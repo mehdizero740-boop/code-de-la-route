@@ -60,7 +60,7 @@ function localSaveStats(profile, stats) {
 
 function userToProfile(user) {
   if (!user) return null;
-  return { id: user.id, name: user.user_metadata?.full_name || user.email, email: user.email, cloud: true };
+  return { id: user.id, name: user.user_metadata?.full_name || user.email, email: user.email, gender: user.user_metadata?.gender || "", cloud: true };
 }
 
 // Récupère le profil actif au chargement (session Supabase si connecté, sinon profil local).
@@ -87,11 +87,11 @@ export function subscribeAuth(callback, onRecovery) {
 }
 
 // Renvoie null si l'adresse doit d'abord être confirmée par email.
-export async function signUpCloud(email, password, name) {
+export async function signUpCloud(email, password, name, gender = "") {
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
-    options: { data: { full_name: name.trim() }, emailRedirectTo: window.location.origin },
+    options: { data: { full_name: name.trim(), ...(gender ? { gender } : {}) }, emailRedirectTo: window.location.origin },
   });
   if (error) throw error;
   return data.session ? userToProfile(data.user) : null;
