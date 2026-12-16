@@ -2,6 +2,7 @@ import React, { useState, useCallback, useEffect, useMemo, useRef } from "react"
 import { THEMES, QUESTIONS, getQuestionsByTheme } from "./data/questions.js";
 import { COURSES, getCourse } from "./data/courses.js";
 import InstallBanner from "./InstallBanner.jsx";
+import { speechSupported, isVoiceOn, setVoiceOn, speak, stopSpeaking, unlockSpeechOnFirstTap } from "./speech.js";
 import {
   cloudEnabled, getSessionProfile, subscribeAuth, signUpCloud, signInCloud,
   sendPasswordReset, updatePassword,
@@ -594,6 +595,9 @@ function LegalScreen({ onHome }) {
           <p className="course-section-body">
             Le contenu pédagogique (questions, explications, fiches de cours) est proposé à titre d'entraînement et ne constitue pas un document officiel de l'administration. Les questions s'appuient sur le code de la route en vigueur, sans garantie d'exhaustivité.
           </p>
+          <p className="course-section-body">
+            Images des panneaux : Roulex 45, Mathgb et d'autres contributeurs de <a href="https://commons.wikimedia.org/wiki/Category:SVG_road_signs_in_France" target="_blank" rel="noreferrer">Wikimedia Commons</a>, sous licences <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noreferrer">CC BY-SA 3.0</a> et <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noreferrer">4.0</a> (ou domaine public), converties en PNG.
+          </p>
         </div>
       </div>
     </div>
@@ -711,6 +715,8 @@ function QuestionImage({ src, alt }) {
   );
 }
 
+const LETTERS = ["A", "B", "C", "D", "E", "F"];
+
 function Quiz({ questions, exam = false, previousAnswers = [], onProgress, onFinish, onExit, onAnswer }) {
   // previousAnswers : réponses déjà données quand on reprend une série.
   const [index, setIndex] = useState(previousAnswers.length);
@@ -730,6 +736,34 @@ function Quiz({ questions, exam = false, previousAnswers = [], onProgress, onFin
   }, [qc]);
   const multi = shuffledAnswers.filter((a) => a.correct).length > 1;
 
+  // ---------- Lecture à voix haute ----------
+  const [voice, setVoice] = useState(isVoiceOn);
+  // Examen blanc : comme le jour J, le chrono démarre une fois la question lue.
+  const [examHold, setExamHold] = useState(() => exam && isVoiceOn());
+  const readQuestion = (onEnd) => speak([
+    qc.question,
+    multi ? "Plusieurs réponses possibles." : "",
+    ...shuffledAnswers.map((a, i) => `Réponse ${LETTERS[i]}. ${a.text}`),
+  ], onEnd);
+  const stopVoice = () => { stopSpeaking(); setExamHold(false); };
+  const toggleVoice = () => {
+    const on = !voice;
+    setVoice(on);
+    setVoiceOn(on);
+    if (on) readQuestion(); else stopVoice();
+  };
+  useEffect(() => {
+    if (!voice) return;
+    if (exam) setExamHold(true);
+    readQuestion(() => setExamHold(false));
+    return stopSpeaking;
+    // Seul le changement de question relance la lecture.
+  }, [index]);
+  useEffect(() => {
+    const onHide = () => { if (document.hidden) stopVoice(); };
+    document.addEventListener("visibilitychange", onHide);
+    return () => { document.removeEventListener("visibilitychange", onHide); stopSpeaking(); };
+  }, []);
 
   const toggleAnswer = (i) => {
     if (revealed) return;
@@ -745,6 +779,7 @@ function Quiz({ questions, exam = false, previousAnswers = [], onProgress, onFin
   const validate = () => {
     if (selected.length === 0) return;
     if (exam) { submitExamAnswer(); return; }
+    stopSpeaking();
     const isCorrect = isRight();
     if (isCorrect) setScore((s) => s + 1);
     const nextAnswers = [...answers, { question: qc, selected, correct: isCorrect }];
@@ -775,18 +810,18 @@ function Quiz({ questions, exam = false, previousAnswers = [], onProgress, onFin
   const submitRef = useRef(submitExamAnswer);
   submitRef.current = submitExamAnswer;
   useEffect(() => {
-    if (!exam) return;
+    if (!exam || examHold) return;
     // Basé sur l'heure de fin : le chrono reste juste même si l'onglet passe en arrière-plan.
     const deadline = Date.now() + EXAM_SECONDS * 1000;
     setSecondsLeft(EXAM_SECONDS);
-    window.scrollTo(0, 0);
     const timer = setInterval(() => {
       const left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
       setSecondsLeft(left);
       if (left === 0) { clearInterval(timer); submitRef.current(); }
     }, 250);
     return () => clearInterval(timer);
-  }, [exam, index]);
+  }, [exam, index, examHold]);
+  useEffect(() => { if (exam) { setSecondsLeft(EXAM_SECONDS); window.scrollTo(0, 0); } }, [exam, index]);
 
   const next = () => {
     if (index + 1 >= questions.length) onFinish({ score, total: questions.length, answers });
@@ -836,6 +871,17 @@ function Quiz({ questions, exam = false, previousAnswers = [], onProgress, onFin
           <div className="quiz-photo" style={{ backgroundImage: `url(${THEME_PHOTOS[qc.theme] || THEME_PHOTOS.divers})` }} />
         )}
         <h2 className="quiz-question">{qc.question}</h2>
+        {speechSupported && (
+          <div className="voice-bar">
+            <button className={"voice-btn" + (voice ? " on" : "")} onClick={toggleVoice} aria-pressed={voice}>
+              {voice ? "🔇 Couper la voix" : "🔊 Écouter les questions"}
+            </button>
+            {voice && !revealed && !examHold && (
+              <button className="voice-btn" onClick={() => readQuestion()}>🔁 Réécouter</button>
+            )}
+          </div>
+        )}
+        {examHold && <p className="quiz-hint">Le chrono démarre à la fin de la lecture.</p>}
         {multi && <p className="quiz-hint">Plusieurs réponses possibles</p>}
         <QuestionImage src={qc.image} alt={qc.question} />
                <div className="answers">
@@ -849,7 +895,7 @@ function Quiz({ questions, exam = false, previousAnswers = [], onProgress, onFin
                 <button className={cls} onClick={() => toggleAnswer(i)}>
                   <span className="answer-marker">
                     {multi ? (selected.includes(i) ? "☑" : "☐") : (selected.includes(i) ? "●" : "○")}
-                  </span>{a.text}
+                  </span><span><b className="answer-letter">{LETTERS[i]}.</b> {a.text}</span>
                 </button>
                 {isLastSelected && !exam && (
                   <button className="btn-primary answer-validate" onClick={validate}>Valider</button>
@@ -1030,6 +1076,8 @@ export default function App() {
     document.documentElement.setAttribute("data-theme", theme);
     try { localStorage.setItem("cdlr_theme", theme); } catch {}
   }, [theme]);
+
+  useEffect(() => unlockSpeechOnFirstTap(), []);
 
   // Chaque nouvel écran s'ouvre en haut de page.
   useEffect(() => { window.scrollTo(0, 0); }, [screen]);

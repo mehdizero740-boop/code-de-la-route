@@ -1,7 +1,8 @@
 // Banque de questions Code de la Route
 // Images de panneaux : reproductions officielles Wikimedia Commons (CC BY-SA)
 
-const WM = (code) => `https://commons.wikimedia.org/wiki/Special:FilePath/France_road_sign_${code}.svg`;
+// Panneaux hébergés avec le site (public/signs). Source : Wikimedia Commons, voir les mentions légales.
+const WM = (code) => `/signs/${code}.png`;
 
 export const THEMES = [
   { id: "signalisation", label: "Signalisation", icon: "🚸", color: "#C41E3A" },

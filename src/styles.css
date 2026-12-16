@@ -243,6 +243,12 @@ h1, h2, h3 { font-family: 'Sora', 'Manrope', sans-serif; letter-spacing: -0.01em
   margin-bottom: 14px; text-transform: uppercase; letter-spacing: 0.04em;
 }
 .quiz-question { font-size: 21px; line-height: 1.32; margin: 0 0 8px; font-weight: 700; }
+.voice-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+.voice-btn {
+  min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card);
+  color: var(--ink); font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
+}
+.voice-btn.on { background: var(--violet-wash); border-color: transparent; }
 .quiz-hint { color: var(--ink-soft); font-size: 13px; margin: 0 0 14px; font-style: italic; }
 .question-image-wrap { background: var(--paper); border-radius: var(--radius-sm); padding: 20px; display: flex; justify-content: center; margin: 16px 0; }
 .question-image { max-height: 160px; max-width: 100%; }
