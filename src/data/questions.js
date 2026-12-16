@@ -44,13 +44,13 @@ export const QUESTIONS = [
     { text: "Un pont mobile", correct: false },
     { text: "Une zone de travaux", correct: false },
     { text: "Une limitation de vitesse spécifique", correct: false },
-  ], "Ce panonceau annonce un passage à niveau équipé de barrières ou demi-barrières automatiques.", { image: WM("AB1"), difficulty: "facile" }),
+  ], "Ce panneau de danger annonce un passage à niveau équipé de barrières ou de demi-barrières.", { image: WM("A7"), difficulty: "facile" }),
 
   q("signalisation", "Que signifie ce panneau carré bleu ?", [
     { text: "Une indication utile", correct: true },
     { text: "Une interdiction absolue", correct: false },
     { text: "Un danger temporaire", correct: false },
-  ], "Les panneaux carrés à fond bleu sont des panneaux d'indication ou d'obligation, jamais des interdictions (rondes, listel rouge).", { image: WM("B4"), difficulty: "facile" }),
+  ], "Les panneaux carrés à fond bleu donnent une indication, ici un parking. Les obligations sont sur des panneaux ronds à fond bleu, les interdictions sur des panneaux ronds bordés de rouge.", { image: WM("C1a"), difficulty: "facile" }),
 
   q("signalisation", "Ce panneau triangulaire à listel rouge annonce :", [
     { text: "Un danger particulier", correct: true },
@@ -62,7 +62,7 @@ export const QUESTIONS = [
     { text: "La priorité à droite", correct: true },
     { text: "Un sens interdit", correct: false },
     { text: "Une aire de repos", correct: false },
-  ], "En l'absence de tout autre marquage, la priorité à droite reste la règle générale en France.", { image: WM("A14"), difficulty: "facile" }),
+  ], "En l'absence de tout autre marquage, la priorité à droite reste la règle générale en France.", { image: WM("AB1"), difficulty: "facile" }),
 
   q("signalisation", "Que devez-vous faire en voyant ce panneau ?", [
     { text: "Adapter votre conduite au danger annoncé", correct: true },
@@ -80,25 +80,25 @@ export const QUESTIONS = [
     { text: "Vrai", correct: true },
     { text: "Faux, il s'agit d'un nouveau danger", correct: false },
     { text: "Vrai, mais seulement pour les poids lourds", correct: false },
-  ], "Les panneaux avec bandes grises diagonales signalent la fin d'une interdiction ou obligation en cours, pour tous les usagers concernés.", { image: WM("B54"), difficulty: "facile" }),
+  ], "Un panneau rond blanc barré d'un trait noir en diagonale marque une fin d'interdiction. Celui-ci met fin à toutes les interdictions signalées auparavant aux véhicules en mouvement.", { image: WM("B31"), difficulty: "facile" }),
 
   q("signalisation", "À l'approche de ce panneau, vous devez :", [
     { text: "Ralentir, prêt à céder le passage", correct: true },
     { text: "Accélérer pour passer en premier", correct: false },
     { text: "Faire demi-tour", correct: false },
-  ], "Les panneaux annonçant un carrefour imposent la prudence : ralentir et anticiper les règles de priorité.", { image: WM("B2c"), difficulty: "facile" }),
+  ], "Ce panneau annonce une intersection où s'applique la priorité à droite : il faut ralentir et se préparer à céder le passage aux véhicules venant de droite.", { image: WM("AB1"), difficulty: "facile" }),
 
   q("signalisation", "Un panneau à fond bleu et forme carrée sert généralement à :", [
     { text: "Donner une indication utile", correct: true },
     { text: "Signaler une interdiction de circuler", correct: false },
     { text: "Annoncer un contrôle radar", correct: false },
-  ], "Le bleu est la couleur des panneaux d'indication et de certaines obligations en France, jamais des interdictions.", { image: WM("A13a"), difficulty: "facile" }),
+  ], "Un panneau carré à fond bleu donne une indication, ici une impasse. Il n'interdit rien et n'impose rien par lui-même.", { image: WM("C13a"), difficulty: "facile" }),
 
   q("signalisation", "Un panneau triangulaire avec listel rouge et pictogramme d'enfants annonce :", [
     { text: "Un lieu fréquenté par des enfants", correct: true },
     { text: "Un parc animalier", correct: false },
     { text: "Une aire de jeux réservée aux adultes", correct: false },
-  ], "Ce panneau de danger impose une vigilance accrue et une réduction de vitesse à l'approche d'écoles.", { difficulty: "facile" }),
+  ], "Ce panneau de danger impose une vigilance accrue et une réduction de vitesse à l'approche d'écoles.", { image: WM("A13a"), difficulty: "facile" }),
 
   q("priorites", "Dans un carrefour à sens giratoire signalé par des panneaux « cédez le passage », qui est prioritaire ?", [
     { text: "Les véhicules déjà engagés sur l'anneau", correct: true },
@@ -110,13 +110,13 @@ export const QUESTIONS = [
     { text: "À droite", correct: true },
     { text: "À gauche", correct: false },
     { text: "Au véhicule le plus rapide", correct: false },
-  ], "La priorité à droite est la règle par défaut de tout carrefour non signalé en agglomération.", { difficulty: "facile" }),
+  ], "La priorité à droite est la règle par défaut à toute intersection non signalée, en agglomération comme en dehors.", { difficulty: "facile" }),
 
   q("priorites", "Vous circulez sur une route prioritaire signalée par des panneaux losange jaune. À une intersection non protégée, vous devez :", [
     { text: "Continuer, vous êtes prioritaire", correct: true },
     { text: "Céder systématiquement le passage", correct: false },
     { text: "Vous arrêter avant de vous engager, par précaution", correct: false },
-  ], "Le losange jaune (panneau de priorité) confirme que vous conservez la priorité sur toute la portion de route ainsi signalée."),
+  ], "Le losange jaune (panneau de priorité) confirme que vous conservez la priorité sur toute la portion de route ainsi signalée.", { image: WM("AB6"), difficulty: "moyen" }),
 
   q("priorites", "Un véhicule prioritaire (pompiers, gyrophare et sirène activés) approche à un carrefour. Quelles sont les bonnes attitudes à adopter ?", [
     { text: "Faciliter son passage en vous écartant, même si cela implique de déroger temporairement à une règle de circulation", correct: true },
@@ -290,7 +290,7 @@ export const QUESTIONS = [
     { text: "Le 17", correct: false },
     { text: "Le 01", correct: false },
     { text: "Le 18", correct: false },
-  ], "Le 112 est le numéro d'urgence unique européen, accessible gratuitement même sans crédit ni carte SIM (le 17 et le 18 restent les numéros nationaux police et pompiers)."),
+  ], "Le 112 est le numéro d'urgence unique européen, gratuit même sans crédit. En France, il faut toutefois une carte SIM dans le téléphone. Le 17 et le 18 restent les numéros nationaux de la police et des pompiers.", { difficulty: "moyen" }),
 
   q("secours", "Une victime consciente qui se plaint de douleurs doit être :", [
     { text: "Laissée dans la position où elle se trouve, sauf danger immédiat", correct: true },
@@ -469,32 +469,32 @@ export const QUESTIONS = [
     { text: "Une simple recommandation", correct: false },
     { text: "Une interdiction valable uniquement le week-end", correct: false },
   ], "Les panneaux d'interdiction ont une valeur réglementaire contraignante, pas seulement indicative.", { image: WM("B9i"), difficulty: "facile" }),
-  q("signalisation", "Un passage à niveau annoncé par ce type de panonceau nécessite :", [
+  q("signalisation", "Un passage à niveau annoncé par ce panneau nécessite :", [
     { text: "De s'arrêter si les barrières se ferment", correct: true },
     { text: "D'accélérer pour passer avant la fermeture", correct: false },
     { text: "De s'arrêter uniquement si un train est visible", correct: false },
-  ], "S'engager sur un passage à niveau en cours de fermeture est extrêmement dangereux et interdit.", { image: WM("AB1"), difficulty: "facile" }),
+  ], "S'engager sur un passage à niveau en cours de fermeture est extrêmement dangereux et interdit.", { image: WM("A7"), difficulty: "facile" }),
   q("signalisation", "Quelles affirmations sur les panneaux carrés à fond bleu sont exactes ?", [
     { text: "Ils n'expriment jamais une interdiction, contrairement aux panneaux ronds à listel rouge", correct: true },
-    { text: "Ils peuvent indiquer une obligation ou une information utile", correct: true },
+    { text: "Ils donnent une indication utile, comme un parking ou une impasse", correct: true },
     { text: "Ils sont réservés aux autoroutes uniquement", correct: false },
     { text: "Ils ont la même valeur qu'un panneau rond à listel rouge", correct: false },
-  ], "La couleur et la forme encodent la nature juridique du panneau : le bleu carré n'interdit jamais.", { image: WM("B4") }),
+  ], "Le panneau carré bleu informe. L'obligation est portée par un panneau rond bleu, et l'interdiction par un panneau rond bordé de rouge.", { image: WM("C1a"), difficulty: "moyen" }),
   q("signalisation", "En zone rurale, ce panneau annonçant un carrefour vous rappelle surtout :", [
     { text: "De réduire votre vitesse par anticipation", correct: true },
     { text: "Que vous êtes automatiquement prioritaire", correct: false },
     { text: "Qu'aucune règle de priorité ne s'applique à ce carrefour", correct: false },
-  ], "L'anticipation et la réduction de vitesse restent la meilleure réponse à tout carrefour annoncé, prioritaire ou non.", { image: WM("A14"), difficulty: "facile" }),
-  q("signalisation", "Un panneau barré de bandes grises en diagonale, comme celui-ci, signale que :", [
+  ], "L'anticipation et la réduction de vitesse restent la meilleure réponse à tout carrefour annoncé, prioritaire ou non.", { image: WM("AB1"), difficulty: "facile" }),
+  q("signalisation", "Un panneau rond blanc barré en diagonale, comme celui-ci, signale que :", [
     { text: "Une prescription antérieure prend fin à cet endroit", correct: true },
     { text: "Une nouvelle interdiction commence", correct: false },
     { text: "Une limitation de vitesse plus stricte commence", correct: false },
-  ], "Le barré diagonal gris est le code visuel générique de fin de prescription en signalisation française.", { image: WM("B54"), difficulty: "facile" }),
+  ], "La barre diagonale est le signe visuel d'une fin de prescription en signalisation française.", { image: WM("B31"), difficulty: "facile" }),
   q("signalisation", "Un panneau à fond jaune losange indique :", [
     { text: "Une route à caractère prioritaire", correct: true },
     { text: "Une route interdite aux poids lourds", correct: false },
     { text: "Une aire de service prochaine", correct: false },
-  ], "Le losange jaune signale et rappelle le caractère prioritaire d'une route sur les voies qui la croisent.", { difficulty: "facile" }),
+  ], "Le losange jaune signale et rappelle le caractère prioritaire d'une route sur les voies qui la croisent.", { image: WM("AB6"), difficulty: "facile" }),
 
   // Priorités
   
@@ -523,11 +523,11 @@ export const QUESTIONS = [
     { text: "À la voiture qui tourne", correct: false },
     { text: "À la voiture, car elle est toujours prioritaire sur les cyclistes", correct: false },
   ], "Un véhicule qui change de direction doit céder le passage à celui qui poursuit sa trajectoire, cycliste inclus."),
-  q("priorites", "À une intersection avec feux clignotants orange sur les deux axes, la règle qui s'applique est :", [
+  q("priorites", "À une intersection avec feux orange clignotants sur les deux axes et sans panneau de priorité, la règle qui s'applique est :", [
     { text: "La priorité à droite", correct: true },
     { text: "Le premier arrivé passe en premier", correct: false },
     { text: "L'arrêt obligatoire comme à un STOP", correct: false },
-  ], "Le feu orange clignotant sur tous les axes équivaut à une absence de signalisation lumineuse : la priorité à droite reprend."),
+  ], "Le feu orange clignotant sur tous les axes équivaut à une absence de signalisation lumineuse : la priorité à droite reprend.", { difficulty: "moyen" }),
   q("priorites", "Sur une place où plusieurs routes convergent sans priorité claire, la règle de base à appliquer est :", [
     { text: "La priorité à droite, systématiquement", correct: true },
     { text: "La priorité au véhicule le plus gros", correct: false },
@@ -781,13 +781,13 @@ export const QUESTIONS = [
     { text: "Les véhicules venant des voies latérales", correct: true },
     { text: "Uniquement votre rétroviseur", correct: false },
     { text: "Uniquement la voie que vous quittez", correct: false },
-  ], "L'anticipation d'un carrefour implique une vérification active de toutes les directions d'où peuvent surgir d'autres véhicules.", { image: WM("A14"), difficulty: "facile" }),
+  ], "L'anticipation d'un carrefour implique une vérification active de toutes les directions d'où peuvent surgir d'autres véhicules.", { image: WM("AB1"), difficulty: "facile" }),
   q("signalisation", "Concernant un panneau d'obligation à fond bleu, comme celui-ci :", [
     { text: "Il doit être respecté impérativement", correct: true },
     { text: "Il a la même valeur contraignante qu'un panneau d'interdiction", correct: true },
     { text: "Il ne s'applique que si la circulation le permet", correct: false },
     { text: "Il est purement indicatif, sans caractère obligatoire", correct: false },
-  ], "Les panneaux d'obligation ont la même valeur contraignante que les panneaux d'interdiction, malgré leur couleur différente.", { image: WM("B4") }),
+  ], "Les panneaux d'obligation ont la même valeur contraignante que les panneaux d'interdiction, malgré leur couleur différente.", { image: WM("B21-1"), difficulty: "moyen" }),
   q("signalisation", "Face à un panneau rond à listel rouge sans pictogramme identifiable de loin, la meilleure attitude est de :", [
     { text: "Ralentir pour l'identifier", correct: true },
     { text: "L'ignorer si vous ne le reconnaissez pas immédiatement", correct: false },
@@ -797,7 +797,7 @@ export const QUESTIONS = [
     { text: "Ne jamais s'arrêter sur les voies", correct: true },
     { text: "S'arrêter n'importe où pour observer les trains", correct: false },
     { text: "S'arrêter uniquement si un train est visible au loin", correct: false },
-  ], "Il ne faut jamais s'immobiliser sur un passage à niveau, même en cas de bouchon de l'autre côté.", { image: WM("AB1"), difficulty: "facile" }),
+  ], "Il ne faut jamais s'immobiliser sur un passage à niveau, même en cas de bouchon de l'autre côté.", { image: WM("A7"), difficulty: "facile" }),
   q("signalisation", "Les panneaux de signalisation en France sont définis par :", [
     { text: "Une instruction interministérielle", correct: true },
     { text: "Chaque commune selon ses propres règles", correct: false },
@@ -805,21 +805,21 @@ export const QUESTIONS = [
   ], "La signalisation routière obéit à un cadre réglementaire national unique, garantissant son uniformité sur tout le territoire.", { difficulty: "facile" }),
 
   // Priorité
-    q("priorites", "Un véhicule circulant en sens interdit dans une rue à sens unique doit :", [
+    q("priorites", "Face à une rue en sens interdit, un automobiliste doit :", [
     { text: "Ne jamais s'y engager, quelle que soit l'urgence perçue", correct: true },
-    { text: "Peut s'y engager brièvement si la rue est vide", correct: false },
-    { text: "Peut s'y engager la nuit si aucune circulation n'est visible", correct: false },
+    { text: "S'y engager brièvement si la rue est vide", correct: false },
+    { text: "S'y engager la nuit si aucune circulation n'est visible", correct: false },
   ], "Le sens interdit ne souffre d'aucune exception liée à l'appréciation personnelle du conducteur.", { difficulty: "facile" }),
   q("priorites", "Vous voulez déboîter pour dépasser un véhicule. La priorité de circulation appartient :", [
     { text: "Aux véhicules déjà sur cette voie", correct: true },
     { text: "À vous, car vous avez mis votre clignotant", correct: false },
     { text: "Aux piétons uniquement dans ce cas", correct: false },
   ], "Mettre son clignotant signale une intention mais ne crée aucune priorité ; il faut s'assurer que la voie est libre."),
-  q("priorites", "À un carrefour équipé de feux tricolores en panne totale (éteints), vous devez :", [
+  q("priorites", "À un carrefour dont les feux tricolores sont en panne totale (éteints), sans panneau de priorité, vous devez :", [
     { text: "Appliquer la priorité à droite", correct: true },
     { text: "Vous arrêter et attendre le retour du courant", correct: false },
     { text: "Laisser passer le véhicule le plus rapide", correct: false },
-  ], "Un feu éteint équivaut à une absence de signalisation lumineuse : les règles de priorité habituelles reprennent leur cours."),
+  ], "Un feu éteint ne donne plus aucune règle. S'il y a des panneaux (STOP, cédez le passage, route prioritaire), ils s'appliquent ; sinon, c'est la priorité à droite.", { difficulty: "moyen" }),
   q("priorites", "Sur une route à trois voies dont la voie centrale est réservée au dépassement alterné, la priorité pour l'utiliser va :", [
     { text: "Au véhicule qui s'y engage en premier", correct: true },
     { text: "Toujours au sens de circulation le plus fréquenté", correct: false },
@@ -1030,32 +1030,32 @@ export const QUESTIONS = [
     { text: "Ralentir pour céder le passage à l'anneau", correct: true },
     { text: "Vous arrêter immédiatement à la vue du panneau", correct: false },
     { text: "Accélérer pour vous y engager avant les autres", correct: false },
-  ], "Le panneau annonce, il n'impose pas d'arrêt immédiat, mais une préparation à la manœuvre à venir.", { image: WM("A14"), difficulty: "facile" }),
+  ], "Le panneau annonce, il n'impose pas d'arrêt immédiat, mais une préparation à la manœuvre à venir.", { image: WM("AB25"), difficulty: "facile" }),
   q("signalisation", "Un panneau carré bleu représentant un parking indique :", [
     { text: "La présence d'une zone de stationnement autorisée", correct: true },
     { text: "Une interdiction de s'arrêter", correct: false },
     { text: "Une zone réservée aux taxis uniquement", correct: false },
-  ], "Les panneaux d'indication bleus signalent des services ou aménagements utiles aux usagers, comme les parkings.", { image: WM("B4"), difficulty: "facile" }),
+  ], "Les panneaux d'indication bleus signalent des services ou aménagements utiles aux usagers, comme les parkings.", { image: WM("C1a"), difficulty: "facile" }),
   q("signalisation", "La combinaison d'un panneau rond à listel rouge et d'un panonceau « sauf riverains » signifie que l'interdiction :", [
     { text: "Ne s'applique pas aux résidents", correct: true },
     { text: "S'applique à tous sans exception", correct: false },
     { text: "Ne concerne que les poids lourds", correct: false },
-  ], "Le panonceau restreint le champ d'application de l'interdiction principale à certaines catégories d'usagers.", { image: WM("B9i"), difficulty: "facile" }),
+  ], "Le panonceau restreint le champ d'application de l'interdiction principale à certaines catégories d'usagers.", { image: WM("B0"), difficulty: "facile" }),
   q("signalisation", "Sur autoroute, un panneau annonçant un passage à niveau serait :", [
     { text: "Incohérent", correct: true },
     { text: "Fréquent aux abords des gares", correct: false },
     { text: "Un simple ralentisseur signalé différemment", correct: false },
-  ], "La conception des autoroutes exclut par nature tout croisement à niveau avec une voie ferrée.", { image: WM("AB1"), difficulty: "facile" }),
+  ], "La conception des autoroutes exclut par nature tout croisement à niveau avec une voie ferrée.", { image: WM("A7"), difficulty: "facile" }),
 
   // Priorités
   q("priorites", "Vous circulez sur une voie qui se rétrécit et fusionne avec une autre voie (principe de la fermeture éclair). Vous devez :", [
     { text: "Laisser s'insérer alternativement un véhicule de chaque file", correct: true },
     { text: "Empêcher les véhicules de l'autre file de s'insérer", correct: false },
     { text: "Accélérer pour passer avant la fusion des voies", correct: false },
-  ], "Le principe de la fermeture éclair, désormais inscrit dans le code, impose une insertion alternée fluide et courtoise."),
+  ], "Laisser passer un véhicule sur deux évite les à-coups et les conflits quand deux files n'en font plus qu'une. C'est une règle de bonne conduite, qui ne dispense pas de respecter la signalisation en place.", { difficulty: "moyen" }),
   q("priorites", "Un véhicule arrivant sur une place où le marquage au sol indique des flèches de direction obligatoires doit :", [
     { text: "Suivre la direction imposée par le marquage", correct: true },
-    { text: "Peut ignorer le marquage s'il connaît une meilleure route", correct: false },
+    { text: "Ignorer le marquage s'il connaît une meilleure route", correct: false },
     { text: "Suivre le marquage uniquement si la circulation est dense", correct: false },
   ], "Le marquage au sol directionnel a une valeur réglementaire équivalente aux panneaux.", { difficulty: "facile" }),
   q("priorites", "Face à un train routier (camion avec remorque) qui négocie un rond-point, vous devez :", [
@@ -1216,31 +1216,31 @@ export const QUESTIONS = [
     { text: "N'a qu'une valeur indicative sur terrain privé", correct: false },
     { text: "N'a de valeur qu'entre 8h et 20h", correct: false },
   ], "Dès lors qu'il est implanté conformément à la réglementation, un panneau STOP s'impose quel que soit le contexte de son emplacement.", { image: WM("AB4") }),
-  q("signalisation", "Vous voyez un cédez-le-passage suivi d'un panonceau indiquant la distance visuelle disponible. Cela vous aide à :", [
-    { text: "Évaluer si vous pouvez vous engager", correct: true },
-    { text: "Connaître la vitesse maximale autorisée", correct: false },
-    { text: "Repérer la présence d'un radar automatique", correct: false },
-  ], "Ce panonceau informe sur la distance de visibilité réelle disponible pour s'engager en sécurité au carrefour.", { image: WM("AB3a"), difficulty: "facile" }),
+  q("signalisation", "Ce panneau est complété par un panonceau « 150 m ». Cela signifie que :", [
+    { text: "L'intersection où céder le passage est à 150 m", correct: true },
+    { text: "La visibilité au carrefour est limitée à 150 m", correct: false },
+    { text: "Il faut céder le passage pendant 150 m", correct: false },
+  ], "Le panonceau de distance indique combien il reste à parcourir avant l'intersection où il faudra céder le passage.", { image: WM("AB3a"), difficulty: "facile" }),
   q("signalisation", "Un panneau de danger « chaussée rétrécie » impose de :", [
     { text: "Ralentir et s'adapter à la signalisation", correct: true },
     { text: "Accélérer pour passer avant les autres véhicules", correct: false },
     { text: "Accélérer pour anticiper le rétrécissement", correct: false },
-  ], "Un rétrécissement de chaussée impose prudence et parfois une priorité de passage à déterminer selon la signalisation locale.", { image: WM("A4"), difficulty: "facile" }),
-  q("signalisation", "Ce panneau annonçant un carrefour où vous êtes prioritaire reste valable jusqu'à :", [
-    { text: "Un nouveau panneau la modifiant", correct: true },
-    { text: "300 mètres fixes dans tous les cas", correct: false },
-    { text: "100 mètres, quelle que soit la route", correct: false },
-  ], "La validité d'une signalisation de priorité s'étend jusqu'au prochain élément de signalisation qui la modifie explicitement.", { image: WM("A14"), difficulty: "facile" }),
+  ], "Un rétrécissement de chaussée impose prudence et parfois une priorité de passage à déterminer selon la signalisation locale.", { image: WM("A3"), difficulty: "facile" }),
+  q("signalisation", "Ce panneau vous donne la priorité :", [
+    { text: "À la prochaine intersection seulement", correct: true },
+    { text: "À toutes les intersections, jusqu'à un panneau de fin", correct: false },
+    { text: "Pendant 300 mètres exactement", correct: false },
+  ], "Ce panneau triangulaire ne vaut que pour l'intersection qu'il annonce. C'est le losange jaune qui donne la priorité à toutes les intersections de la route.", { image: WM("AB2"), difficulty: "facile" }),
   q("signalisation", "Un panneau bleu carré avec un « P » indique :", [
     { text: "Un emplacement de stationnement autorisé", correct: true },
     { text: "Un poste de police", correct: false },
     { text: "Un parking réservé aux professionnels uniquement", correct: false },
-  ], "Le pictogramme « P » sur fond bleu est le symbole normalisé du stationnement.", { image: WM("B4"), difficulty: "facile" }),
+  ], "Le pictogramme « P » sur fond bleu est le symbole normalisé du stationnement.", { image: WM("C1a"), difficulty: "facile" }),
   q("signalisation", "Face à un panneau d'interdiction accompagné d'un panonceau horaire, l'interdiction :", [
     { text: "Ne s'applique que pendant les horaires précisés sur le panonceau", correct: true },
     { text: "S'applique en permanence quel que soit le panonceau", correct: false },
     { text: "Ne s'applique que le week-end, quel que soit l'horaire indiqué", correct: false },
-  ], "Le panonceau horaire restreint la portée temporelle de l'interdiction principale.", { image: WM("B9i"), difficulty: "facile" }),
+  ], "Le panonceau horaire restreint la portée temporelle de l'interdiction principale.", { image: WM("B0"), difficulty: "facile" }),
 
   // Priorités
   q("priorites", "Sur une chaussée à sens unique élargie ponctuellement pour permettre un croisement, la priorité va généralement :", [
@@ -1394,12 +1394,12 @@ export const QUESTIONS = [
     { text: "De ne pas anticiper une cession de priorité nécessaire", correct: true },
     { text: "De payer une amende automatiquement", correct: false },
     { text: "Uniquement un risque d'amende, rien d'autre", correct: false },
-  ], "La distraction réduit la capacité d'anticipation nécessaire à l'approche de tout carrefour, qu'il soit prioritaire ou non.", { image: WM("A14") }),
-  q("signalisation", "Un panneau carré bleu représentant une flèche est généralement :", [
-    { text: "Une obligation de direction à suivre", correct: true },
-    { text: "Une simple suggestion d'itinéraire", correct: false },
-    { text: "Une simple décoration sans valeur légale", correct: false },
-  ], "Les flèches directionnelles sur fond bleu ont valeur d'obligation de direction, contrairement à une indication touristique.", { image: WM("B4"), difficulty: "facile" }),
+  ], "La distraction réduit la capacité d'anticipation nécessaire à l'approche de tout carrefour, qu'il soit prioritaire ou non.", { image: WM("AB1"), difficulty: "moyen" }),
+  q("signalisation", "Un panneau rond bleu avec une flèche blanche, comme celui-ci, indique :", [
+    { text: "Une direction obligatoire", correct: true },
+    { text: "Un itinéraire simplement conseillé", correct: false },
+    { text: "Un sens de circulation réservé aux bus", correct: false },
+  ], "Rond et bleu : c'est une obligation. Vous devez suivre la direction indiquée par la flèche.", { image: WM("B21b"), difficulty: "facile" }),
 
   // Priorités
   q("priorites", "Un cycliste tourne à gauche en ayant préalablement levé le bras pour signaler son intention. Vous devez :", [
@@ -1533,12 +1533,12 @@ export const QUESTIONS = [
     { text: "De réduire sa vitesse", correct: true },
     { text: "De klaxonner pour signaler son passage", correct: false },
     { text: "D'accélérer pour traverser rapidement la zone", correct: false },
-  ], "Les zones de travaux exigent une vigilance accrue pour la sécurité du personnel et des autres usagers.", { image: WM("A4"), difficulty: "facile" }),
+  ], "Les zones de travaux exigent une vigilance accrue pour la sécurité du personnel et des autres usagers.", { image: WM("AK5"), difficulty: "facile" }),
   q("signalisation", "Un panneau annonçant un carrefour peut être positionné à une distance variable selon :", [
     { text: "La vitesse pratiquée sur la route", correct: true },
     { text: "Une distance fixe unique en toute circonstance", correct: false },
     { text: "La taille de la commune traversée", correct: false },
-  ], "La distance d'implantation d'un panneau tient compte de la vitesse pratiquée pour garantir un temps d'anticipation suffisant.", { image: WM("A14") }),
+  ], "La distance d'implantation d'un panneau tient compte de la vitesse pratiquée pour garantir un temps d'anticipation suffisant.", { image: WM("AB1"), difficulty: "moyen" }),
 
   // Priorités
   q("priorites", "Un véhicule effectuant un demi-tour au milieu d'une route doit céder le passage :", [
@@ -1670,7 +1670,7 @@ export const QUESTIONS = [
     { text: "Traversée d'animaux sur la chaussée", correct: true },
     { text: "Présence d'un refuge animalier à proximité", correct: false },
     { text: "Zone de chasse autorisée", correct: false },
-  ], "Ce panneau prévient d'un risque de collision avec la faune sauvage, fréquent en zone boisée ou rurale.", { image: WM("A4"), difficulty: "facile" }),
+  ], "Ce panneau prévient d'un risque de collision avec la faune sauvage, fréquent en zone boisée ou rurale.", { image: WM("A15b"), difficulty: "facile" }),
 
   // Priorités
   q("priorites", "Vous arrivez à un carrefour où la signalisation semble contradictoire (panneau prioritaire mais marquage effacé suggérant une priorité à droite). Vous devez :", [
@@ -1797,7 +1797,7 @@ export const QUESTIONS = [
     { text: "Adapter sa vitesse et utiliser le frein moteur", correct: true },
     { text: "Accélérer pour prendre de l'élan avant la pente", correct: false },
     { text: "Utiliser uniquement le frein à main en descente", correct: false },
-  ], "Les fortes déclivités nécessitent une gestion anticipée de la vitesse pour éviter une surchauffe des freins.", { image: WM("A4"), difficulty: "facile" }),
+  ], "Les fortes déclivités nécessitent une gestion anticipée de la vitesse pour éviter une surchauffe des freins.", { image: WM("A16"), difficulty: "facile" }),
 
   // Priorités
   q("priorites", "Un véhicule sortant d'un parking souterrain avec un signal sonore d'avertissement doit :", [
@@ -1913,7 +1913,7 @@ export const QUESTIONS = [
     { text: "Réduire sa vitesse", correct: true },
     { text: "Accélérer pour quitter rapidement la zone à risque", correct: false },
     { text: "Rouler au centre de la chaussée uniquement", correct: false },
-  ], "Les zones récemment traitées en gravillons présentent un risque de projection et une adhérence réduite, nécessitant prudence.", { image: WM("A4"), difficulty: "facile" }),
+  ], "Les zones récemment traitées en gravillons présentent un risque de projection et une adhérence réduite, nécessitant prudence.", { image: WM("AK22"), difficulty: "facile" }),
 
   // Priorités
   q("priorites", "Un véhicule quittant une aire de stationnement en marche arrière pour rejoindre la chaussée doit :", [
@@ -2029,7 +2029,7 @@ export const QUESTIONS = [
     { text: "Un carrefour à feux se trouve plus loin", correct: true },
     { text: "Les feux sont en panne à cet endroit", correct: false },
     { text: "Les feux ne fonctionnent que la nuit", correct: false },
-  ], "Ce panneau prévient simplement de la présence prochaine d'une signalisation lumineuse, permettant l'anticipation.", { image: WM("A4") }),
+  ], "Ce panneau prévient simplement de la présence prochaine d'une signalisation lumineuse, permettant l'anticipation.", { image: WM("A17"), difficulty: "moyen" }),
 
   // Priorités
   q("priorites", "Sur une voie où un marquage au sol « cédez le passage » (triangle blanc) est peint sans panneau associé visible, vous devez :", [
@@ -2077,7 +2077,7 @@ export const QUESTIONS = [
     { text: "Rouler à vitesse modérée et rester vigilant", correct: true },
     { text: "Rouler aussi vite que possible pour limiter le temps d'exposition", correct: false },
     { text: "Klaxonner en continu pour signaler sa présence", correct: false },
-  ], "La circulation interfiles, même autorisée dans certains départements à titre expérimental, impose une vitesse mesurée et une grande vigilance."),
+  ], "La circulation inter-files est autorisée sous conditions depuis janvier 2025 : 50 km/h au maximum, et 30 km/h si l'une des files est à l'arrêt.", { difficulty: "moyen" }),
 
   // Premiers secours
   q("secours", "Une victime présentant une plaie avec un corps étranger planté (couteau, débris) doit être traitée en :", [
@@ -2120,7 +2120,7 @@ export const QUESTIONS = [
     { text: "Les véhicules hauts", correct: true },
     { text: "Uniquement les motos", correct: false },
     { text: "Uniquement les voitures de sport", correct: false },
-  ], "La prise au vent est plus importante pour les véhicules à grande surface latérale, nécessitant une vigilance accrue.", { image: WM("A4") }),
+  ], "La prise au vent est plus importante pour les véhicules à grande surface latérale, nécessitant une vigilance accrue.", { image: WM("A24"), difficulty: "moyen" }),
 
   // Priorités
   q("priorites", "Un véhicule circulant sur une route prioritaire qui bifurque légèrement à un carrefour reste prioritaire :", [
@@ -2223,11 +2223,11 @@ export const QUESTIONS = [
   /* ===== VAGUE 13 ===== */
 
   // Signalisation
-  q("signalisation", "Un panneau STOP couplé à un panonceau « toutes directions » impose l'arrêt :", [
+  q("signalisation", "À ce panneau STOP, l'obligation de s'arrêter s'applique :", [
     { text: "Quelle que soit votre direction", correct: true },
     { text: "Uniquement si vous continuez tout droit", correct: false },
     { text: "Uniquement si vous tournez à gauche", correct: false },
-  ], "Ce panonceau précise que l'obligation d'arrêt s'applique sans exception, peu importe la manœuvre prévue ensuite.", { image: WM("AB4"), difficulty: "facile" }),
+  ], "L'arrêt au STOP est obligatoire quelle que soit la manœuvre prévue ensuite : tout droit, à gauche ou à droite.", { image: WM("AB4"), difficulty: "facile" }),
   q("signalisation", "Le panneau cédez-le-passage reste valable même en cas de :", [
     { text: "Mauvaise visibilité du carrefour", correct: true },
     { text: "Beau temps uniquement", correct: false },
@@ -2239,12 +2239,12 @@ export const QUESTIONS = [
     { text: "Laisser passer les véhicules venant en face", correct: true },
     { text: "Passer en premier systématiquement", correct: false },
     { text: "Attendre l'accord d'un agent avant de vous engager", correct: false },
-  ], "La signalisation de circulation alternée par panneaux B15/C18 détermine clairement qui doit céder le passage."),
+  ], "La signalisation de circulation alternée par panneaux B15/C18 détermine clairement qui doit céder le passage.", { image: WM("B15"), difficulty: "moyen" }),
   q("priorites", "Un motard doublant une file de voitures à l'arrêt (circulation interfiles) dans une zone où c'est autorisé doit céder le passage :", [
-    { text: "À tout véhicule qui changerait subitement de voie", correct: true },
+    { text: "À tout véhicule déjà en train de changer de voie", correct: true },
     { text: "À personne, il est prioritaire dans le couloir qu'il emprunte", correct: false },
     { text: "Uniquement aux autres motards", correct: false },
-  ], "La circulation interfiles impose une vigilance renforcée car les autres véhicules peuvent changer de voie sans anticiper sa présence."),
+  ], "En inter-files, le motard ne dispose d'aucune priorité : il doit rester prêt à ralentir, car les voitures peuvent changer de voie sans l'avoir vu.", { difficulty: "moyen" }),
 
   // Vitesse & distances
   q("vitesse", "Un panneau de rappel de vitesse après une sortie d'autoroute confirme que :", [
@@ -2335,10 +2335,10 @@ export const QUESTIONS = [
 
   // Signalisation
   q("signalisation", "Un panneau STOP à la sortie d'un chantier temporaire mobile (camion de travaux) a la même valeur qu'un panneau fixe :", [
-    { text: "Oui, elle a pleine valeur réglementaire", correct: true },
-    { text: "Non, elle n'a qu'une valeur indicative", correct: false },
+    { text: "Oui, il a pleine valeur réglementaire", correct: true },
+    { text: "Non, il n'a qu'une valeur indicative", correct: false },
     { text: "Seulement si un agent est présent à proximité", correct: false },
-  ], "Toute signalisation temporaire correctement mise en place par un gestionnaire habilité a la même force obligatoire qu'une signalisation permanente.", { image: WM("AB4") }),
+  ], "Toute signalisation temporaire correctement mise en place par un gestionnaire habilité a la même force obligatoire qu'une signalisation permanente.", { image: WM("AB4"), difficulty: "moyen" }),
   q("signalisation", "Un cédez-le-passage positionné à la jonction d'une voie verte (piste multi-usages) et d'une route impose de céder :", [
     { text: "Aux piétons et cyclistes engagés", correct: true },
     { text: "Uniquement aux véhicules motorisés éventuels", correct: false },
@@ -2346,11 +2346,11 @@ export const QUESTIONS = [
   ], "Les voies vertes accueillent une diversité d'usagers non motorisés à qui la priorité doit être cédée selon la signalisation en place.", { image: WM("AB3a") }),
 
   // Priorités
-  q("priorites", "À un carrefour où un panneau de priorité ponctuelle (triangle inversé jaune isolé) est visible sans continuité de signalisation, celui-ci s'applique :", [
-    { text: "Uniquement à ce carrefour précis, sans effet sur les suivants", correct: true },
-    { text: "À tous les carrefours suivants sur plusieurs kilomètres", correct: false },
+  q("priorites", "Ce panneau triangulaire, qui vous annonce prioritaire, s'applique :", [
+    { text: "Uniquement à l'intersection annoncée, sans effet sur les suivantes", correct: true },
+    { text: "À toutes les intersections suivantes sur plusieurs kilomètres", correct: false },
     { text: "À tout le département", correct: false },
-  ], "Un panneau de priorité ponctuel ne concerne que le carrefour où il est implanté, sauf signalisation de continuité explicite."),
+  ], "Sa priorité est ponctuelle : elle ne concerne que l'intersection annoncée, contrairement au losange jaune.", { image: WM("AB2"), difficulty: "moyen" }),
   q("priorites", "Sur une route où la priorité à droite s'applique, un vélo arrivant de la droite est traité :", [
     { text: "Exactement comme un véhicule motorisé pour l'application de cette règle", correct: true },
     { text: "Sans droit de priorité, réservé aux seuls véhicules motorisés", correct: false },
@@ -3149,7 +3149,7 @@ export const QUESTIONS = [
     { text: "Depuis un téléphone verrouillé", correct: true },
     { text: "Uniquement depuis un téléphone fixe", correct: false },
     { text: "Uniquement avec un forfait actif", correct: false },
-  ], "Cette particularité technique du 112 en fait un numéro accessible en toutes circonstances, y compris en cas de perte de la carte SIM.", { difficulty: "facile" }),
+  ], "Le 112 peut être composé sans déverrouiller le téléphone et sans crédit. En France, une carte SIM doit cependant être présente : sans elle, l'appel ne passe pas.", { difficulty: "facile" }),
   q("secours", "Pour signaler une situation dangereuse ou une agression dans les transports en commun, le numéro dédié est le :", [
     { text: "3117, ou par SMS au 31 177", correct: true },
     { text: "18, comme pour tout accident", correct: false },
@@ -3585,7 +3585,7 @@ export const QUESTIONS = [
     { text: "Une amende de 135 € et un retrait de 4 points", correct: true },
     { text: "Un simple avertissement sans amende ni retrait", correct: false },
     { text: "Une amende de 35 € sans retrait de points", correct: false },
-  ], "Cette contravention de 4e classe, prévue à l'article R422-3 du code de la route, peut également entraîner une suspension du permis jusqu'à 3 ans.", { image: WM("AB1") }),
+  ], "Cette contravention de 4e classe, prévue à l'article R422-3 du code de la route, peut également entraîner une suspension du permis jusqu'à 3 ans.", { image: WM("A7"), difficulty: "moyen" }),
   q("divers", "Sur un passage à niveau sans barrière, signalé par une croix de Saint-André, le conducteur doit :", [
     { text: "S'assurer qu'aucun train n'approche", correct: true },
     { text: "Ralentir simplement sans obligation de s'arrêter", correct: false },
@@ -3645,7 +3645,7 @@ export const QUESTIONS = [
     { text: "Les cyclistes à passer au rouge dans la direction indiquée", correct: true },
     { text: "Tous les véhicules à franchir le feu rouge sans restriction", correct: false },
     { text: "Uniquement les piétons à traverser en dehors du passage clouté", correct: false },
-  ], "Ce dispositif, propre aux cyclistes (et depuis 2024 aux utilisateurs d'EDPM), transforme localement le feu rouge en simple cédez-le-passage.", { image: WM("M12") }),
+  ], "Ce dispositif, propre aux cyclistes (et depuis 2024 aux utilisateurs d'EDPM), transforme localement le feu rouge en simple cédez-le-passage.", { image: WM("M12D"), difficulty: "moyen" }),
   q("usagers", "En présence d'un panneau M12, un cycliste franchissant le feu rouge doit malgré tout :", [
     { text: "Céder le passage aux piétons et aux véhicules ayant le feu vert", correct: true },
     { text: "Avoir une priorité absolue sur tous les autres usagers du carrefour", correct: false },
@@ -3812,7 +3812,7 @@ export const QUESTIONS = [
     { text: "S'arrêter, sauf s'il ne peut le faire en toute sécurité", correct: true },
     { text: "Continuer normalement, l'orange n'étant qu'un simple avertissement", correct: false },
     { text: "Ralentir fortement sans obligation d'arrêt", correct: false },
-  ], "Contrairement à une idée répandue, le feu orange fixe est un feu d'arrêt à part entière, avec une exception limitée aux situations où freiner serait dangereux.", { image: WM("A2b"), difficulty: "difficile" }),
+  ], "Contrairement à une idée répandue, le feu orange fixe est un feu d'arrêt à part entière, avec une exception limitée aux situations où freiner serait dangereux.", { image: WM("A17"), difficulty: "difficile" }),
   q("signalisation", "Le franchissement injustifié d'un feu orange fixe est sanctionné par une amende forfaitaire de :", [
     { text: "35 €, sans retrait de points sur le permis", correct: true },
     { text: "135 € et un retrait de 4 points, comme pour un feu rouge", correct: false },
@@ -4015,7 +4015,7 @@ export const QUESTIONS = [
     { text: "« Sauf vélos », autorisant les cyclistes à circuler à contresens", correct: true },
     { text: "Une interdiction totale sans aucune exception", correct: false },
     { text: "« Sauf riverains », autorisant les seuls résidents", correct: false },
-  ], "Ce panonceau est l'élément de signalisation obligatoire signalant explicitement un double sens cyclable en dehors des zones 30."),
+  ], "Ce panonceau est l'élément de signalisation obligatoire signalant explicitement un double sens cyclable en dehors des zones 30.", { image: WM("M9v2"), difficulty: "moyen" }),
   q("usagers", "Un automobiliste qui s'engage par erreur à contresens dans une rue à sens unique réservée aux cyclistes en double sens risque :", [
     { text: "Une amende de 135 € et un retrait de 4 points", correct: true },
     { text: "Aucune sanction, seuls les cyclistes étant concernés par cette règle", correct: false },
@@ -4049,15 +4049,15 @@ export const QUESTIONS = [
     { text: "Un véhicule appartenant à une administration publique", correct: false },
   ], "Ce gyrophare a une simple fonction d'avertissement de danger lié à la lenteur ou à l'encombrement du véhicule, sans conférer aucune priorité."),
   q("priorites", "L'utilisation d'un gyrophare bleu par un particulier non habilité constitue :", [
-    { text: "Une usurpation de fonction", correct: true },
-    { text: "Une simple contravention mineure sans gravité particulière", correct: false },
-    { text: "Une infraction sanctionnée uniquement par la confiscation du gyrophare", correct: false },
-  ], "Cette sanction sévère reflète la gravité de se faire passer pour un service prioritaire, ce qui pourrait tromper dangereusement les autres usagers."),
-  q("priorites", "Le gyrophare de couleur verte, utilisé dans certains pays voisins, est en France :", [
-    { text: "Non reconnu par la réglementation", correct: true },
-    { text: "Réservé aux véhicules de secours en montagne", correct: false },
-    { text: "Réservé aux véhicules électriques prioritaires", correct: false },
-  ], "Les autorités françaises ont volontairement limité le nombre de couleurs de gyrophares afin de préserver la clarté du dispositif pour tous les usagers."),
+    { text: "Une infraction punie d'une amende de 4e classe", correct: true },
+    { text: "Une pratique tolérée en cas d'urgence personnelle", correct: false },
+    { text: "Une pratique autorisée à l'arrêt", correct: false },
+  ], "L'article R313-29 du Code de la route interdit même de détenir ou de transporter des feux réservés aux véhicules d'intérêt général.", { difficulty: "moyen" }),
+  q("priorites", "En France, quelle couleur de gyrophare est réservée aux véhicules d'intérêt général (police, pompiers, SAMU…) ?", [
+    { text: "Le bleu", correct: true },
+    { text: "Le vert", correct: false },
+    { text: "L'orange", correct: false },
+  ], "Le gyrophare bleu est réservé aux véhicules d'intérêt général. L'orange signale un véhicule lent ou encombrant et ne donne aucune priorité.", { difficulty: "moyen" }),
 
   /* ===== VAGUE 56 -- dépannage/remorquage sur autoroute (données précises 2026) ===== */
 
@@ -4334,11 +4334,11 @@ export const QUESTIONS = [
     { text: "N'a aucune obligation particulière liée à ces salissures", correct: false },
     { text: "Attendre la pluie pour un nettoyage naturel", correct: false },
   ], "Les traces de boue peuvent rendre la chaussée glissante ; leur gestion relève de la responsabilité du conducteur du véhicule agricole.", { difficulty: "facile" }),
-  q("usagers", "Le panneau A18, apposé à l'arrière d'un véhicule agricole, signale :", [
-    { text: "La présence d'un engin agricole lent", correct: true },
-    { text: "Une interdiction de dépassement", correct: false },
-    { text: "Un chargement dangereux transporté", correct: false },
-  ], "Ce panneau triangulaire spécifique alerte les autres usagers de la présence d'un véhicule lent, les incitant à la prudence avant tout dépassement.", { image: WM("A18") }),
+  q("usagers", "Ce panneau triangulaire annonce :", [
+    { text: "Une circulation dans les deux sens", correct: true },
+    { text: "Un dépassement autorisé", correct: false },
+    { text: "Une route à sens unique", correct: false },
+  ], "Ce panneau (A18) annonce qu'après une portion à sens unique, vous allez croiser des véhicules venant en face : il faut bien serrer à droite.", { image: WM("A18"), difficulty: "moyen" }),
 
   /* ===== VAGUE 66 -- conduite hivernale, neige et verglas (données précises) ===== */
 
@@ -4511,12 +4511,12 @@ export const QUESTIONS = [
     { text: "Stopper un véhicule dont les freins deviennent défaillants en pleine descente", correct: true },
     { text: "Servir de zone de stationnement de courte durée pour tout usager", correct: false },
     { text: "Accueillir les véhicules en cas de bouchon important", correct: false },
-  ], "Ces aménagements, situés avant les portions dangereuses de fortes descentes, permettent d'arrêter en urgence un véhicule ayant perdu l'usage de ses freins.", { difficulty: "facile" }),
+  ], "Ces aménagements, situés avant les portions dangereuses de fortes descentes, permettent d'arrêter en urgence un véhicule ayant perdu l'usage de ses freins.", { image: WM("C26a"), difficulty: "facile" }),
   q("signalisation", "Le marquage au sol caractéristique d'une voie de détresse est constitué de :", [
     { text: "Un damier rouge et blanc", correct: true },
     { text: "Des hachures jaunes classiques", correct: false },
     { text: "Une simple ligne pointillée blanche", correct: false },
-  ], "Ce marquage spécifique, distinct de la signalisation routière habituelle, permet d'identifier immédiatement l'entrée d'une voie de détresse.", { image: WM("A3a"), difficulty: "facile" }),
+  ], "Ce marquage spécifique, distinct de la signalisation routière habituelle, permet d'identifier immédiatement l'entrée d'une voie de détresse.", { difficulty: "facile" }),
   q("divers", "Un lit d'arrêt d'urgence stoppe progressivement un véhicule grâce à :", [
     { text: "Une couche de gravier ou de sable dont l'épaisseur augmente progressivement", correct: true },
     { text: "Un mur en béton placé directement à l'entrée", correct: false },
@@ -4918,11 +4918,11 @@ export const QUESTIONS = [
   ], "Ces autocollants améliorent la visibilité du motard, particulièrement précieuse de nuit ou par mauvaise visibilité."),
   /* ===== VAGUE 88 -- brûlures, premiers secours (données précises) ===== */
 
-  q("secours", "Face à une brûlure, le premier réflexe recommandé est de refroidir la zone touchée avec de l'eau tempérée pendant au moins :", [
-    { text: "10 à 15 minutes", correct: true },
+  q("secours", "Face à une brûlure, pendant combien de temps est-il recommandé de refroidir la zone à l'eau tempérée ?", [
+    { text: "Au moins 10 minutes, idéalement 20", correct: true },
     { text: "10 secondes seulement", correct: false },
-    { text: "1 heure minimum", correct: false },
-  ], "Ce refroidissement prolongé limite l'extension de la brûlure en profondeur et atténue significativement la douleur ressentie."),
+    { text: "Au moins 1 heure", correct: false },
+  ], "L'eau tempérée (15 à 25 °C) doit ruisseler sans pression. Les recommandations de secours fixent 10 minutes au minimum et 20 minutes dans l'idéal.", { difficulty: "moyen" }),
   q("secours", "La température de l'eau recommandée pour refroidir une brûlure se situe entre :", [
     { text: "15 et 25°C", correct: true },
     { text: "0 et 5°C, de l'eau glacée", correct: false },
@@ -5126,16 +5126,16 @@ export const QUESTIONS = [
     { text: "10 ans, automatiquement dès la première infraction", correct: false },
     { text: "6 mois, sans intervention d'un tribunal", correct: false },
   ], "Cette peine complémentaire reste à l'appréciation du tribunal et ne s'applique pas systématiquement à chaque franchissement constaté."),
-  q("signalisation", "Lorsqu'un radar de feu rouge flashe un véhicule, la vitesse éventuellement mesurée au moment du passage :", [
-    { text: "N'est pas retenue comme infraction", correct: true },
-    { text: "S'ajoute systématiquement à une seconde amende pour excès de vitesse", correct: false },
-    { text: "Remplace l'infraction de franchissement du feu rouge", correct: false },
-  ], "Ces radars combinés se concentrent sur l'infraction de franchissement du feu rouge, sans systématiquement verbaliser une éventuelle vitesse excessive au même instant."),
-  q("signalisation", "Si un feu tricolore est totalement en panne (éteint) à un carrefour, les règles de priorité qui s'appliquent alors sont :", [
+  q("signalisation", "Certains radars récents installés aux feux tricolores peuvent contrôler :", [
+    { text: "Le feu rouge, mais aussi la vitesse", correct: true },
+    { text: "Uniquement le port de la ceinture", correct: false },
+    { text: "Uniquement le passage au feu orange", correct: false },
+  ], "Les radars urbains et les radars tourelles savent contrôler le franchissement du feu rouge et les excès de vitesse. Un feu vert ne protège donc pas d'un flash pour vitesse.", { difficulty: "moyen" }),
+  q("signalisation", "Si un feu tricolore est totalement en panne (éteint) à un carrefour sans panneau de priorité, la règle qui s'applique est :", [
     { text: "La priorité à droite", correct: true },
     { text: "L'arrêt total obligatoire de tous les véhicules jusqu'au retour du courant", correct: false },
     { text: "Le passage prioritaire au véhicule arrivé en premier au carrefour", correct: false },
-  ], "Un feu éteint équivaut à une absence de signalisation lumineuse, faisant reprendre les règles habituelles de priorité aux usagers."),
+  ], "Sans feu ni panneau, la priorité à droite reprend. Si des panneaux sont présents sous le feu, ce sont eux qu'il faut suivre.", { difficulty: "moyen" }),
   /* ===== VAGUE 97 -- non-respect du STOP, article R415-6 (données précises 2026) ===== */
 
   q("signalisation", "Selon l'article R415-6 du code de la route, le non-respect d'un panneau STOP est sanctionné par une amende de 135 € et un retrait de :", [
@@ -5148,11 +5148,11 @@ export const QUESTIONS = [
     { text: "Le « stop technique »", correct: false },
     { text: "Le « stop roulant »", correct: false },
   ], "Ce comportement, très fréquent, reste une infraction caractérisée au même titre qu'une absence totale de ralentissement."),
-  q("signalisation", "L'infraction au panneau STOP serait impliquée dans environ :", [
-    { text: "14 % des décès sur la route", correct: true },
-    { text: "Moins de 1 % des décès sur la route", correct: false },
-    { text: "50 % des décès sur la route", correct: false },
-  ], "Ce chiffre illustre l'importance vitale du respect strict de cette signalisation, souvent négligée par excès de confiance ou d'inattention."),
+  q("signalisation", "Pour que l'arrêt à un panneau STOP soit valable, il faut que :", [
+    { text: "Les roues soient totalement immobilisées", correct: true },
+    { text: "La vitesse descende sous 5 km/h", correct: false },
+    { text: "Le conducteur klaxonne avant de repartir", correct: false },
+  ], "Rouler au pas ne suffit pas : l'arrêt doit être complet, le temps de vérifier que la voie est libre.", { difficulty: "moyen" }),
   q("signalisation", "En cas de visibilité totalement nulle à un STOP, un conducteur peut :", [
     { text: "Avancer prudemment puis marquer un second arrêt", correct: true },
     { text: "S'engager directement sans second contrôle après le premier arrêt", correct: false },
@@ -5211,11 +5211,11 @@ export const QUESTIONS = [
     { text: "1 point seulement", correct: false },
     { text: "6 points", correct: false },
   ], "Cette contravention de 4e classe, très fréquemment commise, reste l'une des infractions de priorité les plus sévèrement sanctionnées en points.", { difficulty: "difficile" }),
-  q("priorites", "La règle de la priorité à droite existe en France, sous une forme proche de celle d'aujourd'hui, depuis :", [
-    { text: "1927", correct: true },
-    { text: "1990", correct: false },
-    { text: "1958", correct: false },
-  ], "Cette ancienneté explique pourquoi la priorité à droite reste le principe fondamental et historique de toute intersection non signalée en France."),
+  q("priorites", "La règle de la priorité à droite s'applique, sans signalisation contraire :", [
+    { text: "En agglomération comme en dehors", correct: true },
+    { text: "Uniquement en agglomération", correct: false },
+    { text: "Uniquement en dehors des agglomérations", correct: false },
+  ], "C'est la règle par défaut de toute intersection non signalée, en ville comme à la campagne.", { difficulty: "moyen" }),
   q("priorites", "Selon l'article R415-12 du code de la route, refuser la priorité à un véhicule d'intérêt général annonçant son approche par ses avertisseurs spéciaux entraîne :", [
     { text: "Les mêmes sanctions qu'un refus de priorité à droite classique (135 €, 4 points)", correct: true },
     { text: "Une sanction bien plus légère, réduite à une simple amende de 11 €", correct: false },
@@ -5797,23 +5797,23 @@ export const QUESTIONS = [
     { text: "Seulement si un autre usager a dû freiner pour éviter une collision", correct: false },
   ], "Le radar prend deux photos : la première dès que l'avant du véhicule dépasse la ligne d'effet des feux (LEF) alors que le rouge est déjà allumé depuis au moins 0,1 seconde, la seconde confirmant le franchissement.", { difficulty: "difficile" }),
   q("signalisation", "Un panonceau placé sous un panneau « cédez le passage » indique une distance chiffrée. À quoi correspond-elle ?", [
-    { text: "À l'emplacement de l'intersection concernée, situthey en aval du panneau", correct: false },
+    { text: "À la longueur habituelle de la file d'attente au carrefour", correct: false },
     { text: "À l'emplacement de l'intersection concernée par rapport au panneau", correct: true },
     { text: "À la distance minimale de sécurité à respecter avec le véhicule prioritaire", correct: false },
     { text: "À la distance sur laquelle le panneau reste valable avant d'être renouvelé", correct: false },
   ], "Ce panonceau complémentaire précise à quelle distance se situe l'intersection annoncée, afin que le conducteur anticipe correctement l'endroit où s'applique l'obligation de céder le passage.", { difficulty: "difficile" }),
-  q("signalisation", "Sur un panneau lumineux d'entrée de ZFE, un conducteur de camping-car classé Crit'Air 3 constate qu'il est interdit à la circulation. Peut-il tout de même y circuler ponctuellement ?", [
-    { text: "Oui, s'il dispose d'un Pass ZFE journalier utilisé dans la limite du nombre de jours annuel autorisé", correct: true },
-    { text: "Non, aucune dérogation n'existe jamais pour les véhicules Crit'Air 3", correct: false },
-    { text: "Oui, automatiquement et sans limite, car les camping-cars sont exemptés de ZFE", correct: false },
-    { text: "Non, seuls les véhicules Crit'Air 0 et 1 peuvent bénéficier d'un pass dérogatoire", correct: false },
-  ], "Certaines métropoles (dont le Grand Paris) proposent un « Pass ZFE » permettant de circuler un nombre de jours limité par an malgré une vignette Crit'Air normalement interdite dans la zone.", { difficulty: "difficile" }),
-  q("signalisation", "Un motard souhaite dépasser une file de voitures à l'arrêt en circulant entre les files (interfiling). Le panneau ou marquage qui autorise formellement cette pratique en France est :", [
-    { text: "Aucun : l'interfiling n'est encadré par aucun panneau et reste une simple tolérance sans cadre légal généralisé", correct: true },
-    { text: "Un panneau spécifique « circulation inter-files autorisée » présent sur toutes les autoroutes", correct: false },
-    { text: "Le marquage au sol d'une bande cyclable, que les motards peuvent emprunter librement", correct: false },
-    { text: "Le panonceau « M4y » qui généralise la pratique depuis 2021", correct: false },
-  ], "Contrairement à une idée reçue, l'expérimentation de la circulation inter-files n'a jamais été généralisée par un texte pérenne et n'est identifiée par aucun panneau standard : elle reste juridiquement fragile.", { difficulty: "difficile" }),
+  q("signalisation", "Votre véhicule est interdit dans une zone à faibles émissions (ZFE) à cause de sa vignette Crit'Air. Pouvez-vous tout de même y circuler ponctuellement ?", [
+    { text: "Oui, si la collectivité a prévu une dérogation et que vous en remplissez les conditions", correct: true },
+    { text: "Non, aucune dérogation n'existe jamais, quelle que soit la ville", correct: false },
+    { text: "Oui, automatiquement et sans limite le temps d'une visite", correct: false },
+    { text: "Oui, à condition de rouler à moins de 30 km/h", correct: false },
+  ], "Les règles et les dérogations (pass à la journée, petits rouleurs…) sont fixées localement et changent d'une ville à l'autre : il faut vérifier sur le site de la collectivité avant de partir.", { difficulty: "difficile" }),
+  q("signalisation", "Sur autoroute, dans quelle situation un motard peut-il circuler entre les files de voitures (inter-files) ?", [
+    { text: "Quand la circulation est dense et en files ininterrompues sur toutes les voies", correct: true },
+    { text: "À tout moment, même si la circulation est fluide", correct: false },
+    { text: "Uniquement si un panneau l'autorise sur chaque portion", correct: false },
+    { text: "Jamais, l'inter-files est totalement interdit en France", correct: false },
+  ], "Le décret du 9 janvier 2025 autorise l'inter-files sous conditions : circulation dense, 50 km/h au maximum, et 30 km/h si l'une des files est à l'arrêt.", { difficulty: "difficile" }),
   q("signalisation", "Un panneau de limitation de vitesse à 30 km/h est implanté en zone urbaine. Un panneau plus loin indique 50 km/h sans panneau de fin de zone 30 explicite entre les deux. Quelle vitesse s'applique après ce second panneau ?", [
     { text: "50 km/h : un nouveau panneau de prescription remplace la limitation précédente dès son implantation", correct: true },
     { text: "30 km/h continue de s'appliquer tant qu'un panneau de fin de zone n'a pas été vu", correct: false },
@@ -5831,19 +5831,19 @@ export const QUESTIONS = [
     { text: "Ne commet aucune infraction tant que le feu est rouge", correct: false },
     { text: "Peut y stationner uniquement pour tourner à gauche", correct: false },
     { text: "N'est en infraction que si un cycliste est physiquement présent dans le sas à cet instant", correct: false },
-  ], "Le sas vélo est une zone d'avancement réservée aux cycles avant la ligne d'arrêt des véhicules à moteur ; s'y arrêter constitue un franchissement anticipé de la ligne d'effet des feux, sanctionné comme tel.", { difficulty: "difficile" }),
+  ], "Le sas vélo est réservé aux cyclistes, entre la ligne d'arrêt des véhicules à moteur et le feu. Au feu rouge, un automobiliste doit s'arrêter avant le sas, même s'il est vide.", { difficulty: "difficile" }),
   q("signalisation", "Un panneau « cédez le passage » (triangle pointe en bas) impose-t-il un arrêt obligatoire comme un STOP ?", [
     { text: "Non, l'arrêt n'est obligatoire que si la circulation l'exige", correct: true },
     { text: "Oui, l'arrêt total est obligatoire dans tous les cas, exactement comme au STOP", correct: false },
     { text: "Non, il n'impose aucune obligation particulière si la route abordée est peu fréquentée", correct: false },
     { text: "Oui, mais uniquement en agglomération", correct: false },
   ], "Contrairement au STOP qui impose un arrêt total systématique, le « cédez le passage » n'oblige à s'arrêter que si un usager prioritaire arrive effectivement — sinon un simple ralentissement suffit.", { difficulty: "difficile" }),
-  q("signalisation", "Un feu tricolore équipé d'un panonceau « tourne-à-droite » (flèche jaune) autorise un conducteur à tourner à droite alors que le feu est rouge, à condition de :", [
+  q("signalisation", "Une flèche jaune clignotante, allumée à côté d'un feu rouge, autorise un conducteur à avancer dans le sens de la flèche, à condition de :", [
     { text: "Céder le passage à tous les usagers prioritaires, notamment piétons et cyclistes engagés", correct: true },
     { text: "S'arrêter obligatoirement avant de tourner, même si la voie est totalement libre", correct: false },
     { text: "Ne l'utiliser qu'en dehors des heures de pointe", correct: false },
-    { text: "Attendre le passage au vert avant de tourner, le panonceau n'étant qu'indicatif", correct: false },
-  ], "Ce dispositif, expérimenté puis généralisé dans plusieurs villes, autorise le tourne-à-droite au feu rouge à condition de marquer un temps d'observation et de céder le passage aux usagers prioritaires, notamment les piétons engagés.", { difficulty: "difficile" }),
+    { text: "Attendre le passage au vert, la flèche n'étant qu'indicative", correct: false },
+  ], "La flèche jaune clignotante permet de passer dans la direction indiquée malgré le feu rouge, en cédant le passage aux piétons et aux autres usagers. Le petit panonceau triangulaire avec un vélo, lui, ne concerne pas les voitures.", { difficulty: "difficile" }),
   q("priorites", "Un conducteur refuse la priorité à un véhicule arrivant par la droite à une intersection non protégée par un panneau. Quelle sanction encourt-il ?", [
     { text: "135 € d'amende et 4 points", correct: true },
     { text: "35 € d'amende sans retrait de points", correct: false },
@@ -5861,7 +5861,7 @@ export const QUESTIONS = [
     { text: "Dès qu'il traverse la première intersection suivante", correct: false },
     { text: "Automatiquement à la sortie de l'agglomération suivante", correct: false },
     { text: "Dès qu'un panneau de limitation de vitesse apparaît sur cette route", correct: false },
-  ], "La priorité conférée par le panneau « route à caractère prioritaire » demeure valable jusqu'à ce qu'un panneau explicite de fin de priorité (losange jaune barré) l'annule, quelles que soient les intersections traversées entretemps.", { difficulty: "difficile" }),
+  ], "La priorité conférée par le panneau « route à caractère prioritaire » demeure valable jusqu'à ce qu'un panneau explicite de fin de priorité (losange jaune barré) l'annule, quelles que soient les intersections traversées entretemps.", { image: WM("AB6"), difficulty: "difficile" }),
   q("priorites", "Dans un rond-point non muni de panneaux « cédez le passage » à l'entrée, quelle règle de priorité s'applique par défaut ?", [
     { text: "Les véhicules à l'entrée sont prioritaires sur ceux déjà engagés dans l'anneau (priorité à droite)", correct: true },
     { text: "Les véhicules déjà engagés dans l'anneau sont toujours prioritaires, comme dans les ronds-points modernes classiques", correct: false },
@@ -5898,12 +5898,12 @@ export const QUESTIONS = [
     { text: "Rien, l'agent ne pouvant que suggérer un ordre de passage sans valeur contraignante", correct: false },
     { text: "Les feux tricolores seulement s'ils sont en panne", correct: false },
   ], "Les gestes et signaux d'un agent régulant la circulation ont toujours priorité sur la signalisation lumineuse, les panneaux et les règles générales de priorité, y compris la priorité à droite.", { difficulty: "difficile" }),
-  q("priorites", "Un conducteur circule sur une voie où une signalisation temporaire de chantier impose un rétrécissement à une seule voie, gérée par un alternat sans feu ni panneau B15/C18. Qui est prioritaire ?", [
-    { text: "Le sens indiqué comme prioritaire par la signalisation de chantier", correct: true },
-    { text: "Aucune priorité ne peut être établie sans feu tricolore : les véhicules doivent se croiser au jugé", correct: false },
-    { text: "Le premier véhicule arrivé au niveau du rétrécissement, indépendamment du sens de circulation", correct: false },
-    { text: "Le sens montant est toujours prioritaire sur le sens descendant", correct: false },
-  ], "Un alternat manuel doit être régi par une signalisation de chantier (panneaux B15/C18 ou piquets K10) précisant le sens prioritaire ; à défaut de cette signalisation, c'est le sens dont la voie reste normale qui conserve la priorité.", { difficulty: "difficile" }),
+  q("priorites", "Un chantier empiète sur votre voie et ne laisse passer qu'un véhicule à la fois. Il n'y a ni feu, ni panneau, ni agent. Qui passe en premier ?", [
+    { text: "Le véhicule d'en face, dont la voie est libre", correct: true },
+    { text: "Vous, car vous êtes le plus gêné", correct: false },
+    { text: "Le véhicule qui roule le plus vite", correct: false },
+    { text: "Celui qui klaxonne en premier", correct: false },
+  ], "Quand un obstacle réduit la chaussée, c'est au conducteur dont la voie est encombrée de laisser passer les véhicules venant en face.", { difficulty: "difficile" }),
   q("priorites", "Un cycliste aborde une intersection équipée d'un panneau « cédez le passage cycliste au feu rouge » (le petit panonceau triangulaire avec flèche jaune, dit « M12 »). Que l'autorise-t-il à faire ?", [
     { text: "Franchir le feu rouge dans le sens de la flèche en cédant le passage", correct: true },
     { text: "Franchir n'importe quel feu rouge sans restriction de direction", correct: false },
@@ -5934,12 +5934,12 @@ export const QUESTIONS = [
     { text: "La priorité au véhicule transportant le plus de passagers", correct: false },
     { text: "Aucune règle : le passage se fait au jugé mutuel sans base légale", correct: false },
   ], "En l'absence de tout panneau, marquage ou feu, la priorité à droite reste la règle de référence du Code de la route à toute intersection.", { difficulty: "difficile" }),
-  q("priorites", "Un panneau « intersection où le conducteur bénéficie de la priorité de passage » (croix de Saint-André jaune sur fond blanc) informe le conducteur que :", [
+  q("priorites", "Ce panneau (triangle avec une flèche noire épaisse croisée par un trait plus fin) informe le conducteur que :", [
     { text: "Il conserve sa priorité sur les routes qui débouchent sur la sienne à la prochaine intersection", correct: true },
     { text: "Il doit céder le passage à tous les véhicules venant de sa droite comme de sa gauche", correct: false },
     { text: "L'intersection suivante est équipée d'un feu tricolore", correct: false },
     { text: "Il doit ralentir fortement en prévision d'un carrefour dangereux", correct: false },
-  ], "Ce panneau annonce une intersection où le conducteur qui le voit conserve la priorité sur les usagers arrivant des voies transversales, à l'inverse d'un panneau annonçant un carrefour où il devra céder le passage.", { difficulty: "difficile" }),
+  ], "Ce panneau annonce une intersection où le conducteur qui le voit conserve la priorité sur les usagers arrivant des voies transversales, à l'inverse d'un panneau annonçant un carrefour où il devra céder le passage.", { image: WM("AB2"), difficulty: "difficile" }),
   q("priorites", "Un automobiliste circule sur une place à sens giratoire matérialisée uniquement par un marquage au sol, sans aucun panneau. Doit-il céder le passage aux véhicules déjà engagés dans l'anneau ?", [
     { text: "Non : sans panneau, la priorité à droite s'applique", correct: true },
     { text: "Oui, la logique des ronds-points modernes s'applique automatiquement même sans panneau", correct: false },
@@ -6305,7 +6305,7 @@ export const QUESTIONS = [
     { text: "Le 18, valable uniquement en France pour les pompiers", correct: false },
     { text: "Le 15, réservé exclusivement au SAMU en France", correct: false },
     { text: "Le 911, numéro nord-américain non valable en Europe", correct: false },
-  ], "Le 112 est le numéro d'urgence unique européen, gratuit, accessible depuis tout téléphone fixe ou mobile (même verrouillé ou sans carte SIM active) dans l'ensemble des pays de l'Union européenne.", { difficulty: "difficile" }),
+  ], "Le 112 est le numéro d'urgence unique européen, gratuit et accessible depuis un téléphone verrouillé. Attention : en France, un mobile sans aucune carte SIM ne peut pas joindre les secours.", { difficulty: "difficile" }),
   q("secours", "Un conducteur doit s'arrêter sur la bande d'arrêt d'urgence d'autoroute après une panne. Quelle est la procédure de sécurité recommandée avant de sortir du véhicule ?", [
     { text: "Enfiler le gilet de haute visibilité avant de sortir, puis se mettre à l'abri derrière les glissières de sécurité", correct: true },
     { text: "Rester dans le véhicule avec les warnings allumés en attendant les secours", correct: false },

@@ -200,7 +200,7 @@ export const COURSES = {
       {
         heading: "Alerter : donner l'alarme efficacement",
         body: [
-          "Composez le 15 (SAMU), le 18 (pompiers) ou le 112 (numéro d'urgence européen, gratuit et accessible même sans carte SIM). Le 114 est réservé aux personnes sourdes ou malentendantes, accessible par SMS ou tchat.",
+          "Composez le 15 (SAMU), le 18 (pompiers) ou le 112 (numéro d'urgence européen, gratuit et accessible même sans crédit). Le 114 est réservé aux personnes sourdes ou malentendantes, accessible par SMS ou tchat.",
           "Précisez en priorité la nature de l'événement et la localisation exacte : ce sont les informations les plus urgentes pour déclencher les secours.",
           "Restez joignable après l'appel : les services peuvent rappeler pour obtenir des précisions complémentaires.",
         ],
@@ -315,7 +315,7 @@ export const COURSES = {
       {
         heading: "Équipements de visibilité",
         body: [
-          "Le gilet de haute visibilité et le triangle de présignalisation sont obligatoires dans tout véhicule, y compris les deux-roues motorisés depuis 2016.",
+          "Le gilet de haute visibilité et le triangle de présignalisation sont obligatoires en voiture. Sur un deux-roues motorisé, seul le gilet est obligatoire, depuis 2016.",
           "Le gilet doit être rangé à portée de main du conducteur (pas dans le coffre), pour pouvoir l'enfiler avant même de sortir du véhicule en cas de panne.",
           "Le port de vêtements clairs ou réfléchissants est fortement recommandé pour les cyclistes et piétons circulant de nuit, en complément de l'éclairage réglementaire.",
         ],
