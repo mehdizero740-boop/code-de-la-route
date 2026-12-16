@@ -16,7 +16,7 @@ export const COURSES = {
       {
         heading: "STOP et cédez-le-passage",
         body: [
-          "Le panneau STOP impose un arrêt total et obligatoire, quelle que soit la visibilité ou la circulation au moment où vous l'atteignez. L'arrêt doit se faire au niveau de la ligne d'effet des feux ou du marquage au sol prévu.",
+          "Le panneau STOP impose un arrêt total et obligatoire, quelle que soit la visibilité ou la circulation au moment où vous l'atteignez. L'arrêt se fait à la ligne blanche ou, s'il n'y en a pas, à hauteur du panneau.",
           "Le cédez-le-passage n'impose pas d'arrêt total : vous pouvez vous engager sans vous arrêter si la voie est manifestement libre, mais vous devez être prêt à céder le passage à tout instant.",
           "Ces deux panneaux gardent leur pleine valeur même s'ils sont anciens, dégradés ou peu visibles, tant qu'ils restent identifiables.",
         ],
@@ -106,7 +106,7 @@ export const COURSES = {
       {
         heading: "Sanctions en cas d'excès",
         body: [
-          "Le barème est progressif : de 135 € et 2 points retirés pour un excès de 20 à 30 km/h, jusqu'à des sanctions bien plus lourdes au-delà de 50 km/h de dépassement, désormais qualifié de délit en cas d'accident mortel associé.",
+          "Le barème est progressif : de 135 € et 2 points retirés pour un excès de 20 à 30 km/h, jusqu'à des sanctions bien plus lourdes au-delà de 50 km/h de dépassement, qui constituent un délit dès la première fois depuis le 29 décembre 2025.",
           "Un grand excès de vitesse (50 km/h ou plus) permet une immobilisation immédiate du véhicule dès le contrôle, avant même tout jugement.",
         ],
       },
@@ -117,9 +117,9 @@ export const COURSES = {
       {
         heading: "Le permis à points",
         body: [
-          "Un conducteur expérimenté dispose d'un capital de 12 points. Les conducteurs en période probatoire démarrent avec un capital réduit (6 ou 8 points selon la filière suivie), qui augmente progressivement chaque année sans infraction.",
+          "Un conducteur expérimenté dispose d'un capital de 12 points. Les conducteurs en période probatoire démarrent tous avec 6 points. Sans infraction, ils en gagnent 2 par an pendant 3 ans, ou 3 par an pendant 2 ans après une conduite accompagnée.",
           "Une seule infraction ne peut jamais retirer plus de 6 points, même pour les faits les plus graves. En cas de plusieurs infractions constatées en même temps, le retrait cumulé est plafonné à 8 points.",
-          "Les points perdus sont récupérés automatiquement après un délai sans nouvelle infraction (2 ans pour une contravention, 3 ans pour un délit), ou via un stage de récupération volontaire, dans la limite de 4 points par stage.",
+          "Les points perdus sont récupérés automatiquement après un délai sans nouvelle infraction (6 mois pour 1 seul point perdu, 2 ans pour les contraventions des trois premières classes, 3 ans pour les plus graves et les délits), ou via un stage de récupération volontaire, dans la limite de 4 points par stage.",
         ],
       },
       {
@@ -135,14 +135,14 @@ export const COURSES = {
         body: [
           "Tenir son téléphone en main, y compris à l'arrêt à un feu rouge, est interdit et sanctionné par une amende et un retrait de points.",
           "Utiliser son téléphone comme GPS reste autorisé, à condition qu'il soit fixé sur un support et programmé avant de démarrer, jamais manipulé en roulant.",
-          "Le port d'écouteurs dans les deux oreilles est interdit, car il réduit la perception des signaux sonores environnants (klaxons, sirènes).",
+          "Le port d'écouteurs est interdit, même dans une seule oreille, car il réduit la perception des signaux sonores environnants (klaxons, sirènes).",
         ],
       },
       {
         heading: "Obligations administratives",
         body: [
           "Tout véhicule doit être couvert par une assurance responsabilité civile a minima, y compris s'il reste stationné sans circuler.",
-          "Le contrôle technique est obligatoire pour les véhicules de plus de 4 ans, renouvelable tous les 2 ans, désormais étendu progressivement aux deux-roues de plus de 125 cm³ et aux voitures sans permis.",
+          "Le contrôle technique est obligatoire pour les véhicules de plus de 4 ans, renouvelable tous les 2 ans, et il s'étend depuis 2024 aux deux-roues motorisés et aux voitures sans permis.",
           "Conduire sans permis valide (jamais obtenu, suspendu ou invalidé) est un délit passible d'amende, de prison et de confiscation du véhicule.",
         ],
       },
@@ -156,7 +156,7 @@ export const COURSES = {
         heading: "Les piétons, usagers prioritaires",
         body: [
           "Un piéton engagé ou sur le point de s'engager sur un passage protégé est prioritaire : refuser de lui céder le passage est sanctionné par une amende et un retrait de 6 points.",
-          "En dehors d'un passage protégé proche (moins de 50 mètres), le piéton est en tort s'il traverse, mais le conducteur doit malgré tout rester prudent : sa priorité juridique ne dispense jamais de vigilance.",
+          "Un piéton doit utiliser le passage protégé s'il y en a un à moins de 50 mètres. Sinon, il a le droit de traverser et le conducteur doit lui céder le passage. Dans tous les cas, le conducteur doit rester vigilant.",
           "Les enfants et les personnes âgées ou à mobilité réduite nécessitent une prudence renforcée, leur comportement pouvant être moins prévisible ou leur traversée plus lente.",
         ],
       },
@@ -329,8 +329,8 @@ export const COURSES = {
       {
         heading: "Les catégories de stationnement gênant",
         body: [
-          "Le stationnement « gênant » (amende de 35 €) concerne les situations qui perturbent la circulation sans créer de danger direct.",
-          "Le stationnement « très gênant » (amende de 135 €) concerne les cas plus graves : passage piéton, place handicapée, double file, entrée carrossable bloquée.",
+          "Le stationnement « gênant » (amende de 35 €) concerne par exemple la double file, l'entrée carrossable d'un immeuble ou une place de livraison.",
+          "Le stationnement « très gênant » (amende de 135 €) concerne les cas plus graves : passage piéton, trottoir, piste cyclable, place handicapée.",
           "Le stationnement « dangereux » (près d'un virage, d'un sommet de côte, d'une intersection à visibilité réduite) entraîne, en plus de l'amende, un retrait de points -- contrairement aux deux autres catégories.",
         ],
       },

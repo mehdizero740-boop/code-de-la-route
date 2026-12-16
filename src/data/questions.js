@@ -206,11 +206,11 @@ export const QUESTIONS = [
   ], "La tolérance est quasi nulle (0,2 g/L) durant la période probatoire, soit 2 à 3 ans selon le mode d'obtention du permis."),
 
   q("conducteur", "Quelles affirmations sur le permis probatoire sont exactes ?", [
-    { text: "Il est attribué avec 6 points (8 points si obtenu par la conduite accompagnée)", correct: true },
+    { text: "Il démarre avec 6 points, quelle que soit la formation suivie", correct: true },
     { text: "Sa durée est généralement de 3 ans (2 ans en conduite accompagnée)", correct: true },
     { text: "Il donne directement 12 points comme un permis classique", correct: false },
     { text: "Il ne concerne que les conducteurs de moins de 21 ans", correct: false },
-  ], "Le capital de points initial est réduit et augmente progressivement chaque année sans infraction, jusqu'au capital plein de 12 points.", { difficulty: "difficile" }),
+  ], "Tout le monde débute avec 6 points. Sans infraction, on gagne 2 points par an pendant 3 ans, ou 3 points par an pendant 2 ans après une conduite accompagnée, jusqu'à 12 points.", { difficulty: "difficile" }),
 
   q("conducteur", "Utiliser un téléphone tenu en main en conduisant est :", [
     { text: "Interdit, sanctionné d'une amende et d'un retrait de points", correct: true },
@@ -253,7 +253,7 @@ export const QUESTIONS = [
     { text: "1,50 mètre minimum hors agglomération", correct: true },
     { text: "50 cm dans tous les cas", correct: false },
     { text: "Aucune distance minimale n'est fixée par la loi", correct: false },
-  ], "Ces distances minimales de dépassement des cyclistes et piétons sont fixées par le code de la route depuis 2017.", { image: "https://images.unsplash.com/photo-1775127458582-7a601385d361?auto=format&fit=crop&w=800&q=70" }),
+  ], "Ces distances minimales de dépassement des cyclistes et des piétons sont fixées par l'article R414-4 du Code de la route.", { image: "https://images.unsplash.com/photo-1775127458582-7a601385d361?auto=format&fit=crop&w=800&q=70", difficulty: "moyen" }),
 
   q("usagers", "Face à un motard, vous devez être particulièrement vigilant car :", [
     { text: "Il est plus difficile à repérer et plus vulnérable en cas de choc", correct: true },
@@ -434,11 +434,11 @@ export const QUESTIONS = [
     { text: "60 km/h", correct: false },
   ], "Une vitesse minimale de 80 km/h est imposée sur la voie la plus à gauche en conditions de circulation normales et de bonne visibilité."),
 
-  q("divers", "Le document attestant qu'un véhicule est assuré doit être :", [
-    { text: "Présenté aux autorités en cas de contrôle (attestation ou carte verte)", correct: true },
-    { text: "Affiché en permanence sur le pare-brise obligatoirement", correct: false },
-    { text: "Inutile depuis la suppression totale du contrôle d'assurance", correct: false },
-  ], "Depuis 2019, le contrôle de l'assurance se fait essentiellement par fichier informatisé (FVA), mais l'attestation reste utile en cas de contrôle."),
+  q("divers", "Depuis le 1er avril 2024, la carte verte et la vignette d'assurance sur le pare-brise :", [
+    { text: "Ne sont plus nécessaires pour un véhicule immatriculé", correct: true },
+    { text: "Doivent toujours être affichées sur le pare-brise", correct: false },
+    { text: "Doivent être présentées dans les 5 jours après un contrôle", correct: false },
+  ], "Les forces de l'ordre vérifient l'assurance avec la plaque d'immatriculation, dans le Fichier des véhicules assurés (FVA). S'assurer reste bien sûr obligatoire.", { difficulty: "moyen" }),
 
   q("divers", "En cas de doute sur la validité de votre permis lors d'un séjour à l'étranger dans l'UE, celui-ci est :", [
     { text: "Reconnu dans toute l'Union européenne", correct: true },
@@ -566,11 +566,11 @@ export const QUESTIONS = [
     { text: "Un simple avertissement pour un premier excès", correct: false },
     { text: "Une simple amende sans autre conséquence", correct: false },
   ], "Les grands excès de vitesse (+50 km/h) sont considérés comme des délits routiers graves, avec rétention immédiate possible."),
-  q("vitesse", "Plus la vitesse double, la distance de freinage :", [
+  q("vitesse", "Quand la vitesse double, la distance de freinage :", [
     { text: "Est multipliée par environ 4", correct: true },
     { text: "Double également", correct: false },
     { text: "Reste identique, seule la vitesse compte", correct: false },
-  ], "La distance de freinage évolue avec le carré de la vitesse : rouler deux fois plus vite multiplie la distance de freinage par 4 environ."),
+  ], "La distance de freinage évolue avec le carré de la vitesse : rouler deux fois plus vite multiplie la distance de freinage par 4 environ.", { difficulty: "moyen" }),
   q("vitesse", "Le temps de réaction moyen d'un conducteur attentif est d'environ :", [
     { text: "1 seconde", correct: true },
     { text: "5 secondes", correct: false },
@@ -604,12 +604,12 @@ export const QUESTIONS = [
     { text: "Les mêmes sanctions qu'un conducteur expérimenté, sans distinction", correct: false },
     { text: "Une simple amende réduite du fait de son inexpérience", correct: false },
   ], "Le statut de jeune conducteur, associé à une tolérance zéro sur l'alcool, entraîne des sanctions renforcées en cas d'infraction."),
-  q("conducteur", "Concernant le kit mains libres ou l'oreillette au volant :", [
+  q("conducteur", "Concernant le kit mains libres intégré au véhicule (son diffusé par les haut-parleurs) :", [
     { text: "Son usage est autorisé par la loi", correct: true },
     { text: "Il reste une source de distraction cognitive à limiter", correct: true },
     { text: "Il est totalement interdit dans tous les cas", correct: false },
     { text: "Il supprime tout risque de distraction au volant", correct: false },
-  ], "Le kit mains libres est légal, contrairement au téléphone tenu en main, mais la distraction cognitive qu'il engendre demeure un risque réel.", { difficulty: "difficile" }),
+  ], "Le kit intégré au véhicule est autorisé. Les oreillettes et les écouteurs, eux, sont interdits au volant. Dans tous les cas, la conversation distrait le conducteur.", { difficulty: "difficile" }),
   q("conducteur", "Prêter son véhicule à une personne non titulaire du permis adapté vous rend :", [
     { text: "Potentiellement responsable en cas d'infraction ou d'accident", correct: true },
     { text: "Jamais responsable, seul le conducteur l'est", correct: false },
@@ -1181,10 +1181,10 @@ export const QUESTIONS = [
   ], "Les obligations d'équipement d'une remorque dépendent notamment de son poids total autorisé en charge (PTAC).", { difficulty: "facile" }),
   q("securite", "Concernant les équipements de protection d'un motard (casque, gants) :", [
     { text: "Le casque homologué est légalement obligatoire", correct: true },
-    { text: "Les gants et autres protections restent vivement recommandés", correct: true },
-    { text: "Tout l'équipement de protection est légalement obligatoire", correct: false },
+    { text: "Les gants certifiés CE sont eux aussi légalement obligatoires", correct: true },
+    { text: "Le blouson et les bottes renforcés sont légalement obligatoires", correct: false },
     { text: "Aucun équipement n'est obligatoire pour un motard", correct: false },
-  ], "Seul le casque homologué est légalement obligatoire pour les deux-roues motorisés, le reste de l'équipement étant vivement recommandé."),
+  ], "Le casque homologué et, depuis novembre 2016, les gants certifiés CE sont obligatoires pour le conducteur et le passager. Le blouson, les bottes et les autres protections sont vivement recommandés.", { difficulty: "moyen" }),
 
   // Divers
   q("divers", "Le stationnement de nuit sans éclairage public suffisant impose de :", [
@@ -1304,7 +1304,7 @@ export const QUESTIONS = [
     { text: "Un piéton au sens du code de la route", correct: true },
     { text: "Un véhicule à part entière", correct: false },
     { text: "Un cycliste au sens du code de la route", correct: false },
-  ], "Les utilisateurs d'engins non motorisés sans roues alignées comme les rollers sont assimilés aux piétons par le code.", { difficulty: "facile" }),
+  ], "Les utilisateurs d'engins non motorisés comme les rollers, la planche à roulettes ou la trottinette classique sont assimilés aux piétons.", { difficulty: "facile" }),
   q("usagers", "En présence d'un autocar scolaire dont le panneau « élèves » est déployé, que devez-vous faire ?", [
     { text: "Ralentir fortement à son approche et à son dépassement", correct: true },
     { text: "Redoubler d'attention à la présence possible d'enfants aux abords", correct: true },
@@ -1420,11 +1420,11 @@ export const QUESTIONS = [
   ], "La priorité des véhicules d'intervention prime sur toute autre règle de circulation, y compris en configuration inhabituelle."),
 
   // Vitesse & distances
-  q("vitesse", "La vitesse maximale autorisée pour un ensemble routier tractant une caravane ou remorque légère est en général :", [
-    { text: "Réduite par rapport à celle du véhicule seul", correct: true },
-    { text: "Identique à celle du véhicule sans remorque", correct: false },
-    { text: "Augmentée pour compenser le poids supplémentaire", correct: false },
-  ], "La traction d'une remorque impose des limitations de vitesse spécifiques, notamment sur autoroute et voie rapide."),
+  q("vitesse", "Une voiture tracte une petite remorque, pour un poids total roulant autorisé de 3,5 tonnes au maximum. Ses limitations de vitesse sont :", [
+    { text: "Les mêmes que pour la voiture seule", correct: true },
+    { text: "Toujours réduites de 20 km/h", correct: false },
+    { text: "Plafonnées à 80 km/h sur toutes les routes", correct: false },
+  ], "Les limites spéciales concernent les ensembles de plus de 3,5 tonnes. En dessous, les limites habituelles s'appliquent, mais il reste prudent de rouler moins vite : le freinage est plus long et la remorque peut tanguer.", { difficulty: "moyen" }),
   q("vitesse", "Une accélération brutale après un feu vert entraîne :", [
     { text: "Une surconsommation", correct: true },
     { text: "Un gain de temps important sur un trajet urbain", correct: false },
@@ -1437,11 +1437,11 @@ export const QUESTIONS = [
   ], "Une embardée pour éviter un animal peut provoquer une sortie de route ou une collision plus grave qu'un freinage contrôlé."),
 
   // Le conducteur
-  q("conducteur", "L'usage d'écouteurs dans les deux oreilles en conduisant est :", [
+  q("conducteur", "L'usage d'écouteurs en conduisant, même dans une seule oreille, est :", [
     { text: "Interdit", correct: true },
     { text: "Autorisé sans restriction", correct: false },
     { text: "Autorisé si le volume est réglé faible", correct: false },
-  ], "Le port d'écouteurs dans les deux oreilles est spécifiquement interdit au volant, contrairement au kit mains libres classique.", { difficulty: "facile" }),
+  ], "Tout appareil porté à l'oreille et capable d'émettre du son est interdit au volant, sauf les appareils auditifs. Un kit mains libres intégré au véhicule reste autorisé.", { difficulty: "facile" }),
   q("conducteur", "Un jeune conducteur doit apposer un disque « A » à l'arrière de son véhicule pendant :", [
     { text: "Toute la période probatoire suivant l'obtention du permis", correct: true },
     { text: "Uniquement le premier mois", correct: false },
@@ -1587,11 +1587,11 @@ export const QUESTIONS = [
   ], "L'usage tenu en main du téléphone est sanctionné par une amende forfaitaire et un retrait de points significatif."),
 
   // Autres usagers
-  q("usagers", "Un piéton portant un brassard ou un gilet orange peut être :", [
-    { text: "Une personne déficiente auditive ou visuelle", correct: true },
-    { text: "Un signe sans signification particulière", correct: false },
-    { text: "Un agent de la circulation en tenue non officielle", correct: false },
-  ], "Certains équipements distinctifs signalent des usagers en situation de handicap nécessitant une attention particulière.", { difficulty: "facile" }),
+  q("usagers", "Un piéton accompagné d'un chien guide en harnais est :", [
+    { text: "Une personne aveugle ou malvoyante", correct: true },
+    { text: "Un maître-chien en service", correct: false },
+    { text: "Un simple promeneur, sans attention particulière", correct: false },
+  ], "Le chien guide, comme la canne blanche, signale une personne qui ne vous voit pas : ralentissez et arrêtez-vous pour la laisser traverser.", { difficulty: "facile" }),
   q("usagers", "Face à un troupeau conduit sur la route par un berger, vous devez :", [
     { text: "Ralentir fortement et attendre les indications du conducteur du troupeau", correct: true },
     { text: "Klaxonner pour disperser les animaux et passer rapidement", correct: false },
@@ -1638,10 +1638,10 @@ export const QUESTIONS = [
 
   // Divers
   q("divers", "Le stationnement sur un trottoir, même partiellement, est :", [
-    { text: "Interdit et considéré comme gênant pour les piétons", correct: true },
+    { text: "Interdit et considéré comme très gênant", correct: true },
     { text: "Toléré si une partie du trottoir reste libre", correct: false },
     { text: "Autorisé la nuit uniquement", correct: false },
-  ], "Le stationnement sur trottoir est une infraction, car il entrave la circulation normale des piétons, y compris partiellement.", { difficulty: "facile" }),
+  ], "Une voiture sur le trottoir oblige les piétons à descendre sur la chaussée. C'est un stationnement très gênant, sanctionné par une amende de 135 €.", { difficulty: "facile" }),
   q("divers", "L'usage abusif de l'avertisseur sonore (klaxon) en ville, hors danger immédiat, est :", [
     { text: "Interdit et sanctionnable", correct: true },
     { text: "Toléré pour exprimer son impatience", correct: false },
@@ -1724,11 +1724,11 @@ export const QUESTIONS = [
     { text: "Aucune règle particulière liée à son activité professionnelle", correct: false },
     { text: "Les règles applicables aux véhicules utilitaires motorisés", correct: false },
   ], "Le statut professionnel n'exempte pas un cycliste, même équipé d'un vélo-cargo, du respect du code de la route.", { difficulty: "facile" }),
-  q("usagers", "Face à des piétons traversant en dehors des clous mais sur une route calme et peu fréquentée, vous devez :", [
-    { text: "Rester prudent et prêt à céder le passage malgré l'absence d'obligation stricte", correct: true },
-    { text: "Ne montrer aucune prudence particulière puisqu'ils sont en tort", correct: false },
+  q("usagers", "Un piéton commence à traverser une route où il n'y a aucun passage piéton à proximité. Vous devez :", [
+    { text: "Ralentir et lui céder le passage, en vous arrêtant si nécessaire", correct: true },
+    { text: "Continuer normalement, puisqu'il est en tort", correct: false },
     { text: "Accélérer pour les inciter à se dépêcher", correct: false },
-  ], "Même en cas d'infraction du piéton, la prudence du conducteur reste de mise pour éviter tout accident.", { difficulty: "facile" }),
+  ], "Sans passage piéton à moins de 50 mètres, le piéton a le droit de traverser. Le conducteur doit céder le passage à celui qui traverse régulièrement ou qui montre clairement son intention de le faire.", { difficulty: "facile" }),
 
   // Premiers secours
   q("secours", "La position latérale de sécurité (PLS) vise principalement à :", [
@@ -1759,7 +1759,7 @@ export const QUESTIONS = [
     { text: "Des aides financières incitatives selon les dispositifs en vigueur", correct: true },
     { text: "Aucune aide n'existe en France pour ce type de démarche", correct: false },
     { text: "Une aide réservée uniquement aux professionnels", correct: false },
-  ], "Diverses aides (prime à la conversion notamment) existent pour encourager le renouvellement de véhicules polluants."),
+  ], "Les aides nationales et locales changent souvent, d'une année et d'une région à l'autre : il faut vérifier celles en vigueur avant d'acheter.", { difficulty: "moyen" }),
 
   // Sécurité & chargement
   q("securite", "Un enfant assis à l'avant du véhicule avec un airbag actif nécessite :", [
@@ -2002,11 +2002,11 @@ export const QUESTIONS = [
   ], "Un animal libre dans l'habitacle peut se déplacer de façon imprévisible et représente un danger réel en cas de freinage ou choc."),
 
   // Divers
-  q("divers", "Le stationnement prolongé sur une place de livraison, hors horaires de livraison, est :", [
+  q("divers", "Stationner sur une place de livraison pendant les horaires réservés aux livraisons est :", [
     { text: "Considéré comme gênant et peut être sanctionné", correct: true },
     { text: "Toléré si aucun camion de livraison n'est présent", correct: false },
-    { text: "Autorisé le week-end uniquement", correct: false },
-  ], "Les places de livraison sont réservées à leur usage spécifique, indépendamment de la présence effective d'un véhicule de livraison."),
+    { text: "Autorisé si le véhicule ne reste que dix minutes", correct: false },
+  ], "Pendant les horaires réservés, la place doit rester libre, même si aucun camion n'est là. En dehors, la commune peut y autoriser le stationnement : il faut lire le panneau.", { difficulty: "moyen" }),
   q("divers", "Un véhicule immatriculé à l'étranger circulant en France doit respecter :", [
     { text: "Le code de la route français comme tout autre usager", correct: true },
     { text: "Uniquement les règles de son pays d'origine", correct: false },
@@ -2540,10 +2540,10 @@ export const QUESTIONS = [
 
   // Divers
   q("divers", "Le stationnement en double file, même brièvement, est considéré comme :", [
-    { text: "Gênant ou très gênant", correct: true },
+    { text: "Gênant", correct: true },
     { text: "Toléré s'il dure moins de deux minutes", correct: false },
     { text: "Autorisé si les feux de détresse sont allumés", correct: false },
-  ], "Le stationnement en double file entrave systématiquement la circulation, indépendamment de sa durée.", { difficulty: "facile" }),
+  ], "Se garer en double file est un stationnement gênant, sanctionné par une amende de 35 €, quelle que soit la durée. Les feux de détresse ne changent rien.", { difficulty: "facile" }),
 
   /* ===== VAGUE 16 ===== */
 
@@ -2884,11 +2884,11 @@ export const QUESTIONS = [
     { text: "Automatiquement, sans aucune formation complémentaire", correct: false },
     { text: "5 ans de permis B, sans formation complémentaire", correct: false },
   ], "Cette équivalence limitée nécessite malgré tout une formation pratique spécifique de 7 heures, bien qu'aucun nouvel examen ne soit requis."),
-  q("securite", "Avec le seul permis B, un conducteur peut tracter une remorque dont le poids ne dépasse pas :", [
-    { text: "750 kg sans formation supplémentaire", correct: true },
-    { text: "3,5 tonnes sans aucune restriction", correct: false },
-    { text: "1 500 kg sans formation supplémentaire", correct: false },
-  ], "Au-delà de 750 kg, une formation complémentaire (B96) ou un permis BE devient nécessaire selon le poids total de l'ensemble."),
+  q("securite", "Avec le seul permis B, jusqu'à quel poids (PTAC) peut-on tracter une remorque sans avoir à calculer le poids total de l'ensemble ?", [
+    { text: "750 kg", correct: true },
+    { text: "3,5 tonnes", correct: false },
+    { text: "1 500 kg", correct: false },
+  ], "Au-delà de 750 kg, le permis B suffit encore si la voiture et la remorque ne dépassent pas 3,5 tonnes au total (PTAC additionnés). Il faut la formation B96 jusqu'à 4,25 tonnes, puis le permis BE.", { difficulty: "moyen" }),
   q("securite", "Pour un ensemble routier (véhicule + remorque) dont le poids total dépasse 4,25 tonnes, le permis nécessaire est :", [
     { text: "Le permis BE", correct: true },
     { text: "Le permis B96 suffit dans tous les cas", correct: false },
@@ -2986,10 +2986,10 @@ export const QUESTIONS = [
     { text: "Le 1er janvier 2015", correct: false },
   ], "L'obligation de disposer d'un éthylotest dans son véhicule a été supprimée en 2020, bien que son usage reste recommandé."),
   q("securite", "Ne pas être en mesure de présenter le gilet et le triangle lors d'un contrôle expose à une amende pouvant atteindre :", [
-    { text: "135 €", correct: true },
+    { text: "38 €", correct: true },
     { text: "1 500 €", correct: false },
-    { text: "35 €", correct: false },
-  ], "Le défaut de ces équipements obligatoires constitue une contravention de 4e classe sanctionnée par une amende forfaitaire."),
+    { text: "3 750 €", correct: false },
+  ], "Ne pas pouvoir présenter le gilet ou le triangle coûte 38 € au maximum. C'est ne pas porter le gilet en sortant après un arrêt d'urgence qui est sanctionné plus lourdement, en général par 135 €.", { difficulty: "moyen" }),
   q("securite", "Le gilet de haute visibilité doit être rangé dans le véhicule :", [
     { text: "À portée de main du conducteur, plutôt que dans le coffre", correct: true },
     { text: "Obligatoirement dans le coffre pour éviter qu'il ne traîne dans l'habitacle", correct: false },
@@ -3707,15 +3707,15 @@ export const QUESTIONS = [
     { text: "Vers la chaussée en descente, vers le trottoir en montée", correct: false },
   ], "Cette orientation permet, en cas de défaillance du frein à main, que le véhicule soit stoppé par le trottoir plutôt que de dévaler la pente."),
   q("securite", "Sur un véhicule à boîte manuelle stationné en montée, il est conseillé d'enclencher :", [
-    { text: "La marche arrière", correct: true },
-    { text: "La première vitesse", correct: false },
-    { text: "Le point mort", correct: false },
-  ], "En montée, la marche arrière bloque efficacement le véhicule contre un éventuel mouvement vers l'avant en cas de défaillance du frein à main."),
-  q("securite", "Sur un véhicule à boîte manuelle stationné en descente, il est conseillé d'enclencher :", [
     { text: "La première vitesse", correct: true },
     { text: "La marche arrière", correct: false },
     { text: "Le point mort", correct: false },
-  ], "La première vitesse offre la meilleure résistance mécanique pour empêcher le véhicule de reculer vers l'avant de la pente."),
+  ], "En montée, la voiture risque de partir en arrière. La première, qui entraîne les roues vers l'avant, s'y oppose. On serre aussi le frein à main.", { difficulty: "moyen" }),
+  q("securite", "Sur un véhicule à boîte manuelle stationné en descente, il est conseillé d'enclencher :", [
+    { text: "La marche arrière", correct: true },
+    { text: "La première vitesse", correct: false },
+    { text: "Le point mort", correct: false },
+  ], "En descente, la voiture risque de partir vers l'avant. La marche arrière s'y oppose. On serre aussi le frein à main.", { difficulty: "moyen" }),
   q("securite", "Sur un véhicule à boîte automatique, en stationnement, le levier doit être positionné sur :", [
     { text: "La position P (parking)", correct: true },
     { text: "La position N (point mort)", correct: false },
@@ -4025,7 +4025,7 @@ export const QUESTIONS = [
     { text: "Applicable dans toutes les rues à sens unique", correct: true },
     { text: "Toujours interdit sans signalisation rue par rue", correct: false },
     { text: "Applicable uniquement aux heures de faible circulation", correct: false },
-  ], "Le classement en zone 30 suffit à instaurer le double sens cyclable par défaut, sans nécessiter une signalisation répétée à chaque rue."),
+  ], "Le classement en zone 30 suffit à instaurer le double sens cyclable dans les rues à sens unique, sauf décision contraire de l'autorité locale.", { difficulty: "moyen" }),
   q("usagers", "Face à un cycliste arrivant en double sens cyclable, un automobiliste qui tourne dans cette rue doit :", [
     { text: "Vérifier les deux sens de circulation", correct: true },
     { text: "Ne surveiller que le sens de circulation autorisé aux voitures", correct: false },
@@ -4673,11 +4673,11 @@ export const QUESTIONS = [
     { text: "Tous les véhicules sans exception, professionnels ou particuliers", correct: false },
     { text: "Uniquement les véhicules de plus de 10 ans", correct: false },
   ], "Cette obligation ne concerne que les flottes professionnelles, contrôlée notamment lors du contrôle technique de ces véhicules."),
-  q("securite", "Plusieurs pays voisins ou proches de la France, comme la Pologne ou la Grèce, imposent :", [
-    { text: "L'extincteur dans tout véhicule circulant sur leur territoire, y compris étranger", correct: true },
-    { text: "Aucune règle différente de la France sur ce sujet", correct: false },
-    { text: "L'extincteur uniquement pour les véhicules immatriculés localement", correct: false },
-  ], "Ces réglementations nationales plus strictes s'appliquent parfois même aux véhicules immatriculés à l'étranger traversant ou circulant sur leur territoire."),
+  q("securite", "Avant de partir en voiture à l'étranger, pour les équipements obligatoires (extincteur, trousse de secours…), il faut :", [
+    { text: "Vérifier les règles de chaque pays traversé", correct: true },
+    { text: "Se contenter de l'équipement obligatoire en France", correct: false },
+    { text: "Attendre un éventuel contrôle pour se renseigner", correct: false },
+  ], "Les équipements exigés varient d'un pays à l'autre : se renseigner avant le départ évite une amende et permet d'être mieux préparé.", { difficulty: "moyen" }),
   q("securite", "L'extincteur à poudre de type ABC, le plus couramment recommandé pour un usage automobile, permet de traiter :", [
     { text: "Les feux de solides, de liquides et de gaz", correct: true },
     { text: "Uniquement les feux électriques", correct: false },
@@ -5470,10 +5470,10 @@ export const QUESTIONS = [
     { text: "6 points, la sanction maximale", correct: false },
   ], "Cette infraction, bien que peu connue, est traitée avec la même sévérité que de nombreuses infractions liées à la sécurité de conduite."),
   q("conducteur", "Un conducteur ayant subi une opération corrigeant définitivement sa vue (myopie, cataracte) doit :", [
-    { text: "Faire modifier la mention sur son permis auprès de la préfecture", correct: true },
+    { text: "Faire supprimer la mention de son permis, après un avis médical", correct: true },
     { text: "N'a aucune démarche à effectuer, le permis restant valable tel quel", correct: false },
     { text: "Repasser entièrement l'examen du permis de conduire", correct: false },
-  ], "Tant que la mention n'est pas officiellement supprimée, le conducteur reste légalement tenu de porter ses lunettes ou lentilles, même si elles ne sont plus médicalement nécessaires."),
+  ], "Tant que la mention n'est pas officiellement supprimée, le conducteur reste légalement tenu de porter ses lunettes ou lentilles, même si elles ne sont plus médicalement nécessaires.", { difficulty: "moyen" }),
   q("conducteur", "Depuis l'abrogation de l'arrêté de 1988 par celui de 1997, un porteur de lentilles de contact :", [
     { text: "N'est plus obligé d'avoir également une paire de lunettes de secours dans son véhicule", correct: true },
     { text: "Doit toujours obligatoirement disposer d'une paire de lunettes en plus de ses lentilles", correct: false },
@@ -5604,9 +5604,9 @@ export const QUESTIONS = [
   ], "La loi vise le port du dispositif lui-même, indépendamment de son utilisation effective au moment du contrôle.", { difficulty: "facile" }),
   q("conducteur", "Cette interdiction du port d'écouteurs au volant ne s'applique pas :", [
     { text: "Aux appareils électroniques correcteurs de surdité", correct: true },
-    { text: "Aux kits mains libres intégrés au casque d'un motard", correct: false },
+    { text: "Aux écouteurs sans fil, même de petite taille", correct: false },
     { text: "Aux écouteurs portés dans une seule oreille", correct: false },
-  ], "Seuls les appareils auditifs médicaux sont explicitement exemptés ; les dispositifs Bluetooth intégrés aux casques restent, eux, soumis à cette interdiction.", { difficulty: "facile" }),
+  ], "Les appareils auditifs sont autorisés. Les systèmes intégrés au casque d'un motard ou à l'habitacle d'une voiture le sont aussi, car ils ne sont pas portés à l'oreille.", { difficulty: "facile" }),
   q("conducteur", "L'isolation auditive causée par des écouteurs prive notamment le conducteur de la perception :", [
     { text: "Des klaxons et sirènes des véhicules prioritaires", correct: true },
     { text: "Du bruit de son propre moteur uniquement", correct: false },
@@ -6041,7 +6041,7 @@ export const QUESTIONS = [
     { text: "Une distance fixe de 50 mètres quelle que soit la vitesse", correct: false },
     { text: "La distance parcourue en 5 secondes, quelle que soit la météo", correct: false },
     { text: "Un intervalle d'une longueur de véhicule par tranche de 10 km/h", correct: false },
-  ], "La règle des deux secondes est la référence pédagogique pour estimer la distance de sécurité en conditions normales : elle doit être doublée, voire triplée, sur chaussée mouillée ou en cas de visibilité réduite.", { difficulty: "difficile" }),
+  ], "L'article R412-12 fixe cette distance à au moins deux secondes. Il faut l'augmenter sur chaussée mouillée ou en cas de visibilité réduite.", { difficulty: "difficile" }),
   q("vitesse", "Un conducteur double la vitesse à laquelle il circulait, passant de 60 à 120 km/h. Sa distance de freinage est, en théorie, multipliée par :", [
     { text: "4, car elle varie avec le carré de la vitesse", correct: true },
     { text: "2, proportionnellement à la vitesse", correct: false },
@@ -6493,17 +6493,17 @@ export const QUESTIONS = [
     { text: "Il ne modifie que la tenue de route, sans lien avec la consommation", correct: false },
   ], "Un pneu sous-gonflé augmente la résistance au roulement, ce qui accroît l'effort du moteur pour maintenir la même vitesse et donc la consommation de carburant, tout en accélérant l'usure du pneu et en dégradant la tenue de route.", { difficulty: "difficile" }),
   q("environnement", "Le covoiturage régulier pour les trajets domicile-travail peut-il donner droit à une aide financière incitative de l'État ou des collectivités ?", [
-    { text: "Oui, une prime peut être versée pour les premiers trajets", correct: true },
+    { text: "Oui, selon l'employeur ou la collectivité", correct: true },
     { text: "Non, aucun dispositif d'aide n'existe en France pour le covoiturage", correct: false },
     { text: "Oui, mais uniquement pour les trajets de plus de 200 km", correct: false },
     { text: "Non, seule la voiture électrique bénéficie d'aides financières", correct: false },
-  ], "Un dispositif de prime au covoiturage existe en France, versé par les plateformes labellisées aux conducteurs qui réalisent leurs premiers trajets de covoiturage, dans le cadre des politiques de réduction des émissions liées aux déplacements domicile-travail.", { difficulty: "difficile" }),
+  ], "Certains employeurs versent un forfait mobilités durables, et des collectivités soutiennent le covoiturage. Les montants et les conditions varient : il faut se renseigner localement.", { difficulty: "difficile" }),
   q("environnement", "Le malus écologique applicable à l'achat d'un véhicule neuf est-il calculé en fonction de sa consommation de carburant ou de ses émissions de CO2 ?", [
     { text: "De ses émissions de CO2 par kilomètre", correct: true },
     { text: "De sa consommation de carburant exprimée en litres aux 100 km", correct: false },
     { text: "Uniquement de son poids, sans lien avec les émissions", correct: false },
     { text: "De sa puissance fiscale exprimée en chevaux uniquement", correct: false },
-  ], "Le malus écologique est calculé sur la base des émissions de CO2 par kilomètre du véhicule, mesurées selon le cycle d'homologation (WLTP), au-delà d'un seuil révisé chaque année à la baisse.", { difficulty: "difficile" }),
+  ], "Le malus écologique dépend des émissions de CO2 par kilomètre, au-delà d'un seuil régulièrement abaissé. Un malus distinct, lié au poids du véhicule, peut s'y ajouter.", { difficulty: "difficile" }),
   q("environnement", "Une conduite en éco-conduite recommande de rétrograder tardivement ou d'anticiper les changements de rapport. Quel principe guide cette recommandation sur une boîte manuelle ?", [
     { text: "Rouler au régime moteur le plus bas possible compatible avec la vitesse, pour limiter la consommation", correct: true },
     { text: "Rouler systématiquement à haut régime pour optimiser la puissance disponible en cas d'urgence", correct: false },
@@ -6570,12 +6570,12 @@ export const QUESTIONS = [
     { text: "Non, seule une responsabilité civile (indemnisation) peut être recherchée, jamais pénale", correct: false },
     { text: "Oui, mais uniquement si le véhicule est un poids lourd professionnel", correct: false },
   ], "Un défaut d'arrimage relève de la négligence ou de l'imprudence : s'il cause un accident corporel, la responsabilité pénale du conducteur peut être engagée pour blessures ou homicide involontaires, indépendamment de toute intention de nuire.", { difficulty: "difficile" }),
-  q("securite", "Le port du gilet de haute visibilité est-il obligatoire uniquement en cas de panne, ou également dans d'autres circonstances prévues par le Code de la route ?", [
-    { text: "Il est obligatoire pour sortir du véhicule immobilisé de nuit ou par mauvaise visibilité", correct: true },
-    { text: "Il n'est obligatoire qu'en cas de panne sur autoroute, jamais sur route ordinaire", correct: false },
-    { text: "Il n'est jamais obligatoire, seul le triangle de signalisation l'étant", correct: false },
-    { text: "Il est obligatoire uniquement pour le conducteur, jamais pour les passagers", correct: false },
-  ], "Le gilet haute visibilité doit être porté par toute personne circulant à pied sur la chaussée ou ses abords, de nuit ou par visibilité insuffisante, en cas d'immobilisation du véhicule (panne, accident), et pas uniquement lors des pannes sur autoroute.", { difficulty: "difficile" }),
+  q("securite", "Quand le conducteur doit-il enfiler le gilet de haute visibilité ?", [
+    { text: "Avant de sortir après un arrêt d'urgence, de jour comme de nuit", correct: true },
+    { text: "Uniquement en cas de panne sur autoroute, jamais sur route ordinaire", correct: false },
+    { text: "Jamais, seul le triangle de signalisation est obligatoire", correct: false },
+    { text: "Uniquement la nuit ou par mauvaise visibilité", correct: false },
+  ], "Le conducteur doit porter le gilet dès qu'il quitte un véhicule immobilisé sur la chaussée ou ses abords après un arrêt d'urgence, quelle que soit l'heure. C'est aussi vivement conseillé aux passagers.", { difficulty: "difficile" }),
   q("securite", "Le défaut de port de la ceinture de sécurité par un passager adulte de plus de 18 ans engage-t-il la responsabilité (amende, points) du conducteur ou celle du passager lui-même ?", [
     { text: "Celle du passager lui-même, qui est directement sanctionné en tant qu'auteur de l'infraction", correct: true },
     { text: "Celle du conducteur uniquement, quel que soit l'âge du passager", correct: false },
@@ -6714,12 +6714,12 @@ export const QUESTIONS = [
     { text: "Ni l'un ni l'autre, cette situation n'étant pas réglementée en France", correct: false },
     { text: "Uniquement du droit pénal général, sans lien avec le Code de la route", correct: false },
   ], "Stationner devant une entrée d'immeuble ou un garage empêchant l'accès constitue un stationnement gênant au sens du Code de la route, verbalisable par les forces de l'ordre, indépendamment d'un éventuel conflit de voisinage relevant du droit civil.", { difficulty: "difficile" }),
-  q("divers", "Un automobiliste stationne son véhicule sur un emplacement de livraison en dehors des horaires de livraison autorisés. Est-ce une infraction ?", [
-    { text: "Oui, en dehors des plages horaires autorisées, l'emplacement redevient une zone de stationnement gênant ordinaire, sanctionnable comme telle", correct: true },
-    { text: "Non, un emplacement de livraison peut être utilisé librement par tout véhicule en dehors des horaires affichés", correct: false },
+  q("divers", "Un automobiliste stationne sur un emplacement de livraison pendant les horaires réservés, sans rien livrer. Est-ce une infraction ?", [
+    { text: "Oui, c'est un stationnement gênant", correct: true },
+    { text: "Non, tout véhicule peut s'y garer librement", correct: false },
     { text: "Non, ces emplacements ne sont jamais verbalisables, quelle que soit l'heure", correct: false },
     { text: "Oui, mais uniquement si un camion de livraison est présent au même moment", correct: false },
-  ], "Un emplacement de livraison n'est réservé aux véhicules de livraison que pendant les horaires affichés sur le panonceau ; en dehors de ces plages, y stationner sans y être autorisé constitue un stationnement gênant classique.", { difficulty: "difficile" }),
+  ], "La place est réservée aux livraisons. La commune peut autoriser le stationnement à certaines heures, indiquées sur place ; en dehors de ces heures, s'y garer est un stationnement gênant.", { difficulty: "difficile" }),
   q("divers", "Sur autoroute, le dépassement par la droite est-il autorisé lorsque la circulation se fait par files parallèles en cas de fort trafic ?", [
     { text: "Oui, il est toléré dans cette situation", correct: true },
     { text: "Non, le dépassement par la droite reste interdit en toute circonstance sur autoroute", correct: false },
