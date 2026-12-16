@@ -100,11 +100,11 @@ export const QUESTIONS = [
     { text: "Une aire de jeux réservée aux adultes", correct: false },
   ], "Ce panneau de danger impose une vigilance accrue et une réduction de vitesse à l'approche d'écoles.", { difficulty: "facile" }),
 
-  q("priorites", "Dans un rond-point sans signalisation particulière, qui est prioritaire ?", [
-    { text: "Les véhicules déjà engagés dans le rond-point", correct: true },
+  q("priorites", "Dans un carrefour à sens giratoire signalé par des panneaux « cédez le passage », qui est prioritaire ?", [
+    { text: "Les véhicules déjà engagés sur l'anneau", correct: true },
     { text: "Les véhicules qui s'apprêtent à y entrer", correct: false },
     { text: "Cela dépend du véhicule le plus rapide", correct: false },
-  ], "En France, sauf indication contraire, les usagers déjà dans le giratoire ont la priorité sur ceux qui souhaitent y entrer.", { image: "https://images.unsplash.com/photo-1752199908720-e5aaa67909e7?auto=format&fit=crop&w=800&q=70", difficulty: "facile" }),
+  ], "Les panneaux « cédez le passage » placés aux entrées donnent la priorité aux véhicules déjà sur l'anneau. Sans ces panneaux, ce qui est rare, c'est la priorité à droite qui s'applique.", { image: "https://images.unsplash.com/photo-1752199908720-e5aaa67909e7?auto=format&fit=crop&w=800&q=70", difficulty: "facile" }),
 
   q("priorites", "En l'absence de panneau ou de marquage, la priorité s'exerce :", [
     { text: "À droite", correct: true },
@@ -3037,11 +3037,11 @@ export const QUESTIONS = [
     { text: "Aucun document technique n'est requis", correct: false },
     { text: "Un procès-verbal de moins de 2 ans", correct: false },
   ], "Ce document est indispensable pour permettre à l'acheteur d'immatriculer le véhicule à son nom."),
-  q("mecanique", "Le contrôle technique pour les motos et deux-roues de plus de 125 cm³ est devenu obligatoire en France :", [
+  q("mecanique", "Le contrôle technique des motos, scooters et autres deux-roues motorisés est obligatoire en France :", [
     { text: "Depuis avril 2024", correct: true },
     { text: "Depuis toujours, comme pour les voitures", correct: false },
     { text: "Depuis 2010", correct: false },
-  ], "Cette obligation, plus récente que pour les véhicules légers, s'est progressivement généralisée sur le territoire."),
+  ], "Cette obligation, plus récente que pour les voitures, est entrée en vigueur en avril 2024 selon un calendrier progressif."),
   q("mecanique", "Circuler avec un contrôle technique expiré, en dehors de tout autre problème constaté, expose à une amende pouvant atteindre :", [
     { text: "750 €", correct: true },
     { text: "15 €", correct: false },
@@ -3070,11 +3070,11 @@ export const QUESTIONS = [
     { text: "80 cm", correct: false },
     { text: "100 cm", correct: false },
   ], "En dessous de cette taille, le dossier reste indispensable pour assurer une protection latérale de la tête et du tronc."),
-  q("securite", "Le non-respect de l'obligation de dispositif de retenue homologué pour un enfant est sanctionné par une amende de :", [
-    { text: "135 € et un retrait de 3 points", correct: true },
-    { text: "15 € sans retrait de points", correct: false },
-    { text: "35 € et un retrait de 1 point", correct: false },
-  ], "Cette sanction, relativement lourde, souligne l'importance accordée à la sécurité des jeunes passagers en France."),
+  q("securite", "Transporter un enfant de moins de 10 ans sans siège ou rehausseur homologué expose le conducteur à :", [
+    { text: "Une amende forfaitaire de 135 €", correct: true },
+    { text: "Une amende de 35 €", correct: false },
+    { text: "Un simple rappel à l'ordre", correct: false },
+  ], "Le conducteur est responsable des passagers mineurs : l'amende forfaitaire est de 135 €. Le retrait de 3 points concerne le conducteur qui n'est pas lui-même attaché."),
   q("securite", "La vente de nouveaux sièges auto homologués selon l'ancienne norme R44 est interdite dans l'Union européenne depuis :", [
     { text: "Septembre 2024", correct: true },
     { text: "Cette norme reste en vente librement aujourd'hui", correct: false },
@@ -3684,11 +3684,11 @@ export const QUESTIONS = [
     { text: "L'agent verbalisateur, directement sur place", correct: false },
     { text: "Le préfet, par simple arrêté administratif", correct: false },
   ], "Seule une décision de justice peut prononcer la confiscation définitive ; les forces de l'ordre ne peuvent qu'immobiliser provisoirement le véhicule."),
-  q("vitesse", "En cas de récidive de grand excès de vitesse dans les 5 ans, la confiscation du véhicule devient :", [
-    { text: "Obligatoire s'il en est propriétaire", correct: true },
-    { text: "Impossible, seule une amende pouvant être prononcée en récidive", correct: false },
-    { text: "Facultative, laissée à la libre appréciation de l'agent verbalisateur", correct: false },
-  ], "La récidive aggrave significativement les conséquences, rendant la confiscation quasi systématique en cas de propriété du véhicule par le contrevenant."),
+  q("vitesse", "En cas de récidive d'un excès de vitesse de 50 km/h ou plus, la confiscation du véhicule est :", [
+    { text: "Obligatoire si le conducteur en est propriétaire, sauf décision motivée du juge", correct: true },
+    { text: "Impossible, seule une amende pouvant être prononcée en cas de récidive", correct: false },
+    { text: "Laissée à la libre appréciation de l'agent verbalisateur", correct: false },
+  ], "L'article L413-1 du code de la route prévoit la confiscation dès la première infraction, et la rend obligatoire en cas de récidive, sauf décision spécialement motivée du juge."),
   q("vitesse", "Un conducteur ayant commis un grand excès de vitesse au volant d'un véhicule de location ou de fonction :", [
     { text: "Ne peut pas voir ce véhicule confisqué, n'en étant pas propriétaire", correct: true },
     { text: "Risque la confiscation au même titre qu'un propriétaire", correct: false },
@@ -4167,11 +4167,11 @@ export const QUESTIONS = [
 
   /* ===== VAGUE 60 -- conduite avec caravane/remorque (données précises) ===== */
 
-  q("securite", "Sur autoroute, un véhicule tractant une caravane ou une remorque est généralement limité à :", [
+  q("securite", "Sur autoroute, une voiture qui tracte une caravane ou une remorque, pour un poids total roulant autorisé de plus de 3,5 tonnes, est limitée à :", [
     { text: "90 km/h", correct: true },
     { text: "130 km/h, comme sans remorque", correct: false },
-    { text: "70 km/h", correct: false },
-  ], "Cette limitation, plus restrictive que pour un véhicule seul, tient compte de la stabilité réduite et des distances de freinage allongées de l'attelage."),
+    { text: "110 km/h", correct: false },
+  ], "Au-delà de 3,5 tonnes de poids total roulant autorisé (PTRA), la limite est de 90 km/h sur autoroute, car les distances de freinage s'allongent et l'attelage est moins stable."),
   q("securite", "Le phénomène de « mise en lacet » d'une caravane désigne :", [
     { text: "Une oscillation latérale de la remorque", correct: true },
     { text: "Un simple bruit de vent dans l'attelage sans danger", correct: false },
@@ -5193,11 +5193,11 @@ export const QUESTIONS = [
     { text: "200 mètres", correct: false },
     { text: "2 mètres", correct: false },
   ], "Cette distance minimale garantit une identification suffisante du véhicule par les autres usagers et les forces de l'ordre, même dans l'obscurité."),
-  q("divers", "L'usage d'une fausse plaque d'immatriculation (usurpation du numéro d'un autre véhicule) est un délit passible d'une peine pouvant atteindre :", [
-    { text: "5 ans d'emprisonnement et 3 750 € d'amende", correct: true },
-    { text: "1 mois d'emprisonnement et 150 € d'amende", correct: false },
+  q("divers", "Rouler avec le numéro d'immatriculation d'un autre véhicule (« doublette ») est un délit puni au maximum de :", [
+    { text: "7 ans d'emprisonnement et 30 000 € d'amende", correct: true },
+    { text: "1 an d'emprisonnement et 3 750 € d'amende", correct: false },
     { text: "6 mois d'emprisonnement, sans amende", correct: false },
-  ], "Cette infraction bien plus grave qu'une simple plaque illisible constitue un délit intentionnel, jugé par un tribunal correctionnel."),
+  ], "L'usurpation de plaque (article L317-4-1) est plus sévèrement punie que l'usage d'une simple fausse plaque (article L317-2 : 5 ans et 3 750 €), car un innocent peut être poursuivi à la place du fautif."),
   q("divers", "En cas d'usurpation avérée de plaque d'immatriculation, la peine complémentaire de retrait de points s'élève à :", [
     { text: "6 points", correct: true },
     { text: "Aucun retrait de points n'est prévu, seule une amende étant applicable", correct: false },
@@ -5510,11 +5510,11 @@ export const QUESTIONS = [
     { text: "Entraîne un retrait de 3 points, comme pour un stationnement sur cette même piste", correct: false },
     { text: "Entraîne un retrait de 6 points", correct: false },
   ], "Contrairement au stationnement sur piste cyclable (3 points), la simple circulation avec un véhicule motorisé non autorisé n'entraîne pas de retrait de points.", { difficulty: "difficile" }),
-  q("usagers", "Selon l'article R417-11, stationner un véhicule motorisé sur une voie verte, une bande ou une piste cyclable est classé comme un stationnement très gênant, sanctionné par 135 € et un retrait de :", [
-    { text: "3 points sur le permis de conduire", correct: true },
-    { text: "Aucun point, seule une amende étant prévue", correct: false },
-    { text: "1 point seulement", correct: false },
-  ], "Cette distinction entre circuler (sans retrait de points) et stationner (avec 3 points) sur une piste cyclable est une nuance souvent méconnue des automobilistes.", { difficulty: "difficile" }),
+  q("usagers", "Stationner un véhicule motorisé sur une bande ou une piste cyclable est un stationnement très gênant, sanctionné par 135 € et :", [
+    { text: "Aucun retrait de points", correct: true },
+    { text: "Un retrait de 3 points", correct: false },
+    { text: "Un retrait de 1 point", correct: false },
+  ], "Le stationnement très gênant (article R417-11) coûte 135 € sans retrait de points. Le retrait de 3 points concerne le stationnement dangereux (article R417-9).", { difficulty: "difficile" }),
   q("usagers", "Un deux-roues motorisé (scooter) peut exceptionnellement emprunter une piste cyclable lorsque :", [
     { text: "La signalisation est complétée par le panonceau M4d2 l'y autorisant explicitement", correct: true },
     { text: "Il n'y a aucun cycliste visible sur la piste au moment du passage", correct: false },
@@ -5677,11 +5677,11 @@ export const QUESTIONS = [
     { text: "Tout réviser la veille au soir de l'examen", correct: false },
     { text: "Apprendre les réponses par cœur sans lire les corrections", correct: false },
   ], "Un entraînement étalé dans le temps, avec des révisions régulières, ancre bien mieux les connaissances qu'un bachotage intensif de dernière minute.", { difficulty: "facile" }),
-  q("signalisation", "Un panneau de danger de forme triangulaire annonce, en principe, un risque situé à une distance d'environ :", [
-    { text: "150 mètres en agglomération, davantage hors agglomération", correct: true },
-    { text: "10 mètres seulement, quelle que soit la route", correct: false },
-    { text: "5 kilomètres, quelle que soit la route", correct: false },
-  ], "Cette distance d'anticipation, plus courte en ville qu'en rase campagne, laisse le temps au conducteur d'adapter son comportement avant d'atteindre la zone à risque."),
+  q("signalisation", "Un panneau de danger triangulaire est placé, en principe, avant le danger à environ :", [
+    { text: "50 mètres en agglomération et 150 mètres hors agglomération", correct: true },
+    { text: "150 mètres en agglomération et 50 mètres hors agglomération", correct: false },
+    { text: "10 mètres, quelle que soit la route", correct: false },
+  ], "Hors agglomération, on roule plus vite : le panneau est donc placé plus loin du danger (environ 150 mètres) qu'en ville (environ 50 mètres)."),
   q("priorites", "Dans un carrefour où deux véhicules arrivent strictement en même temps sans aucune signalisation, la priorité à droite :", [
     { text: "S'applique normalement, le véhicule venant de droite étant prioritaire", correct: true },
     { text: "Ne s'applique jamais dans cette configuration précise", correct: false },
@@ -5766,12 +5766,12 @@ export const QUESTIONS = [
     { text: "Le feu orange clignotant impose l'arrêt absolu à tous les véhicules, comme un feu rouge", correct: false },
     { text: "La priorité revient automatiquement au véhicule le plus à gauche", correct: false },
   ], "Un feu orange clignotant signale un dysfonctionnement : il invite à la prudence mais ne remplace pas une règle de priorité. C'est alors la signalisation verticale, ou à défaut la priorité à droite, qui s'applique.", { difficulty: "difficile" }),
-  q("signalisation", "Depuis le décret n° 2015-808 du 2 juillet 2015, un conducteur qui franchit une ligne blanche continue pour dépasser un cycliste :", [
-    { text: "Ne commet pas d'infraction s'il respecte les distances de sécurité et que la visibilité le permet", correct: true },
-    { text: "Commet toujours une infraction, la ligne continue restant infranchissable quel que soit l'usager dépassé", correct: false },
-    { text: "Doit obligatoirement s'arrêter derrière le cycliste jusqu'à la fin de la ligne continue", correct: false },
-    { text: "Peut franchir la ligne uniquement de nuit", correct: false },
-  ], "Ce décret a créé une exception à l'article R412-19 : franchir une ligne continue pour dépasser un cycliste ou un cyclomoteur est autorisé si la manœuvre est sûre, précisément pour permettre le respect de la distance latérale imposée par l'article R414-4.", { difficulty: "difficile" }),
+  q("signalisation", "Pour dépasser un cycliste sur une route à ligne continue, un automobiliste peut :", [
+    { text: "Chevaucher la ligne, si la visibilité et les distances de sécurité le permettent", correct: true },
+    { text: "Franchir entièrement la ligne, même sans visibilité", correct: false },
+    { text: "Ni la chevaucher ni la franchir, quelles que soient les conditions", correct: false },
+    { text: "Chevaucher la ligne uniquement la nuit", correct: false },
+  ], "Depuis le décret du 2 juillet 2015, l'article R412-19 autorise le chevauchement de la ligne continue pour dépasser un cycliste, en laissant 1 mètre en agglomération et 1,50 mètre hors agglomération. Franchir entièrement la ligne reste interdit.", { difficulty: "difficile" }),
   q("signalisation", "Un panneau STOP est planté à un carrefour, mais aucune ligne d'effet n'est peinte au sol. Où le conducteur doit-il marquer l'arrêt ?", [
     { text: "Avant le passage piéton qui précède le panneau ou, à défaut, à l'aplomb du panneau lui-même", correct: true },
     { text: "N'importe où avant d'entrer dans le carrefour, la position exacte étant sans importance", correct: false },
@@ -5951,13 +5951,13 @@ export const QUESTIONS = [
     { text: "Toujours une contravention de 5e classe, comme avant la réforme", correct: false },
     { text: "Un délit uniquement en cas de récidive dans les 3 ans", correct: false },
     { text: "Une contravention de 4e classe identique aux autres excès de vitesse", correct: false },
-  ], "Le décret du 22 décembre 2025 a supprimé les articles R413-14 et R413-14-1 pour ce palier : le grand excès de vitesse (+50 km/h) relève désormais de l'article L413-1 du Code de la route et constitue un délit, avec confiscation du véhicule quasi systématique.", { difficulty: "difficile" }),
+  ], "Le décret du 22 décembre 2025 a supprimé les articles R413-14 et R413-14-1 pour ce palier : le grand excès de vitesse (+50 km/h) relève désormais de l'article L413-1 du Code de la route et constitue un délit. La confiscation du véhicule est possible, et obligatoire en cas de récidive, sauf décision motivée du juge.", { difficulty: "difficile" }),
   q("vitesse", "Un conducteur est flashé à 175 km/h sur une portion d'autoroute limitée à 110 km/h (soit +65 km/h). Quelle est la conséquence directe de la réforme de décembre 2025 sur son dossier ?", [
     { text: "Il peut être jugé au tribunal correctionnel et voir son véhicule confisqué", correct: true },
     { text: "Rien ne change par rapport à l'ancien régime : simple amende forfaitaire de 5e classe", correct: false },
     { text: "Il ne risque plus aucune peine de prison, la réforme ayant supprimé cette possibilité", correct: false },
     { text: "Il conserve tous ses points, la nouvelle qualification ne portant que sur l'amende", correct: false },
-  ], "En requalifiant le grand excès de vitesse en délit, la réforme de décembre 2025 permet une comparution devant le tribunal correctionnel et rend la confiscation du véhicule quasi systématique, alors qu'elle restait auparavant exceptionnelle.", { difficulty: "difficile" }),
+  ], "En requalifiant le grand excès de vitesse en délit, la réforme de décembre 2025 permet une comparution devant le tribunal correctionnel, avec confiscation possible du véhicule (obligatoire en cas de récidive, sauf décision motivée du juge).", { difficulty: "difficile" }),
   q("vitesse", "Sur une route où la visibilité descend sous 50 mètres en raison du brouillard, quelle est la vitesse maximale autorisée, quel que soit le type de route ?", [
     { text: "50 km/h uniformément, y compris sur autoroute", correct: true },
     { text: "70 km/h sur route et 90 km/h sur autoroute", correct: false },
@@ -5988,12 +5988,12 @@ export const QUESTIONS = [
     { text: "90 km/h, la limite étant réduite de 40 km/h", correct: false },
     { text: "120 km/h sur autoroute et 100 km/h sur route à deux voies", correct: false },
   ], "Durant la période probatoire, les vitesses maximales sont abaissées : 110 km/h sur autoroute (au lieu de 130), 100 km/h sur route à deux chaussées séparées (au lieu de 110) et 80 km/h sur route bidirectionnelle.", { difficulty: "difficile" }),
-  q("vitesse", "Un excès de vitesse compris entre 40 et 50 km/h entraîne un retrait de combien de points, selon le barème actuel ?", [
+  q("vitesse", "Un excès de vitesse de 40 à 49 km/h entraîne un retrait de combien de points ?", [
     { text: "4 points", correct: true },
     { text: "6 points, comme un grand excès de vitesse", correct: false },
     { text: "2 points seulement", correct: false },
-    { text: "3 points, comme un excès entre 30 et 40 km/h", correct: false },
-  ], "Le barème de retrait de points pour excès de vitesse est progressif : 1 point (moins de 20 km/h en agglomération), 2 points (moins de 20 km/h hors agglomération ou 20-30 km/h), 3 points (30-40 km/h), 4 points (40-50 km/h) et 6 points (50 km/h et plus).", { difficulty: "difficile" }),
+    { text: "3 points, comme un excès entre 30 et 39 km/h", correct: false },
+  ], "Le barème est progressif : aucun point sous 5 km/h, 1 point de 5 à 19 km/h, 2 points de 20 à 29, 3 points de 30 à 39, 4 points de 40 à 49, et 6 points à partir de 50 km/h.", { difficulty: "difficile" }),
   q("vitesse", "Sur une portion d'autoroute où la vitesse est limitée à 130 km/h, un panneau à messages variables affiche « 110 » en raison de fortes pluies. Un conducteur roulant à 125 km/h commet :", [
     { text: "Un excès de vitesse de 15 km/h par rapport à la limite affichée dynamiquement de 110 km/h", correct: true },
     { text: "Aucune infraction, car il respecte la limite fixe de 130 km/h", correct: false },
@@ -6006,36 +6006,36 @@ export const QUESTIONS = [
     { text: "Elle ne dépend pas de la vitesse mais uniquement de l'état des pneus", correct: false },
     { text: "Elle diminue avec la vitesse en raison de l'effet aérodynamique", correct: false },
   ], "L'énergie cinétique dissipée au freinage croît avec le carré de la vitesse : passer de 50 à 100 km/h ne double pas mais quadruple la distance de freinage théorique sur un revêtement donné.", { difficulty: "difficile" }),
-  q("vitesse", "Un conducteur roule à 20 km/h au-dessus de la limite en agglomération (zone limitée à 50 km/h). Quel est le retrait de points applicable ?", [
-    { text: "1 point", correct: true },
-    { text: "2 points, comme hors agglomération pour le même écart", correct: false },
-    { text: "3 points", correct: false },
-    { text: "Aucun retrait, seulement une amende", correct: false },
-  ], "Un excès de vitesse inférieur à 20 km/h en agglomération (zone où la vitesse maximale autorisée est ≤ 50 km/h) entraîne un retrait de seulement 1 point, contre 2 points pour le même écart hors agglomération.", { difficulty: "difficile" }),
+  q("vitesse", "Un conducteur roule 15 km/h au-dessus de la limite en agglomération (zone limitée à 50 km/h). Quelle sanction s'applique ?", [
+    { text: "135 € d'amende et 1 point", correct: true },
+    { text: "68 € d'amende et 1 point", correct: false },
+    { text: "135 € d'amende et 3 points", correct: false },
+    { text: "68 € d'amende, sans retrait de points", correct: false },
+  ], "De 5 à 19 km/h d'excès, le retrait est de 1 point partout. L'amende forfaitaire est de 135 € quand la limite est de 50 km/h ou moins, et de 68 € quand elle est supérieure.", { difficulty: "difficile" }),
   q("vitesse", "Sur une route bidirectionnelle sans séparateur central, par temps de pluie, quelle est la vitesse maximale autorisée pour un conducteur confirmé (hors probatoire) ?", [
     { text: "80 km/h", correct: true },
     { text: "100 km/h, seule l'autoroute étant concernée par la réduction pluie", correct: false },
     { text: "70 km/h", correct: false },
     { text: "90 km/h, la limite standard restant inchangée sous la pluie", correct: false },
   ], "Sur une route bidirectionnelle sans terre-plein central, la vitesse est déjà limitée à 80 km/h par défaut pour un conducteur confirmé ; en cas de pluie, cette limite de 80 km/h ne change pas car elle est déjà la limite « pluie » de référence sur ce type de voie (110 km/h en conditions normales sur route à chaussées séparées passe à 100 km/h sous la pluie).", { difficulty: "difficile" }),
-  q("vitesse", "Une contravention pour grand excès de vitesse (avant la réforme de décembre 2025) pouvait être payée par amende forfaitaire délictuelle (AFD) si :", [
-    { text: "Le conducteur était identifié et acceptait cette procédure", correct: true },
-    { text: "Le conducteur roulait à moins de 60 km/h au-dessus de la limite", correct: false },
-    { text: "Le véhicule était immatriculé à l'étranger", correct: false },
-    { text: "L'infraction avait été commise de nuit", correct: false },
-  ], "Pour les excès de vitesse de 50 km/h et plus, le parquet peut proposer une amende forfaitaire délictuelle (AFD) lorsque le conducteur est identifié, évitant ainsi une comparution devant le tribunal correctionnel tout en conservant la qualification de délit.", { difficulty: "difficile" }),
+  q("vitesse", "Un excès de vitesse de 50 km/h ou plus peut-il être réglé par une amende forfaitaire délictuelle, sans procès ?", [
+    { text: "Oui, la loi prévoit une amende forfaitaire de 300 €", correct: true },
+    { text: "Non, un procès a toujours lieu", correct: false },
+    { text: "Oui, une amende forfaitaire de 35 €", correct: false },
+    { text: "Non, l'amende est réservée aux étrangers", correct: false },
+  ], "L'article L413-1 permet d'éteindre les poursuites par une amende forfaitaire délictuelle de 300 € (250 € minorée, 600 € majorée). Cela reste un délit, avec un retrait de 6 points.", { difficulty: "difficile" }),
   q("vitesse", "Un conducteur circulant à 145 km/h sur autoroute limitée à 130 km/h (soit +15 km/h) risque quelle classe de contravention ?", [
     { text: "Une contravention de 4e classe, l'excès étant inférieur à 20 km/h mais la vitesse maximale autorisée étant supérieure à 50 km/h", correct: false },
     { text: "Une contravention de 3e classe, car l'excès est inférieur à 20 km/h et la vitesse maximale autorisée dépasse 50 km/h", correct: true },
     { text: "Un délit relevant du tribunal correctionnel", correct: false },
     { text: "Une contravention de 5e classe", correct: false },
   ], "L'ancien article R413-14 prévoyait une contravention de 3e classe (et non 4e) lorsque le dépassement est inférieur à 20 km/h ET que la vitesse maximale autorisée dépasse 50 km/h — cas typique d'un léger excès sur autoroute ou voie rapide.", { difficulty: "difficile" }),
-  q("vitesse", "En cas de grand excès de vitesse (50 km/h ou plus) commis en récidive légale dans les 3 ans, la peine encourue est :", [
-    { text: "Trois mois d'emprisonnement et 3 750 € d'amende, avec confiscation obligatoire du véhicule", correct: true },
-    { text: "Identique à la première infraction : simple amende sans peine de prison possible", correct: false },
-    { text: "Une peine de prison uniquement si un accident corporel est survenu", correct: false },
-    { text: "Un simple doublement de l'amende sans autre conséquence", correct: false },
-  ], "La récidive de grand excès de vitesse dans le délai légal de 3 ans est punie de trois mois d'emprisonnement et 3 750 € d'amende, avec confiscation obligatoire du véhicule utilisé pour commettre l'infraction.", { difficulty: "difficile" }),
+  q("vitesse", "Depuis le 29 décembre 2025, un excès de vitesse de 50 km/h ou plus est puni au maximum, dès la première fois, de :", [
+    { text: "3 mois d'emprisonnement et 3 750 € d'amende", correct: true },
+    { text: "Une amende de 1 500 €, sans peine de prison possible", correct: false },
+    { text: "2 ans d'emprisonnement et 4 500 € d'amende", correct: false },
+    { text: "Une amende de 135 €, comme les autres excès", correct: false },
+  ], "Avant cette date, ces peines ne s'appliquaient qu'en cas de récidive. Ce délit entraîne aussi un retrait de 6 points, et la confiscation du véhicule devient obligatoire en cas de récidive, sauf décision motivée du juge.", { difficulty: "difficile" }),
   q("vitesse", "La distance de sécurité minimale entre deux véhicules qui se suivent est généralement estimée, en conditions normales, à :", [
     { text: "La distance parcourue en 2 secondes à la vitesse pratiquée", correct: true },
     { text: "Une distance fixe de 50 mètres quelle que soit la vitesse", correct: false },
@@ -6132,12 +6132,12 @@ export const QUESTIONS = [
     { text: "Aucune poursuite pénale n'est possible en l'absence de circonstance aggravante", correct: false },
     { text: "Les blessures routières, qualification utilisée par défaut", correct: false },
   ], "L'homicide routier ne remplace pas l'homicide involontaire : il ne s'applique qu'en présence d'au moins une circonstance aggravante définie par la loi. En son absence, c'est l'article 221-6-1 du Code pénal (5 ans, 75 000 €) qui continue de s'appliquer.", { difficulty: "difficile" }),
-  q("conducteur", "Refuser de se soumettre aux vérifications de dépistage d'alcoolémie ou de stupéfiants (article L235-3 / L234-8) constitue :", [
-    { text: "Un délit autonome puni aussi sévèrement qu'une conduite positive avérée : jusqu'à 2 ans d'emprisonnement et 4 500 € d'amende", correct: true },
-    { text: "Une simple contravention de 4e classe, moins grave qu'une conduite positive", correct: false },
-    { text: "Une infraction sans conséquence sur le permis, seul le refus de contrôle routier général étant sanctionné", correct: false },
-    { text: "Un motif de nullité systématique de la procédure, protégeant le conducteur de toute poursuite", correct: false },
-  ], "Le refus de se soumettre aux vérifications est traité par la loi aussi sévèrement qu'une conduite positive : jusqu'à 2 ans d'emprisonnement et 4 500 € d'amende, précisément pour éviter que le refus ne devienne une stratégie d'évitement des sanctions.", { difficulty: "difficile" }),
+  q("conducteur", "Refuser de se soumettre aux vérifications d'alcoolémie ou de stupéfiants constitue :", [
+    { text: "Un délit, avec un retrait de 6 points", correct: true },
+    { text: "Une simple contravention de 4e classe", correct: false },
+    { text: "Une infraction sans effet sur le permis", correct: false },
+    { text: "Un droit du conducteur, sans conséquence", correct: false },
+  ], "Le refus est un délit à part entière (articles L234-8 et L235-3) : amende, peine de prison et 6 points retirés. Refuser ne permet donc pas d'échapper aux sanctions.", { difficulty: "difficile" }),
   q("conducteur", "Un stage de sensibilisation à la sécurité routière suivi volontairement permet à un conducteur en permis probatoire de récupérer au maximum :", [
     { text: "4 points, dans la limite du plafond de son permis", correct: true },
     { text: "12 points d'un coup, quel que soit le solde initial", correct: false },
@@ -6149,7 +6149,7 @@ export const QUESTIONS = [
     { text: "Uniquement l'épreuve pratique de conduite, le code restant acquis à vie", correct: false },
     { text: "Aucune épreuve : le permis est restitué automatiquement après un délai de 6 mois", correct: false },
     { text: "Uniquement un contrôle médical, sans repasser d'examen", correct: false },
-  ], "En cas d'invalidation pour solde de points nul, quelle que soit la période (probatoire ou non), le conducteur doit repasser l'intégralité du permis de conduire : épreuve théorique (code) et épreuve pratique.", { difficulty: "difficile" }),
+  ], "Pendant la période probatoire, après une invalidation pour solde de points nul, le conducteur doit repasser l'intégralité du permis de conduire : épreuve théorique (code) et épreuve pratique.", { difficulty: "difficile" }),
   q("usagers", "Quelle distance latérale minimale un automobiliste doit-il respecter en dépassant un cycliste hors agglomération ?", [
     { text: "1,50 mètre", correct: true },
     { text: "1 mètre, la même distance qu'en agglomération", correct: false },
@@ -6438,12 +6438,12 @@ export const QUESTIONS = [
     { text: "Un risque uniquement électrique, sans lien avec le moteur", correct: false },
     { text: "Une usure accélérée des pneus uniquement", correct: false },
   ], "Sur un moteur dit « non protégé », la rupture de la courroie de distribution provoque une collision entre pistons et soupapes, entraînant généralement une casse moteur majeure et coûteuse — d'où l'importance de respecter l'intervalle de remplacement préconisé.", { difficulty: "difficile" }),
-  q("environnement", "Depuis le 1er janvier 2025, quelles catégories de véhicules Crit'Air sont concernées par les restrictions de circulation dans la majorité des ZFE françaises ?", [
-    { text: "Les véhicules classés Crit'Air 3, 4, 5 et les véhicules non classés", correct: true },
-    { text: "Uniquement les véhicules Crit'Air 5 et non classés", correct: false },
-    { text: "Tous les véhicules, y compris Crit'Air 0 et 1, selon un calendrier tournant", correct: false },
-    { text: "Uniquement les véhicules diesel, indépendamment de leur vignette Crit'Air", correct: false },
-  ], "Depuis le 1er janvier 2025, les véhicules classés Crit'Air 3, 4, 5 ainsi que les véhicules non classés sont visés par les restrictions de circulation dans la plupart des zones à faibles émissions (ZFE) déployées en France.", { difficulty: "difficile" }),
+  q("environnement", "Hors Paris et Lyon, quels véhicules la loi impose-t-elle au minimum de restreindre dans une zone à faibles émissions (ZFE) ?", [
+    { text: "Les véhicules non classés", correct: true },
+    { text: "Les véhicules Crit'Air 1 et 2", correct: false },
+    { text: "Tous les véhicules diesel", correct: false },
+    { text: "Tous les véhicules, à tour de rôle", correct: false },
+  ], "La loi impose seulement de restreindre les véhicules « non classés », trop anciens pour avoir une vignette. À Paris et à Lyon, les Crit'Air 3, 4 et 5 sont aussi concernés, et une ville peut choisir d'aller plus loin : il faut vérifier les règles locales.", { difficulty: "difficile" }),
   q("environnement", "En cas de non-respect des restrictions de circulation dans une ZFE avec un véhicule léger non autorisé, quelle amende est généralement prévue ?", [
     { text: "68 €", correct: true },
     { text: "135 €, comme pour un poids lourd", correct: false },
@@ -6672,12 +6672,12 @@ export const QUESTIONS = [
     { text: "Oui, mais seulement 3 points, comme pour le non-port de la ceinture", correct: false },
     { text: "Non, mais le permis est automatiquement annulé dès la première infraction", correct: false },
   ], "Contrairement à la plupart des délits routiers, le défaut d'assurance n'entraîne pas de retrait de points sur le permis, même s'il expose à une amende délictuelle pouvant atteindre 3 750 € et à des peines complémentaires comme la suspension du permis.", { difficulty: "difficile" }),
-  q("divers", "Le montant de l'amende forfaitaire délictuelle applicable au premier constat de défaut d'assurance, en dehors de toute procédure judiciaire, est de :", [
-    { text: "500 €, avec une version minorée à 400 € et majorée à 1 000 €", correct: true },
-    { text: "3 750 €, montant unique quelle que soit la rapidité du paiement", correct: false },
-    { text: "135 €, comme une contravention de 4e classe classique", correct: false },
-    { text: "1 500 €, sans possibilité de minoration ou de majoration", correct: false },
-  ], "L'article L324-2 prévoit une amende forfaitaire délictuelle de 500 € pour le défaut d'assurance, réductible à 400 € en cas de paiement rapide, ou majorée à 1 000 € en cas de retard — un montant très inférieur au plafond judiciaire de 3 750 € encouru en cas de poursuite classique ou de récidive.", { difficulty: "difficile" }),
+  q("divers", "Pour un premier défaut d'assurance, l'amende forfaitaire, contribution au fonds de garantie comprise, s'élève à :", [
+    { text: "750 €", correct: true },
+    { text: "3 750 €", correct: false },
+    { text: "135 €", correct: false },
+    { text: "1 500 €, sans réduction possible", correct: false },
+  ], "L'amende forfaitaire est de 500 €, augmentée de 50 % au profit du fonds de garantie (FGAO), soit 750 € à payer. Elle passe à 600 € en cas de paiement rapide et à 1 500 € en cas de retard. Devant le tribunal, elle peut atteindre 3 750 €.", { difficulty: "difficile" }),
   q("divers", "Sur autoroute, la bande d'arrêt d'urgence peut-elle être utilisée en tant que voie de circulation temporaire lors de certaines périodes de forte affluence ?", [
     { text: "Oui, certaines sections peuvent être ouvertes temporairement", correct: true },
     { text: "Non, la bande d'arrêt d'urgence ne peut jamais servir à la circulation, quelle que soit la situation", correct: false },
