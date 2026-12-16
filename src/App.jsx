@@ -1,6 +1,7 @@
 import React, { useState, useCallback, useEffect, useMemo } from "react";
 import { THEMES, QUESTIONS, getQuestionsByTheme } from "./data/questions.js";
 import { COURSES, getCourse } from "./data/courses.js";
+import InstallBanner from "./InstallBanner.jsx";
 import {
   cloudEnabled, getSessionProfile, subscribeAuth, signUpCloud, signInCloud,
   createLocalProfile, signOutProfile, getStats, recordAnswer, pickAdaptive, computeMastery,
@@ -988,6 +989,7 @@ export default function App() {
       {screen === "search" && (
         <SearchScreen onHome={() => setScreen("home")} />
       )}
+      {screen === "home" && <InstallBanner />}
       {screen === "home" && (
 
               <Home
