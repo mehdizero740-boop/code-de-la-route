@@ -152,7 +152,7 @@ async function adoptGuestProgress(profile) {
 
   try {
     localStorage.removeItem(LOCAL_STATS_PREFIX + GUEST.id);
-    for (const keyFor of [streakKey, examPassKey, historyKey]) {
+    for (const keyFor of [streakKey, examPassKey, historyKey, sessionKey]) {
       const value = localStorage.getItem(keyFor(null));
       if (value !== null && localStorage.getItem(keyFor(profile)) === null) localStorage.setItem(keyFor(profile), value);
       localStorage.removeItem(keyFor(null));
@@ -305,6 +305,31 @@ export function hasPassedExam(profile) {
 /* ============ Historique du score de préparation (pour le graphique) ============ */
 const HISTORY_KEY_PREFIX = "cdlr_readiness_history_";
 const HISTORY_MAX_POINTS = 30;
+
+// Série d'entraînement en cours, pour la reprendre plus tard sur cet appareil.
+// { ids: [id des questions], answers: [{ id, correct }] }
+function sessionKey(profile) {
+  return "cdlr_session_" + (profile?.id || "guest");
+}
+
+export function saveSession(profile, session) {
+  try { localStorage.setItem(sessionKey(profile), JSON.stringify(session)); } catch (err) { console.error(err); }
+}
+
+export function clearSession(profile) {
+  try { localStorage.removeItem(sessionKey(profile)); } catch {}
+}
+
+// Renvoie null s'il n'y a rien à reprendre.
+export function loadSession(profile) {
+  try {
+    const s = JSON.parse(localStorage.getItem(sessionKey(profile)));
+    const usable = Array.isArray(s?.ids) && Array.isArray(s?.answers) && s.answers.length > 0 && s.answers.length < s.ids.length;
+    return usable ? s : null;
+  } catch {
+    return null;
+  }
+}
 
 function historyKey(profile) {
   return HISTORY_KEY_PREFIX + (profile?.id || "guest");

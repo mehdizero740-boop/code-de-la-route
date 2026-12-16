@@ -5,7 +5,7 @@ import InstallBanner from "./InstallBanner.jsx";
 import {
   cloudEnabled, getSessionProfile, subscribeAuth, signUpCloud, signInCloud,
   sendPasswordReset, updatePassword,
-  createLocalProfile, signOutProfile, getStats, recordAnswer, nextStat, pickAdaptive, computeMastery,
+  createLocalProfile, signOutProfile, getStats, recordAnswer, nextStat, saveSession, loadSession, clearSession, pickAdaptive, computeMastery,
   touchStreak, getStreak, hasPracticedToday, recordReadinessSnapshot, getReadinessHistory,
   recordExamPass, hasPassedExam,
 
@@ -269,7 +269,7 @@ function ProfileBar({ profile, mastery, readiness, onLocalProfile, onCloudDone, 
   );
 }
 
-function Home({ onStartExam, onOpenThemes, onOpenCourses, onStartTheme, onStartDifficulty, onStartReview, reviewCount, profile, mastery, readiness, streak, practicedToday, onLocalProfile, onCloudDone, onOpenProgress, onLogout, onOpenLegal }) {
+function Home({ onStartExam, onOpenThemes, onOpenCourses, onStartTheme, onStartDifficulty, onStartReview, reviewCount, resume, onResume, profile, mastery, readiness, streak, practicedToday, onLocalProfile, onCloudDone, onOpenProgress, onLogout, onOpenLegal }) {
 
 
   return (
@@ -303,7 +303,12 @@ function Home({ onStartExam, onOpenThemes, onOpenCourses, onStartTheme, onStartD
           Entraîne-toi thème par thème ou passe directement un examen blanc chronométré.
         </p>
         <div className="hero-actions">
-          <button className="btn-primary btn-hero" onClick={onStartExam}>
+          {resume && (
+            <button className="btn-primary btn-hero" onClick={onResume}>
+              Reprendre : question {resume.answers.length + 1} sur {resume.ids.length}
+            </button>
+          )}
+          <button className={(resume ? "btn-ghost-light" : "btn-primary") + " btn-hero"} onClick={onStartExam}>
             Démarrer l'examen blanc : 40 questions, 20 s chacune
           </button>
                     <button className="btn-ghost-light btn-hero" onClick={onOpenThemes}>
@@ -673,12 +678,13 @@ function QuestionImage({ src, alt }) {
   );
 }
 
-function Quiz({ questions, exam = false, onFinish, onExit, onAnswer }) {
-  const [index, setIndex] = useState(0);
+function Quiz({ questions, exam = false, previousAnswers = [], onProgress, onFinish, onExit, onAnswer }) {
+  // previousAnswers : réponses déjà données quand on reprend une série.
+  const [index, setIndex] = useState(previousAnswers.length);
   const [selected, setSelected] = useState([]);
   const [revealed, setRevealed] = useState(false);
-  const [score, setScore] = useState(0);
-  const [answers, setAnswers] = useState([]);
+  const [score, setScore] = useState(previousAnswers.filter((a) => a.correct).length);
+  const [answers, setAnswers] = useState(previousAnswers);
 
   const qc = questions[index];
  const shuffledAnswers = useMemo(() => {
@@ -708,8 +714,10 @@ function Quiz({ questions, exam = false, onFinish, onExit, onAnswer }) {
     if (exam) { submitExamAnswer(); return; }
     const isCorrect = isRight();
     if (isCorrect) setScore((s) => s + 1);
-    setAnswers((a) => [...a, { question: qc, selected, correct: isCorrect }]);
+    const nextAnswers = [...answers, { question: qc, selected, correct: isCorrect }];
+    setAnswers(nextAnswers);
     onAnswer(qc.id, isCorrect);
+    onProgress?.(nextAnswers);
     setRevealed(true);
   };
 
@@ -972,6 +980,7 @@ export default function App() {
   const [screen, setScreen] = useState("home");
   const [questions, setQuestions] = useState([]);
   const [examMode, setExamMode] = useState(false);
+  const [previousAnswers, setPreviousAnswers] = useState([]);
   const [result, setResult] = useState(null);
   const [profile, setProfile] = useState(null);
       const [stats, setStats] = useState({});
@@ -1050,6 +1059,7 @@ export default function App() {
 
   const startExam = useCallback(() => {
     setQuestions(pickAdaptive(QUESTIONS, 40, stats));
+    setPreviousAnswers([]);
     setExamMode(true);
     setScreen("quiz");
   }, [stats]);
@@ -1057,9 +1067,34 @@ export default function App() {
   const startPractice = useCallback((pool) => {
     if (pool.length === 0) return;
     setQuestions(pickAdaptive(pool, Math.min(20, pool.length), stats));
+    setPreviousAnswers([]);
     setExamMode(false);
     setScreen("quiz");
   }, [stats]);
+
+  // Série interrompue : relue à chaque retour sur l'accueil ou changement de compte.
+  const resumable = useMemo(() => {
+    const saved = screen === "home" ? loadSession(profile) : null;
+    if (!saved) return null;
+    const byId = new Map(QUESTIONS.map((q) => [q.id, q]));
+    const complete = saved.ids.every((id) => byId.has(id)) && saved.answers.every((a, i) => a.id === saved.ids[i]);
+    return complete ? { ...saved, byId } : null;
+  }, [screen, profile]);
+
+  const resumeSession = useCallback(() => {
+    if (!resumable) return;
+    setQuestions(resumable.ids.map((id) => resumable.byId.get(id)));
+    setPreviousAnswers(resumable.answers.map((a) => ({ question: resumable.byId.get(a.id), selected: [], correct: a.correct })));
+    setExamMode(false);
+    setScreen("quiz");
+  }, [resumable]);
+
+  const handleProgress = useCallback((answers) => {
+    saveSession(profile, {
+      ids: questions.map((q) => q.id),
+      answers: answers.map((a) => ({ id: a.question.id, correct: a.correct })),
+    });
+  }, [profile, questions]);
 
   const startTheme = useCallback((themeId) => startPractice(getQuestionsByTheme(themeId)), [startPractice]);
   const startDifficulty = useCallback((level) => startPractice(QUESTIONS.filter((q) => q.difficulty === level)), [startPractice]);
@@ -1079,6 +1114,7 @@ export default function App() {
   const finish = useCallback((r) => {
     setResult(r);
     setScreen("results");
+    if (!r.exam) clearSession(profile);
     if (r.exam && r.score >= 35) {
       recordExamPass(profile);
       setExamPassed(true);
@@ -1124,6 +1160,8 @@ export default function App() {
           onStartTheme={startTheme}
           onStartReview={startReview}
           reviewCount={reviewPool.length}
+          resume={resumable}
+          onResume={resumeSession}
           profile={profile}
           mastery={mastery}
           readiness={readiness}
@@ -1168,7 +1206,7 @@ export default function App() {
 
       )}
       {screen === "quiz" && (
-        <Quiz questions={questions} exam={examMode} onFinish={finish} onExit={() => setScreen("home")} onAnswer={handleAnswer} />
+        <Quiz questions={questions} exam={examMode} previousAnswers={previousAnswers} onProgress={handleProgress} onFinish={finish} onExit={() => setScreen("home")} onAnswer={handleAnswer} />
       )}
       {screen === "results" && (
         <Results result={result} profile={profile} onRestart={() => setScreen("home")} onHome={() => setScreen("home")} onOpenProgress={() => setScreen("progress")} />
