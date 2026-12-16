@@ -25,3 +25,8 @@ create policy "insert own stats"
 create policy "update own stats"
   on public.question_stats for update
   using (auth.uid() = user_id);
+
+-- Droits d'accès à la table (les règles ci-dessus limitent chacun à ses propres lignes).
+-- anon : nécessaire à l'appel quotidien api/keep-alive.js, ne voit aucune ligne.
+grant select on public.question_stats to anon;
+grant select, insert, update on public.question_stats to authenticated;
