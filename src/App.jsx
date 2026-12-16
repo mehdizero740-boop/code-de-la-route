@@ -748,14 +748,9 @@ function Quiz({ questions, exam = false, onFinish, onExit, onAnswer }) {
   }, [exam, index]);
 
   const next = () => {
-    if (!hintDismissed) { setHintDismissed(true); try { localStorage.setItem("swipeHintSeen", "1"); } catch {} }
     if (index + 1 >= questions.length) onFinish({ score, total: questions.length, answers });
-    else { setIndex((i) => i + 1); setSelected([]); setRevealed(false); }
+    else { setIndex((i) => i + 1); setSelected([]); setRevealed(false); window.scrollTo(0, 0); }
   };
-
-  const [hintDismissed, setHintDismissed] = useState(() => {
-    try { return localStorage.getItem("swipeHintSeen") === "1"; } catch { return true; }
-  });
 
   const lastAnswer = answers[answers.length - 1];
 
@@ -833,10 +828,14 @@ function Quiz({ questions, exam = false, onFinish, onExit, onAnswer }) {
             <p>{qc.explanation}</p>
           </div>
         )}
-              {revealed && !hintDismissed && (
-          <div className="swipe-hint">
-            <span className="swipe-hint-arrow">👈</span> Balayez l'écran vers la gauche pour continuer
-          </div>
+        {revealed && (
+          <button className="swipe-hint" onClick={next}>
+            <span className="swipe-hint-arrow" aria-hidden="true">👈</span>
+            <span>
+              {index + 1 >= questions.length ? "Glisse vers la gauche pour voir ton résultat" : "Glisse vers la gauche pour continuer"}
+              <small>ou touche ici</small>
+            </span>
+          </button>
         )}
 
       </div>
