@@ -10,13 +10,26 @@ export function setVoiceOn(on) {
   try { localStorage.setItem(KEY, on ? "on" : "off"); } catch {}
 }
 
+// On préfère une voix de femme, et on évite les voix « robot » de l'iPhone quand il y a mieux.
+const WOMAN = /audrey|aur[eé]lie|marie|virginie|am[eé]lie|chantal|c[eé]line|denise|hortense|julie|[eé]lo[iï]se|vivienne|coralie|jacqueline|brigitte|jos[eé]phine|google fran[cç]ais|female|femme/i;
+const MAN = /thomas|nicolas|daniel|paul|henri|claude|alain|antoine|jean|\bmale\b|homme/i;
+const ROBOT = /eloquence|\b(eddy|flo|grand-?m[aè]re|grand-?p[eè]re|grandma|grandpa|reed|rocko|sandy|shelley|jacques)\b/i;
+const ROBOT_WOMAN = /\b(flo|sandy|shelley)\b/i;
+
+export function scoreVoice(v) {
+  const id = `${v.name} ${v.voiceURI || ""}`;
+  const robot = ROBOT.test(id);
+  return (robot ? (ROBOT_WOMAN.test(id) ? 5 : 0) : 20) +
+    (!robot && WOMAN.test(id) ? 10 : 0) -
+    (!robot && MAN.test(id) ? 5 : 0) +
+    (/premium|enhanced|améliorée|natural|google/i.test(id) ? 4 : 0) +
+    (/^fr[-_]FR/i.test(v.lang) ? 3 : 0) +
+    (v.default ? 1 : 0);
+}
+
 function frenchVoice() {
   const voices = synth.getVoices().filter((v) => /^fr/i.test(v.lang));
-  const score = (v) =>
-    (/^fr[-_]FR/i.test(v.lang) ? 4 : 0) +
-    (/premium|enhanced|améliorée|natural|google/i.test(v.name) ? 2 : 0) +
-    (v.default ? 1 : 0);
-  return voices.sort((a, b) => score(b) - score(a))[0] || null;
+  return voices.sort((a, b) => scoreVoice(b) - scoreVoice(a))[0] || null;
 }
 if (speechSupported) synth.getVoices(); // lance le chargement de la liste des voix
 
