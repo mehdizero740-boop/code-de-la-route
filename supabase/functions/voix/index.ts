@@ -5,7 +5,9 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { Mp3Encoder } from "npm:@breezystack/lamejs@1.2.7";
 
 const TEXTS_URL = "https://code-de-la-route-ten.vercel.app/voix/textes.json";
-const BATCH = 8;
+// L'hébergeur coupe une instance après 2 s de calcul : chacune se limite donc à quelques textes,
+// un seul à la fois (réglages max_clips et max_chars dans voice_job).
+let usedClips = 0, usedChars = 0, busy = false;
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
 // Retire les blancs au début et à la fin, en gardant une petite marge.
@@ -54,37 +56,17 @@ async function save(id: string, mp3: Blob) {
   if (error) throw new Error(`stockage : ${error.message}`);
 }
 
-Deno.serve(async (req) => {
-  const reply = (body: unknown, status = 200) => Response.json(body, { status });
-  const { data: conf, error: confError } = await db.from("voice_job").select("token").single();
-  if (confError) return reply({ error: confError.message }, 500);
-  if (req.headers.get("x-voix-token") !== conf.token) return reply({ error: "refusé" }, 401);
-  const { action = "run" } = await req.json().catch(() => ({}));
+const reply = (body: unknown, status = 200) => Response.json(body, { status });
 
-  if (action === "seed") {
-    const rows = await (await fetch(TEXTS_URL, { cache: "no-store" })).json();
-    for (let i = 0; i < rows.length; i += 1000) {
-      const part = rows.slice(i, i + 1000).map(([id, text]: string[], k: number) => ({ id, text, rank: i + k }));
-      const { error } = await db.from("voice_clips").upsert(part, { onConflict: "id", ignoreDuplicates: true });
-      if (error) return reply({ error: error.message }, 500);
-    }
-    return reply({ textes: rows.length });
-  }
-  if (action === "selftest") {
-    const pcm = Int16Array.from({ length: 24000 * 40 }, (_, i) => Math.sin(i / 9) * 9000);
-    const t = Date.now();
-    const mp3 = toMp3(trim(pcm, 24000), 24000);
-    await save("test", mp3);
-    return reply({ ms: Date.now() - t, octets: mp3.size });
-  }
-
-  const key = Deno.env.get("SPEKO_API_KEY")?.trim();
-  if (!key) return reply({ attente: "clé absente" });
-  const { data: clips, error } = await db.rpc("voice_claim", { n: BATCH });
-  if (error) return reply({ error: error.message }, 500);
-
+async function run(key: string, maxClips: number, maxChars: number) {
   let done = 0;
-  for (const clip of clips) {
+  while (usedClips < maxClips && usedChars < maxChars) {
+    usedClips++;
+    const { data: clips, error } = await db.rpc("voice_claim", { n: 1 });
+    if (error) return reply({ error: error.message }, 500);
+    const clip = clips[0];
+    if (!clip) break;
+    usedChars += clip.text.length;
     try {
       const res = await fetch("https://api.speko.dev/v1/synthesize", {
         method: "POST",
@@ -117,5 +99,32 @@ Deno.serve(async (req) => {
       await db.from("voice_clips").update({ status: clip.tries >= 3 ? "error" : "pending", error: String(e).slice(0, 300) }).eq("id", clip.id);
     }
   }
-  return reply({ done, sur: clips.length });
+  return reply({ done, usedClips, usedChars });
+}
+
+Deno.serve(async (req) => {
+  if (busy) return reply({ occupe: true });
+  busy = true;
+  try {
+    const { data: conf, error } = await db.from("voice_job").select("token, max_clips, max_chars").single();
+    if (error) return reply({ error: error.message }, 500);
+    if (req.headers.get("x-voix-token") !== conf.token) return reply({ error: "refusé" }, 401);
+    const { action = "run" } = await req.json().catch(() => ({}));
+
+    if (action === "seed") {
+      const rows = await (await fetch(TEXTS_URL, { cache: "no-store" })).json();
+      for (let i = 0; i < rows.length; i += 1000) {
+        const part = rows.slice(i, i + 1000).map(([id, text]: string[], k: number) => ({ id, text, rank: i + k }));
+        const { error } = await db.from("voice_clips").upsert(part, { onConflict: "id", ignoreDuplicates: true });
+        if (error) return reply({ error: error.message }, 500);
+      }
+      return reply({ textes: rows.length });
+    }
+
+    const key = Deno.env.get("SPEKO_API_KEY")?.trim();
+    if (!key) return reply({ attente: "clé absente" });
+    return await run(key, conf.max_clips, conf.max_chars);
+  } finally {
+    busy = false;
+  }
 });

@@ -19,7 +19,9 @@ create index if not exists voice_clips_todo on public.voice_clips (status, rank)
 create table if not exists public.voice_job (
   one boolean primary key default true check (one),
   token text not null default gen_random_uuid()::text || gen_random_uuid()::text,
-  stopped text
+  stopped text,
+  max_clips int not null default 4,
+  max_chars int not null default 220
 );
 insert into public.voice_job default values on conflict do nothing;
 
@@ -57,12 +59,12 @@ language sql security definer set search_path = '' as $$
     timeout_milliseconds := 140000);
 $$;
 
--- Lancée chaque minute : 10 petits lots à la fois, puis s'arrête quand il ne reste rien.
+-- Lancée toutes les 10 secondes : 8 petits lots à la fois, puis s'arrête quand il ne reste rien.
 create or replace function public.voice_tick() returns void
 language plpgsql security definer set search_path = '' as $$
 begin
   if exists (select 1 from public.voice_clips where status in ('pending', 'working')) then
-    perform public.voice_call('run') from generate_series(1, 10);
+    perform public.voice_call('run') from generate_series(1, 8);
   elsif exists (select 1 from public.voice_clips) then
     perform public.voice_stop('terminé');
   end if;
@@ -70,3 +72,5 @@ end $$;
 
 revoke all on function public.voice_claim(int), public.voice_stop(text), public.voice_call(text), public.voice_tick() from public, anon, authenticated;
 grant execute on function public.voice_claim(int), public.voice_stop(text) to service_role;
+
+-- Démarrage : select cron.schedule('voix', '10 seconds', 'select public.voice_tick()');
